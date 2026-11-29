@@ -7,6 +7,7 @@ const components = [
   { name: 'Button', description: '外观、尺寸和按压反馈', url: '/pages/button/index' },
   { name: 'Button Group', description: '标准式、连接式和选择状态', url: '/pages/button-group/index' },
   { name: 'Icon', description: '默认、实心和 700 字重', url: '/pages/icon/index' },
+  { name: 'BadgedBox', description: '圆点、计数和短文本徽标', url: '/pages/badged-box/index' },
 ]
 </script>
 

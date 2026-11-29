@@ -28,16 +28,20 @@
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  width: auto;
   max-width: 100%;
   min-height: 48px;
   padding: 0;
-  margin: 0;
   overflow: visible;
   text-align: center;
   background: transparent;
   border: 0;
   border-radius: 0;
+}
+
+/* Match the native button's more specific width and margin defaults in style v2. */
+.md3e-button.md3e-button {
+  width: auto;
+  margin: 0;
 }
 
 .md3e-button::after {
@@ -159,7 +163,7 @@
   --md3e-button-internal-pressed-radius: 6px;
 }
 
-.md3e-button--connected {
+.md3e-button.md3e-button--connected {
   --md3e-button-internal-radius: var(--md3e-button-group-start, 8px) var(--md3e-button-group-end, 8px)
     var(--md3e-button-group-end, 8px) var(--md3e-button-group-start, 8px);
   --md3e-button-internal-pressed-radius: var(--md3e-button-group-start-pressed, 4px)

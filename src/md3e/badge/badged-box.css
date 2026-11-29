@@ -1,0 +1,32 @@
+.md3e-badged-box {
+  display: inline-flex;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.md3e-badged-box__anchor {
+  display: flex;
+  min-width: 0;
+}
+
+/* This zero-size flex item sits at the anchor's top-end, even in a wider parent. */
+.md3e-badged-box__corner {
+  position: relative;
+  flex: none;
+  width: 0;
+  height: 0;
+}
+
+.md3e-badged-box__overlay {
+  /* Content overlaps the anchor by 12px / 14px. A dot reduces both offsets to 6px. */
+  --md3e-badge-dot-shift-inline: 6px;
+  --md3e-badge-dot-shift-up: 8px;
+
+  position: absolute;
+  inset-inline-start: -12px;
+  bottom: -14px;
+  z-index: 1;
+  display: flex;
+  pointer-events: none;
+}

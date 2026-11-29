@@ -1,3 +1,5 @@
+export { default as Md3eBadge } from './badge/Badge.vue'
+export { default as Md3eBadgedBox } from './badge/BadgedBox.vue'
 export { default as Md3eButtonGroup } from './button-group/ButtonGroup.vue'
 export { default as Md3eButtonGroupItem } from './button-group/ButtonGroupItem.vue'
 export type { ButtonGroupSelectionChange, ButtonGroupSelectionMode, ButtonGroupValue, ButtonGroupVariant } from './button-group/types'

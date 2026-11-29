@@ -104,6 +104,21 @@ const saved = ref(false)
 
 全量名称和字体由 `scripts/generate-icon-font.py` 从参考项目的 `packages/m3e-tokens/fonts` 目录生成。需要为更多名称开放其余三个轴时，可以把它们添加到脚本的 `VARIABLE_NAMES` 后重新生成。
 
+## md3e BadgedBox
+
+从 `src/md3e` 导入 `Md3eBadgedBox` 和 `Md3eBadge`。默认插槽放图标或按钮，`#badge` 放徽标。徽标显示在锚点右上角，RTL 布局中显示在左上角。
+
+```vue
+<Md3eBadgedBox>
+  <Md3eIcon name="inbox" label="收件箱" />
+  <template #badge>
+    <Md3eBadge :count="1200" label="1200 条未读" />
+  </template>
+</Md3eBadgedBox>
+```
+
+`Md3eBadge` 省略 `count` 和 `text` 时显示圆点。有效 `count` 优先于 `text`，超过 `max`（默认 `999`）时显示 `999+` 或自定义上限加 `+`。`text` 适合四个字符以内的短文本。使用 `v-if` 控制徽标是否显示。可用 `label` 提供读屏文案，`label=""` 隐藏徽标的读屏文案。
+
 ## 文档地址
 
 0. `weapp-vite`: https://vite.weapp.dev/

@@ -8,6 +8,8 @@ page,
   --md3e-color-on-secondary: #fff;
   --md3e-color-secondary-container: #e8def8;
   --md3e-color-on-secondary-container: #1d192b;
+  --md3e-color-error: #b3261e;
+  --md3e-color-on-error: #fff;
   --md3e-color-surface: #fdf7ff;
   --md3e-color-surface-container-low: #f7f2fa;
   --md3e-color-surface-container: #f3edf7;
@@ -27,6 +29,8 @@ page,
   --md3e-color-on-secondary: #332d41;
   --md3e-color-secondary-container: #4a4458;
   --md3e-color-on-secondary-container: #e8def8;
+  --md3e-color-error: #f2b8b5;
+  --md3e-color-on-error: #601410;
   --md3e-color-surface: #141218;
   --md3e-color-surface-container-low: #1d1b20;
   --md3e-color-surface-container: #211f26;

@@ -119,6 +119,21 @@ const saved = ref(false)
 
 `Md3eBadge` 省略 `count` 和 `text` 时显示圆点。有效 `count` 优先于 `text`，超过 `max`（默认 `999`）时显示 `999+` 或自定义上限加 `+`。`text` 适合四个字符以内的短文本。使用 `v-if` 控制徽标是否显示。可用 `label` 提供读屏文案，`label=""` 隐藏徽标的读屏文案。
 
+## md3e Modal Bottom Sheet
+
+从 `src/md3e` 导入 `Md3eModalBottomSheet`。微信端每页放一个实例，通过 `v-model` 控制开关，默认插槽放弹层内容。
+
+```vue
+<Md3eButton @tap="open = true">打开弹层</Md3eButton>
+<Md3eModalBottomSheet v-model="open" aria-label="分享文件">
+  <Md3eButton variant="text" @tap="open = false">关闭</Md3eButton>
+</Md3eModalBottomSheet>
+```
+
+- 默认以半屏为高度上限，长内容可滚动。点按或上拖顶部把手可展开，展开后可下拖收起。设置 `skip-partially-expanded` 可直接展开。
+- 点击遮罩、下拖或按系统返回键可关闭。`@dismiss` 接收 `scrim`、`swipe`、`back` 或 `handle`。直接修改 `v-model` 也可关闭。
+- `:gestures-enabled="false"` 可禁用把手交互。`@opened` 和 `@closed` 在进入和退出动画结束时触发。
+
 ## 文档地址
 
 0. `weapp-vite`: https://vite.weapp.dev/

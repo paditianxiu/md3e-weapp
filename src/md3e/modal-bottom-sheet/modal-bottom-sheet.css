@@ -1,0 +1,63 @@
+.md3e-modal-bottom-sheet {
+  --md3e-modal-bottom-sheet-height: 50vh;
+  --md3e-modal-bottom-sheet-handle-height: 48px;
+  --md3e-modal-bottom-sheet-bottom-inset: env(safe-area-inset-bottom, 0px);
+  --md3e-modal-bottom-sheet-settle: 240ms cubic-bezier(0.2, 0, 0, 1);
+
+  box-sizing: border-box;
+  padding-bottom: var(--md3e-modal-bottom-sheet-bottom-inset);
+  overflow: hidden;
+  color: var(--md3e-color-on-surface);
+  background-color: var(--md3e-color-surface-container-low);
+  border-radius: 28px 28px 0 0;
+  transform: translateY(var(--md3e-modal-bottom-sheet-drag-down, 0));
+  transition: transform var(--md3e-modal-bottom-sheet-settle);
+}
+
+.md3e-modal-bottom-sheet--expanded {
+  --md3e-modal-bottom-sheet-height: 100vh;
+}
+
+.md3e-modal-bottom-sheet__handle.md3e-modal-bottom-sheet__handle {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: var(--md3e-modal-bottom-sheet-handle-height);
+  padding: 0;
+  margin: 0 auto;
+  background: transparent;
+  border: 0;
+}
+
+.md3e-modal-bottom-sheet__handle::after {
+  border: 0;
+}
+
+.md3e-modal-bottom-sheet__grip {
+  width: 32px;
+  height: 4px;
+  background: var(--md3e-color-on-surface-variant);
+  border-radius: 999px;
+}
+
+.md3e-modal-bottom-sheet__scroll {
+  --md3e-sheet-fixed-height: calc(
+    var(--md3e-modal-bottom-sheet-handle-height) + var(--md3e-modal-bottom-sheet-bottom-inset)
+  );
+  --md3e-sheet-body-height: calc(var(--md3e-modal-bottom-sheet-height) - var(--md3e-sheet-fixed-height));
+  --md3e-sheet-drag-limit: calc(var(--md3e-sheet-body-height) + var(--md3e-modal-bottom-sheet-drag-up, 0px));
+
+  max-height: clamp(0px, var(--md3e-sheet-drag-limit), calc(100vh - var(--md3e-sheet-fixed-height)));
+  transition: max-height var(--md3e-modal-bottom-sheet-settle);
+}
+
+.md3e-modal-bottom-sheet--dragging,
+.md3e-modal-bottom-sheet--dragging .md3e-modal-bottom-sheet__scroll {
+  transition: none;
+}
+
+.md3e-modal-bottom-sheet__content {
+  padding: 0 24px 24px;
+}

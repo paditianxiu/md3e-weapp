@@ -134,6 +134,21 @@ const saved = ref(false)
 - 点击遮罩、下拖或按系统返回键可关闭。`@dismiss` 接收 `scrim`、`swipe`、`back` 或 `handle`。直接修改 `v-model` 也可关闭。
 - `:gestures-enabled="false"` 可禁用把手交互。`@opened` 和 `@closed` 在进入和退出动画结束时触发。
 
+## md3e Card
+
+从 `src/md3e` 导入 `Md3eCard`。`variant` 支持 `filled`（默认）、`elevated` 和 `outlined`。默认插槽放正文、图片或自定义布局，内容间距由插槽里的布局设置。
+
+```vue
+<Md3eCard variant="outlined" interactive aria-label="打开旅行计划" @action="openPlan">
+  <view class="plan-summary">旅行计划</view>
+  <template #actions>
+    <Md3eButton variant="text" @tap="savePlan">收藏</Md3eButton>
+  </template>
+</Md3eCard>
+```
+
+默认是静态容器。开启 `interactive` 后，点击卡片触发 `@action`，`aria-label` 为主操作提供无障碍名称。次要控件放在 `#actions` 插槽中，可独立操作。`disabled` 只禁用卡片的主操作。
+
 ## 文档地址
 
 0. `weapp-vite`: https://vite.weapp.dev/

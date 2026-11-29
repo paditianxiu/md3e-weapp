@@ -5,6 +5,8 @@ export { default as Md3eButtonGroupItem } from './button-group/ButtonGroupItem.v
 export type { ButtonGroupSelectionChange, ButtonGroupSelectionMode, ButtonGroupValue, ButtonGroupVariant } from './button-group/types'
 export { default as Md3eButton } from './button/Button.vue'
 export type { ButtonShape, ButtonSize, ButtonVariant } from './button/types'
+export { default as Md3eCard } from './card/Card.vue'
+export type { CardVariant } from './card/types'
 export type { IconName } from './icon/glyphs'
 export { default as Md3eIcon } from './icon/Icon.vue'
 export { default as Md3eModalBottomSheet } from './modal-bottom-sheet/ModalBottomSheet.vue'

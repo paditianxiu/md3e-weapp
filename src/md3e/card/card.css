@@ -1,0 +1,80 @@
+.md3e-card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--md3e-color-on-surface);
+  background: var(--md3e-color-surface-container-highest);
+  border-radius: 12px;
+}
+
+.md3e-card--elevated {
+  background: var(--md3e-color-surface-container-low);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 30%),
+    0 1px 3px 1px rgb(0 0 0 / 15%);
+}
+
+.md3e-card--outlined {
+  background: var(--md3e-color-surface);
+  border: 1px solid var(--md3e-color-outline-variant);
+}
+
+.md3e-card--filled.md3e-card--disabled {
+  background: var(--md3e-color-surface-container);
+}
+
+.md3e-card--elevated.md3e-card--disabled {
+  background: var(--md3e-color-surface);
+}
+
+.md3e-card__content {
+  position: relative;
+  z-index: 0;
+}
+
+.md3e-card--disabled .md3e-card__content {
+  opacity: 0.38;
+}
+
+/* Reset the native mini button while retaining its input and accessibility behavior. */
+.md3e-card__primary.md3e-card__primary {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+}
+
+.md3e-card__primary::after {
+  border: 0;
+}
+
+.md3e-card__state {
+  width: 100%;
+  height: 100%;
+  background: var(--md3e-color-on-surface);
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.md3e-card__primary--touching .md3e-card__state,
+.md3e-card__primary--pressed .md3e-card__state {
+  opacity: 0.1;
+  transition-duration: 60ms;
+}
+
+/* An empty slot has no hit area. A populated slot stays above the primary action. */
+.md3e-card__actions {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  max-width: 100%;
+}

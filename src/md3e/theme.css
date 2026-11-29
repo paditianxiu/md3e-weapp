@@ -13,6 +13,7 @@ page,
   --md3e-color-surface: #fdf7ff;
   --md3e-color-surface-container-low: #f7f2fa;
   --md3e-color-surface-container: #f3edf7;
+  --md3e-color-surface-container-highest: #e6e0e9;
   --md3e-color-on-surface: #1d1b20;
   --md3e-color-on-surface-variant: #49454f;
   --md3e-color-outline-variant: #cac4d0;
@@ -34,6 +35,7 @@ page,
   --md3e-color-surface: #141218;
   --md3e-color-surface-container-low: #1d1b20;
   --md3e-color-surface-container: #211f26;
+  --md3e-color-surface-container-highest: #36343b;
   --md3e-color-on-surface: #e6e0e9;
   --md3e-color-on-surface-variant: #cac4d0;
   --md3e-color-outline-variant: #49454f;

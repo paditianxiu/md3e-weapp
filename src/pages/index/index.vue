@@ -9,6 +9,7 @@ const components = [
   { name: 'Icon', description: '默认、实心和 700 字重', url: '/pages/icon/index' },
   { name: 'BadgedBox', description: '圆点、计数和短文本徽标', url: '/pages/badged-box/index' },
   { name: 'Modal Bottom Sheet', description: '半屏、展开和拖动关闭', url: '/pages/modal-bottom-sheet/index' },
+  { name: 'Card', description: '填充、阴影、描边和卡片操作', url: '/pages/card/index' },
 ]
 </script>
 

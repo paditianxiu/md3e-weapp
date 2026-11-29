@@ -1,0 +1,50 @@
+.md3e-carousel {
+  min-width: 0;
+}
+
+.md3e-carousel__viewport {
+  display: block;
+  width: 100%;
+  height: var(--md3e-carousel-height);
+}
+
+.md3e-carousel__page {
+  box-sizing: border-box;
+  height: 100%;
+}
+
+.md3e-carousel--spaced .md3e-carousel__page {
+  padding-right: var(--md3e-carousel-gap);
+}
+
+.md3e-carousel--spaced.md3e-carousel--centered .md3e-carousel__page {
+  padding-right: calc(var(--md3e-carousel-gap) / 2);
+  padding-left: calc(var(--md3e-carousel-gap) / 2);
+}
+
+.md3e-carousel__track {
+  display: inline-flex;
+  gap: var(--md3e-carousel-gap);
+  height: 100%;
+  vertical-align: top;
+}
+
+.md3e-carousel__free-item {
+  flex: none;
+  width: var(--md3e-carousel-item-width);
+  height: 100%;
+}
+
+.md3e-carousel__multi {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.md3e-carousel__mask {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--md3e-carousel-item-radius);
+}

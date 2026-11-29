@@ -1,0 +1,45 @@
+.md3e-carousel-item {
+  position: relative;
+  height: var(--md3e-carousel-height, 100%);
+  overflow: hidden;
+  color: var(--md3e-color-on-surface);
+  background: var(--md3e-color-surface-container-highest);
+  border-radius: var(--md3e-carousel-item-radius, 28px);
+}
+
+.md3e-carousel-item__content {
+  position: relative;
+  z-index: 0;
+  height: 100%;
+}
+
+.md3e-carousel-item__action.md3e-carousel-item__action {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+}
+
+.md3e-carousel-item__action::after {
+  border: 0;
+}
+
+.md3e-carousel-item__state {
+  width: 100%;
+  height: 100%;
+  background: var(--md3e-color-on-surface);
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.md3e-carousel-item__action--pressed .md3e-carousel-item__state {
+  opacity: 0.1;
+  transition-duration: 60ms;
+}

@@ -149,6 +149,24 @@ const saved = ref(false)
 
 默认是静态容器。开启 `interactive` 后，点击卡片触发 `@action`，`aria-label` 为主操作提供无障碍名称。次要控件放在 `#actions` 插槽中，可独立操作。`disabled` 只禁用卡片的主操作。
 
+## md3e Carousel
+
+从 `src/md3e` 导入 `Md3eCarousel` 和 `Md3eCarouselItem`。`items` 中的每条数据需要唯一的 `id`。在 `#item` 插槽内使用 `item` 和从零开始的 `index` 渲染任意内容。
+
+```vue
+<Md3eCarousel v-model="current" :items="destinations" layout="hero" aria-label="旅行目的地">
+  <template #item="{ item }">
+    <Md3eCarouselItem interactive :aria-label="item.title" @action="openDestination(item)">
+      <view>{{ item.title }}</view>
+    </Md3eCarouselItem>
+  </template>
+</Md3eCarousel>
+```
+
+- `layout` 支持 `multi-browse`（默认，大、中、小卡片随拖动连续变化）、`hero`（主卡靠左）、`centered-hero`（主卡居中）、`uncontained`（自由横滑）和 `full-screen`（纵向整页）。`height` 设置视口高度，默认 200 px。`item-spacing` 设置横向卡片间距，默认 8 px。`item-width` 默认 200 px，用作多卡布局的大卡首选宽度和自由横滑布局的卡片宽度。
+- 可翻页布局的 `v-model` 表示当前主卡片的索引。从零开始，手势切页触发 `@change`，并更新 `v-model`。Uncontained 的滚动位置由原生滚动组件管理。
+- `Md3eCarouselItem` 的默认插槽接受图片、文本和自定义布局。开启 `interactive` 让整张卡片触发 `@action`。静态项可以在插槽内放置独立操作。
+
 ## 文档地址
 
 0. `weapp-vite`: https://vite.weapp.dev/

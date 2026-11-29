@@ -187,3 +187,24 @@ const saved = ref(false)
 
 0. `weapp-vite`: https://vite.weapp.dev/
 1. `wevu`: https://vite.weapp.dev/wevu/
+
+## md3e TextField
+
+从 `src/md3e` 导入 `Md3eTextField`。通过 `v-model` 双向绑定字符串，或使用 `default-value` 设置组件的初始值。首页的 TextField 示例页展示了两种外观和常用输入状态。
+
+```vue
+<Md3eTextField
+  v-model="bio"
+  variant="outlined"
+  label="个人简介"
+  supporting-text="向大家介绍自己"
+  :max-length="120"
+  multiline
+/>
+```
+
+- `variant` 默认 `filled`，也可选 `outlined`。填充式的标签默认在容器内部浮动，描边式默认浮到顶部描边的缺口。设置 `label-position="above"` 可让标签始终位于容器上方。
+- `supporting-text` 显示说明，`error` 由调用方控制错误样式，`error-message` 可在错误状态替换说明。`required` 显示必填标记，校验由调用方处理。
+- `leading-icon`、`trailing-icon` 接受 Material Symbols 名称。`prefix`、`suffix` 和 `placeholder` 在标签浮起时显示。没有内部标签时也会显示。
+- `multiline` 使用自动增高的原生多行输入。设置 `max-length` 会限制长度并显示计数。`disabled` 禁止编辑。
+- 单行的 `type` 支持 `text`、`number`、`digit`、`idcard`、`password`。`@input` 和 `@confirm` 收到字符串，`@focus` 和 `@blur` 分别在获焦和失焦时触发。

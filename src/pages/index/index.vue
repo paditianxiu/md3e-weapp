@@ -12,6 +12,7 @@ const components = [
   { name: 'Card', description: '填充、阴影、描边和卡片操作', url: '/pages/card/index' },
   { name: 'Carousel', description: '横向浏览、主视觉和全屏翻页', url: '/pages/carousel/index' },
   { name: 'Switch', description: '开关状态、图标和标签', url: '/pages/switch/index' },
+  { name: 'TextField', description: '填充、描边和多行文本输入', url: '/pages/text-field/index' },
 ]
 </script>
 

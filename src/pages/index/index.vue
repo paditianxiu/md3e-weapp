@@ -1,0 +1,119 @@
+<script setup lang="ts">
+definePageJson({
+  navigationBarTitleText: 'md3e',
+})
+
+const components = [
+  { name: 'Button', description: '外观、尺寸和按压反馈', url: '/pages/button/index' },
+  { name: 'Button Group', description: '标准式、连接式和选择状态', url: '/pages/button-group/index' },
+  { name: 'Icon', description: '默认、实心和 700 字重', url: '/pages/icon/index' },
+]
+</script>
+
+<template>
+  <view class="component-index">
+    <view class="component-index__header">
+      <text class="component-index__name">md3e</text>
+      <text class="component-index__subtitle">Material 3 Expressive 组件</text>
+    </view>
+
+    <view class="component-index__list">
+      <navigator
+        v-for="component in components"
+        :key="component.url"
+        :url="component.url"
+        hover-class="component-index__entry--pressed"
+        class="component-index__entry"
+      >
+        <view>
+          <text class="component-index__title">{{ component.name }}</text>
+          <text class="component-index__description">{{ component.description }}</text>
+        </view>
+        <view class="component-index__arrow" aria-hidden="true" />
+      </navigator>
+    </view>
+  </view>
+</template>
+
+<style>
+.component-index {
+  box-sizing: border-box;
+  max-width: 640px;
+  padding: 16px 16px 40px;
+  margin: 0 auto;
+  color: var(--md3e-color-on-surface);
+}
+
+.component-index__header {
+  padding: 24px;
+  color: var(--md3e-color-on-primary-container);
+  background: var(--md3e-color-primary-container);
+  border-radius: 32px;
+}
+
+.component-index__name,
+.component-index__subtitle,
+.component-index__title,
+.component-index__description {
+  display: block;
+}
+
+.component-index__name {
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.component-index__subtitle {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.component-index__list {
+  margin-top: 12px;
+  overflow: hidden;
+  background: var(--md3e-color-surface-container-low);
+  border-radius: 24px;
+}
+
+.component-index__entry {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+}
+
+.component-index__entry + .component-index__entry {
+  border-top: 1px solid var(--md3e-color-outline-variant);
+}
+
+.component-index__entry--pressed {
+  background: var(--md3e-color-surface-container);
+}
+
+.component-index__title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.component-index__description {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--md3e-color-on-surface-variant);
+}
+
+.component-index__arrow {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 3px;
+  border-top: 2px solid var(--md3e-color-primary);
+  border-right: 2px solid var(--md3e-color-primary);
+  transform: rotate(45deg);
+}
+</style>

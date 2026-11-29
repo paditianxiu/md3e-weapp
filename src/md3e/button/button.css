@@ -1,0 +1,278 @@
+.md3e-button {
+  /* Size S is the default. The native target stays 48px tall for XS and S. */
+  --md3e-button-icon-size: 20px;
+  --md3e-button-internal-height: 40px;
+  --md3e-button-internal-padding-x: 16px;
+  --md3e-button-internal-padding-y: 10px;
+  --md3e-button-internal-gap: 8px;
+  --md3e-button-internal-outline-width: 1px;
+  --md3e-button-internal-square-radius: 12px;
+  --md3e-button-internal-pressed-radius: 8px;
+  --md3e-button-internal-font-size: 14px;
+  --md3e-button-internal-line-height: 20px;
+  --md3e-button-internal-font-weight: 500;
+  --md3e-button-internal-motion-duration: 200ms;
+  --md3e-button-internal-state-opacity: 0;
+  --md3e-button-internal-tracking: 0.1px;
+
+  /* Animate from the visible pill radius without a long clamped segment. */
+  --md3e-button-internal-round-radius: calc(var(--md3e-button-internal-height) / 2);
+  --md3e-button-internal-radius: var(--md3e-button-internal-round-radius);
+  --md3e-button-internal-container: var(--md3e-color-primary);
+  --md3e-button-internal-content: var(--md3e-color-on-primary);
+  --md3e-button-internal-container-opacity: 1;
+  --md3e-button-internal-disabled-opacity: 0.1;
+  --md3e-button-internal-outline: none;
+  --md3e-button-internal-shadow: none;
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  text-align: center;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.md3e-button::after {
+  border: 0;
+}
+
+.md3e-button--size-xs {
+  --md3e-button-internal-height: 32px;
+  --md3e-button-internal-padding-x: 12px;
+  --md3e-button-internal-padding-y: 6px;
+  --md3e-button-internal-gap: 4px;
+}
+
+.md3e-button--size-m {
+  --md3e-button-icon-size: 24px;
+  --md3e-button-internal-height: 56px;
+  --md3e-button-internal-padding-x: 24px;
+  --md3e-button-internal-padding-y: 16px;
+  --md3e-button-internal-square-radius: 16px;
+  --md3e-button-internal-pressed-radius: 12px;
+  --md3e-button-internal-font-size: 16px;
+  --md3e-button-internal-line-height: 24px;
+  --md3e-button-internal-tracking: 0.2px;
+}
+
+.md3e-button--size-l,
+.md3e-button--size-xl {
+  --md3e-button-internal-square-radius: 28px;
+  --md3e-button-internal-pressed-radius: 16px;
+  --md3e-button-internal-font-weight: 400;
+  --md3e-button-internal-tracking: 0px;
+}
+
+.md3e-button--size-l {
+  --md3e-button-icon-size: 32px;
+  --md3e-button-internal-height: 96px;
+  --md3e-button-internal-padding-x: 48px;
+  --md3e-button-internal-padding-y: 32px;
+  --md3e-button-internal-gap: 12px;
+  --md3e-button-internal-outline-width: 2px;
+  --md3e-button-internal-font-size: 24px;
+  --md3e-button-internal-line-height: 32px;
+}
+
+.md3e-button--size-xl {
+  --md3e-button-icon-size: 40px;
+  --md3e-button-internal-height: 136px;
+  --md3e-button-internal-padding-x: 64px;
+  --md3e-button-internal-padding-y: 48px;
+  --md3e-button-internal-gap: 16px;
+  --md3e-button-internal-outline-width: 3px;
+  --md3e-button-internal-font-size: 32px;
+  --md3e-button-internal-line-height: 40px;
+}
+
+.md3e-button--tonal {
+  --md3e-button-internal-container: var(--md3e-color-secondary-container);
+  --md3e-button-internal-content: var(--md3e-color-on-secondary-container);
+  --md3e-button-internal-disabled-opacity: 0.12;
+}
+
+.md3e-button--elevated {
+  --md3e-button-internal-container: var(--md3e-color-surface-container-low);
+  --md3e-button-internal-content: var(--md3e-color-primary);
+  --md3e-button-internal-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 1px 3px 1px rgb(0 0 0 / 15%);
+}
+
+.md3e-button--outlined,
+.md3e-button--text {
+  --md3e-button-internal-container: transparent;
+}
+
+.md3e-button--outlined {
+  --md3e-button-internal-content: var(--md3e-color-on-surface-variant);
+  --md3e-button-internal-outline: inset 0 0 0 var(--md3e-button-internal-outline-width)
+    var(--md3e-color-outline-variant);
+}
+
+.md3e-button--text {
+  --md3e-button-internal-content: var(--md3e-color-primary);
+}
+
+.md3e-button--square,
+.md3e-button--selected {
+  --md3e-button-internal-radius: var(--md3e-button-internal-square-radius);
+}
+
+.md3e-button--square.md3e-button--selected {
+  --md3e-button-internal-radius: var(--md3e-button-internal-round-radius);
+}
+
+.md3e-button--filled.md3e-button--toggle {
+  --md3e-button-internal-container: var(--md3e-color-surface-container);
+  --md3e-button-internal-content: var(--md3e-color-on-surface-variant);
+}
+
+.md3e-button--filled.md3e-button--selected,
+.md3e-button--elevated.md3e-button--selected {
+  --md3e-button-internal-container: var(--md3e-color-primary);
+  --md3e-button-internal-content: var(--md3e-color-on-primary);
+}
+
+.md3e-button--tonal.md3e-button--toggle {
+  --md3e-button-internal-disabled-opacity: 0.1;
+}
+
+.md3e-button--tonal.md3e-button--selected {
+  --md3e-button-internal-container: var(--md3e-color-secondary);
+  --md3e-button-internal-content: var(--md3e-color-on-secondary);
+}
+
+.md3e-button--outlined.md3e-button--selected {
+  --md3e-button-internal-container: var(--md3e-color-inverse-surface);
+  --md3e-button-internal-content: var(--md3e-color-inverse-on-surface);
+  --md3e-button-internal-outline: none;
+}
+
+.md3e-button--toggle.md3e-button--size-s {
+  --md3e-button-internal-pressed-radius: 6px;
+}
+
+.md3e-button--connected {
+  --md3e-button-internal-radius: var(--md3e-button-group-start, 8px) var(--md3e-button-group-end, 8px)
+    var(--md3e-button-group-end, 8px) var(--md3e-button-group-start, 8px);
+  --md3e-button-internal-pressed-radius: var(--md3e-button-group-start-pressed, 4px)
+    var(--md3e-button-group-end-pressed, 4px) var(--md3e-button-group-end-pressed, 4px)
+    var(--md3e-button-group-start-pressed, 4px);
+
+  width: 100%;
+}
+
+.md3e-button--connected.md3e-button--selected {
+  --md3e-button-internal-radius: var(--md3e-button-internal-round-radius);
+}
+
+.md3e-button--touching:not(.md3e-button--disabled),
+.md3e-button--pressed:not(.md3e-button--disabled) {
+  --md3e-button-internal-radius: var(--md3e-button-internal-pressed-radius);
+  --md3e-button-internal-motion-duration: 95ms;
+  --md3e-button-internal-state-opacity: 0.1;
+}
+
+.md3e-button.md3e-button--disabled {
+  --md3e-button-internal-container: var(--md3e-color-on-surface);
+  --md3e-button-internal-content: var(--md3e-color-on-surface);
+  --md3e-button-internal-container-opacity: var(--md3e-button-internal-disabled-opacity);
+  --md3e-button-internal-shadow: none;
+
+  background: transparent;
+  opacity: 1;
+}
+
+.md3e-button--outlined.md3e-button--disabled:not(.md3e-button--selected),
+.md3e-button--text.md3e-button--disabled {
+  --md3e-button-internal-container: transparent;
+}
+
+.md3e-button--outlined.md3e-button--disabled:not(.md3e-button--selected) {
+  --md3e-button-internal-content: var(--md3e-color-on-surface-variant);
+}
+
+.md3e-button__surface {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  max-width: 100%;
+  min-height: var(--md3e-button-internal-height);
+  padding: var(--md3e-button-internal-padding-y) var(--md3e-button-internal-padding-x);
+  overflow: hidden;
+  border-radius: var(--md3e-button-internal-radius);
+  box-shadow: var(--md3e-button-internal-shadow);
+  transition:
+    border-radius var(--md3e-button-internal-motion-duration) cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 150ms ease;
+}
+
+.md3e-button--connected .md3e-button__surface {
+  width: 100%;
+}
+
+.md3e-button__surface::before,
+.md3e-button__surface::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  border-radius: inherit;
+}
+
+.md3e-button__surface::before {
+  background-color: var(--md3e-button-internal-container);
+  box-shadow: var(--md3e-button-internal-outline);
+  opacity: var(--md3e-button-internal-container-opacity);
+  transition: background-color 150ms ease;
+}
+
+.md3e-button__surface::after {
+  background-color: var(--md3e-button-internal-content);
+  opacity: var(--md3e-button-internal-state-opacity);
+  transition:
+    opacity var(--md3e-button-internal-motion-duration) ease-out,
+    background-color 150ms ease;
+}
+
+.md3e-button__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: var(--md3e-button-internal-gap);
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  font-family: Roboto, system-ui, sans-serif;
+  font-size: var(--md3e-button-internal-font-size);
+  font-weight: var(--md3e-button-internal-font-weight);
+  line-height: var(--md3e-button-internal-line-height);
+  color: var(--md3e-button-internal-content);
+  letter-spacing: var(--md3e-button-internal-tracking);
+  transition: color 150ms ease;
+}
+
+.md3e-button__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.md3e-button--connected .md3e-button__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.md3e-button--disabled .md3e-button__content {
+  opacity: 0.38;
+}

@@ -1,0 +1,30 @@
+.md3e-button-group-item {
+  flex: none;
+  white-space: nowrap;
+}
+
+.md3e-button-group-item--connected {
+  --md3e-button-group-outer: var(--md3e-button-group-round);
+  --md3e-button-group-start: var(--md3e-button-group-inner);
+  --md3e-button-group-end: var(--md3e-button-group-inner);
+  --md3e-button-group-start-pressed: var(--md3e-button-group-inner-pressed);
+  --md3e-button-group-end-pressed: var(--md3e-button-group-inner-pressed);
+
+  flex: 1 0 0;
+  min-width: 58px;
+}
+
+.md3e-button-group-item--connected.md3e-button-group-item--square {
+  --md3e-button-group-outer: var(--md3e-button-group-inner);
+  --md3e-button-group-outer-pressed: var(--md3e-button-group-inner-pressed);
+}
+
+.md3e-button-group-item--connected:first-child {
+  --md3e-button-group-start: var(--md3e-button-group-outer);
+  --md3e-button-group-start-pressed: var(--md3e-button-group-outer-pressed, var(--md3e-button-group-outer));
+}
+
+.md3e-button-group-item--connected:last-child {
+  --md3e-button-group-end: var(--md3e-button-group-outer);
+  --md3e-button-group-end-pressed: var(--md3e-button-group-outer-pressed, var(--md3e-button-group-outer));
+}

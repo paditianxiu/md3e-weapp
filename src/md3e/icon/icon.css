@@ -1,0 +1,29 @@
+@import './icon-font.css';
+
+.md3e-icon {
+  --md3e-icon-resolved-size: var(--md3e-icon-size, var(--md3e-button-icon-size, 24px));
+
+  display: inline-block;
+  flex: none;
+  width: var(--md3e-icon-resolved-size);
+  height: var(--md3e-icon-resolved-size);
+  overflow: hidden;
+  font-family: 'Md3e Rounded Catalog', sans-serif;
+  font-size: var(--md3e-icon-resolved-size);
+  font-style: normal;
+  font-weight: 400;
+  font-optical-sizing: none;
+  line-height: 1;
+  vertical-align: middle;
+  color: currentcolor;
+  text-align: center;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: nowrap;
+  user-select: none;
+  direction: ltr;
+}
+
+.md3e-icon--adjustable {
+  font-family: 'Md3e Symbols Adjustable', sans-serif;
+}

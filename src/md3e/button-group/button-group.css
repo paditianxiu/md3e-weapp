@@ -1,0 +1,46 @@
+.md3e-button-group {
+  --md3e-button-group-gap: 12px;
+  --md3e-button-group-round: 20px;
+  --md3e-button-group-inner: 8px;
+  --md3e-button-group-inner-pressed: 4px;
+
+  display: inline-flex;
+  gap: var(--md3e-button-group-gap);
+  align-items: flex-start;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.md3e-button-group--size-xs {
+  --md3e-button-group-gap: 18px;
+  --md3e-button-group-round: 16px;
+}
+
+.md3e-button-group--size-m,
+.md3e-button-group--size-l,
+.md3e-button-group--size-xl {
+  --md3e-button-group-gap: 8px;
+}
+
+.md3e-button-group--size-m {
+  --md3e-button-group-round: 28px;
+}
+
+.md3e-button-group--size-l {
+  --md3e-button-group-round: 48px;
+  --md3e-button-group-inner: 16px;
+  --md3e-button-group-inner-pressed: 12px;
+}
+
+.md3e-button-group--size-xl {
+  --md3e-button-group-round: 68px;
+  --md3e-button-group-inner: 20px;
+  --md3e-button-group-inner-pressed: 16px;
+}
+
+.md3e-button-group--connected {
+  --md3e-button-group-gap: 2px;
+
+  display: flex;
+  width: 100%;
+}

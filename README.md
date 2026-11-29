@@ -1,0 +1,110 @@
+# weapp-vite-wevu-template
+
+`weapp-vite` + `wevu`（Vue SFC）最小模板。
+
+## 使用方式
+
+### 开发
+
+- `pnpm dev`
+
+- `pnpm dev --open` 可以打包并直接启动微信开发者工具
+
+### 推荐写法
+
+- 页面/组件优先使用 Vue `<script setup>`（编译宏）写法
+- 配置使用 `<json>` 自定义块
+- `app.json` 里的 `pages` 通过 `weapp-vite/auto-routes` 自动生成
+- layout、分包、router 等验证性示例在 `e2e-apps/template-wevu-regression`
+
+### 构建
+
+`pnpm build`
+
+### Web 预览与构建
+
+- `pnpm dev:web`
+- `pnpm build:web`
+
+### 打开微信开发者工具
+
+`pnpm open`
+
+## md3e Button
+
+从首页进入 Button 示例页，可以查看五种外观、五档尺寸以及按压、禁用和选中效果。主题变量在 `src/md3e/theme.css` 中，并由 `src/app.vue` 引入。给任意容器添加 `md3e-theme--dark` 可切换该容器内的组件主题。
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+import { Md3eButton } from '../../md3e'
+
+const saved = ref(false)
+</script>
+
+<template>
+  <Md3eButton variant="tonal" v-model:selected="saved">
+    {{ saved ? '已收藏' : '收藏' }}
+  </Md3eButton>
+</template>
+```
+
+| 接口 | 取值或用途 | 默认值 |
+| --- | --- | --- |
+| `variant` | `filled`、`tonal`、`elevated`、`outlined`、`text` | `filled` |
+| `size` | `xs`、`s`、`m`、`l`、`xl` | `s` |
+| `shape` | `round`、`square` | `round` |
+| `disabled` | 禁止点按与状态切换 | `false` |
+| `v-model:selected` | 传入布尔值可开启切换行为，适用于前四种外观 | 常规按钮 |
+| `aria-label` | 自定义读屏标签 | 使用按钮内容 |
+| `@tap` | 点按事件，回调参数为微信触摸事件 | |
+| 默认插槽 | 按钮文案 | |
+| `#icon` | 前缀图标，可用 `--md3e-button-icon-size` 跟随尺寸 | |
+
+
+## md3e Button Group
+
+从 `src/md3e` 导入 `Md3eButtonGroup` 和 `Md3eButtonGroupItem`。每个 `Item` 使用组内唯一的字符串或数字 `value`，默认插槽放文案，`#icon` 放前缀图标。
+
+```vue
+<Md3eButtonGroup
+  v-model="period"
+  variant="connected"
+  selection-mode="single"
+  disallow-empty-selection
+  aria-label="时间范围"
+>
+  <Md3eButtonGroupItem value="day">日</Md3eButtonGroupItem>
+  <Md3eButtonGroupItem value="week">周</Md3eButtonGroupItem>
+  <Md3eButtonGroupItem value="month">月</Md3eButtonGroupItem>
+</Md3eButtonGroup>
+```
+
+- `variant` 默认 `standard`，按内容宽度排列。`connected` 等宽排列，选中项显示为胶囊形。
+- `selection-mode` 支持 `none`、`single`、`multiple`。`v-model` 是选中值数组，单选时最多一项。省略 `v-model` 时可以用 `default-value` 设初始值。
+- `disallow-empty-selection` 会阻止点按取消最后一个选中项。需要初始选中时，用 `v-model` 或 `default-value` 指定初始项。
+- 组上的 `size`、`shape`、`button-variant` 和 `disabled` 会传给组内按钮。`Item` 可以指定 `variant` 或单独禁用。选择组中的 `text` 样式会使用 `filled` 切换按钮。
+- `@action` 收到点按项的 `value`，`@selection-change` 收到 `{ value, selected, values }`。`Item` 还提供 `@tap`。
+
+## md3e Icon
+
+从 `src/md3e` 导入 `Md3eIcon` 和 `IconName`。内置参考版 Material Symbols Rounded 2.975 的全部 4,301 个名称（4,001 个不同码点）。所有图标都可离线使用，并用 `fill` 切换填充。所有图标默认使用固定的 400 字重、0 灰度和 24 光学尺寸。93 个常用字形及其别名还支持通过 `weight`、`grade` 和 `optical-size` 调节这三个轴。
+
+```vue
+<Md3eIcon name="search" :size="24" label="搜索" />
+<Md3eButton variant="tonal">
+  <template #icon>
+    <Md3eIcon name="favorite" fill />
+  </template>
+  收藏
+</Md3eButton>
+```
+
+独立使用时默认 24 px。在按钮的 `#icon` 插槽里，默认继承按钮的图标尺寸和颜色。图标默认对读屏隐藏，独立传达含义时可设置 `label`。
+
+全量名称和字体由 `scripts/generate-icon-font.py` 从参考项目的 `packages/m3e-tokens/fonts` 目录生成。需要为更多名称开放其余三个轴时，可以把它们添加到脚本的 `VARIABLE_NAMES` 后重新生成。
+
+## 文档地址
+
+0. `weapp-vite`: https://vite.weapp.dev/
+1. `wevu`: https://vite.weapp.dev/wevu/

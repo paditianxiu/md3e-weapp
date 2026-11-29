@@ -11,6 +11,7 @@ const components = [
   { name: 'Modal Bottom Sheet', description: '半屏、展开和拖动关闭', url: '/pages/modal-bottom-sheet/index' },
   { name: 'Card', description: '填充、阴影、描边和卡片操作', url: '/pages/card/index' },
   { name: 'Carousel', description: '横向浏览、主视觉和全屏翻页', url: '/pages/carousel/index' },
+  { name: 'Switch', description: '开关状态、图标和标签', url: '/pages/switch/index' },
 ]
 </script>
 

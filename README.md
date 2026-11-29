@@ -167,6 +167,22 @@ const saved = ref(false)
 - 可翻页布局的 `v-model` 表示当前主卡片的索引。从零开始，手势切页触发 `@change`，并更新 `v-model`。Uncontained 的滚动位置由原生滚动组件管理。
 - `Md3eCarouselItem` 的默认插槽接受图片、文本和自定义布局。开启 `interactive` 让整张卡片触发 `@action`。静态项可以在插槽内放置独立操作。
 
+## md3e Switch
+
+从 `src/md3e` 导入 `Md3eSwitch`。`v-model` 绑定布尔值，用户切换时 `@change` 收到新值。独立使用时可用 `default-checked` 设初始值。`disabled` 禁用交互。
+
+```vue
+<Md3eSwitch
+  v-model="notifications"
+  label="消息通知"
+  label-position="start"
+  checked-icon="check"
+  unchecked-icon="close"
+/>
+```
+
+`checked-icon` 和 `unchecked-icon` 接受 `Md3eIcon` 的图标名称，可分别省略。标签默认显示在轨道末侧，`label-position="start"` 将它放到起始侧。只有开关图形时可用 `aria-label` 提供读屏名称。
+
 ## 文档地址
 
 0. `weapp-vite`: https://vite.weapp.dev/

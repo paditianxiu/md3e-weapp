@@ -189,8 +189,11 @@
   --md3e-button-internal-content: var(--md3e-color-on-surface);
   --md3e-button-internal-container-opacity: var(--md3e-button-internal-disabled-opacity);
   --md3e-button-internal-shadow: none;
+}
 
-  background: transparent;
+/* Override the native disabled background in WeChat style v2. */
+.md3e-button.md3e-button.md3e-button--disabled {
+  background-color: transparent;
   opacity: 1;
 }
 

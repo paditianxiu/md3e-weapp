@@ -1,0 +1,179 @@
+.md3e-tab.md3e-tab {
+  --md3e-tab-selected-color: var(--md3e-color-primary);
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 0;
+  align-items: stretch;
+  justify-content: center;
+  width: auto;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 16px;
+  margin: 0;
+  overflow: visible;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--md3e-color-on-surface-variant);
+  text-align: center;
+  letter-spacing: 0.1px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  transition: color 160ms ease-out;
+}
+
+.md3e-tab::after {
+  border: 0;
+}
+
+.md3e-tab.md3e-tab--secondary {
+  --md3e-tab-selected-color: var(--md3e-color-on-surface);
+}
+
+.md3e-tab.md3e-tab--scrollable {
+  flex: none;
+  min-width: 90px;
+}
+
+.md3e-tab.md3e-tab--stacked {
+  min-height: 72px;
+}
+
+.md3e-tab.md3e-tab--selected {
+  color: var(--md3e-tab-selected-color);
+}
+
+/* Override native button disabled colors and the disabled background. */
+.md3e-tab.md3e-tab.md3e-tab--disabled {
+  color: var(--md3e-color-on-surface);
+  background: transparent;
+}
+
+.md3e-tab--disabled .md3e-tab__content {
+  opacity: 0.38;
+}
+
+.md3e-tab__content {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 0;
+}
+
+.md3e-tab--leading .md3e-tab__content {
+  flex-direction: row;
+  gap: 8px;
+}
+
+.md3e-tab__icon,
+.md3e-tab__label-box {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.md3e-tab__icon {
+  flex: none;
+}
+
+.md3e-tab__label {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+}
+
+.md3e-tab--leading .md3e-tab__label,
+.md3e-tab--scrollable .md3e-tab__label {
+  display: block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.md3e-tab__badge {
+  position: absolute;
+  top: -4px;
+  left: calc(100% - 6px);
+  z-index: 1;
+  display: flex;
+  pointer-events: none;
+}
+
+.md3e-tab__state {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: currentcolor;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+
+.md3e-tab--touching .md3e-tab__state,
+.md3e-tab--pressed .md3e-tab__state {
+  opacity: 0.1;
+  transition-duration: 45ms;
+}
+
+.md3e-tab__content::after,
+.md3e-tab--secondary::before {
+  position: absolute;
+  bottom: 0;
+  z-index: 2;
+  height: 3px;
+  pointer-events: none;
+  content: '';
+  background-color: var(--md3e-color-primary);
+  opacity: 0;
+  transition:
+    opacity 140ms ease-out,
+    transform 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.md3e-tab__content::after {
+  left: 50%;
+  width: 100%;
+  min-width: 24px;
+  border-radius: 3px 3px 0 0;
+  transform: translateX(-50%) scaleX(0.65);
+}
+
+.md3e-tab--secondary .md3e-tab__content::after {
+  content: none;
+}
+
+.md3e-tab--secondary::before {
+  right: 0;
+  left: 0;
+  transform: scaleX(0.65);
+}
+
+.md3e-tab--selected .md3e-tab__content::after {
+  opacity: 1;
+  transform: translateX(-50%) scaleX(1);
+}
+
+.md3e-tab--selected.md3e-tab--secondary::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md3e-tab.md3e-tab,
+  .md3e-tab__state,
+  .md3e-tab__content::after,
+  .md3e-tab--secondary::before {
+    transition: none;
+  }
+}

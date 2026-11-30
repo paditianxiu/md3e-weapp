@@ -795,3 +795,23 @@ const destinations: NavigationDestination[] = [
 - `leading-icon`、`trailing-icon` 接受 Material Symbols 名称。`prefix`、`suffix` 和 `placeholder` 在标签浮起时显示。没有内部标签时也会显示。
 - `multiline` 使用自动增高的原生多行输入。设置 `max-length` 会限制长度并显示计数。`disabled` 禁止编辑。
 - 单行的 `type` 支持 `text`、`number`、`digit`、`idcard`、`password`。`@input` 和 `@confirm` 收到字符串，`@focus` 和 `@blur` 分别在获焦和失焦时触发。
+
+## md3e Tabs
+
+从 `src/md3e` 导入 `Md3eTabs`、`Md3eTab`、`Md3eTabPanel`。将标签放到 `#tabs`，面板放到默认插槽。每个标签使用唯一的 `value`，对应面板使用相同的值。
+
+```vue
+<Md3eTabs v-model="currentTab" aria-label="旅行">
+  <template #tabs>
+    <Md3eTab value="flights" label="航班" icon="flight" />
+    <Md3eTab value="trips" label="行程" icon="luggage" :badge="3" />
+  </template>
+  <Md3eTabPanel value="flights"><text>暂无即将出发的航班。</text></Md3eTabPanel>
+  <Md3eTabPanel value="trips"><text>已规划三段行程。</text></Md3eTabPanel>
+</Md3eTabs>
+```
+
+- `Tabs` 支持 `variant="primary"`（默认，指示条与标签内容对齐）和 `variant="secondary"`（指示条占满标签宽度）。`scrollable` 开启横向滚动。`icon-position="leading"` 让图标排在文字前，默认排在文字上方。
+- `v-model`、`default-value` 和 `value` 支持字符串或数字。省略 `v-model` 或传入 `null` 时，组件使用可用的 `default-value` 或第一个未禁用的标签。点击其他可用标签时依次触发 `update:modelValue` 和 `change`，参数为新标签的值。
+- `Tab` 可通过 `label` 或默认插槽提供文字。纯图标标签可以用 `aria-label` 命名。`badge` 接受 `true`（圆点）、数字（计数）或文本。`disabled` 可用于单个标签或整组。
+- 切换时只显示选中面板。其余面板保持挂载，保留已有状态。

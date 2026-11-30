@@ -33,9 +33,9 @@ const output = resolve(argv[2] ?? 'dist')
 const definitions = {}
 const templates = {}
 for (const name of ['MenuTrigger', 'Menu', 'MenuSection', 'MenuItem']) {
-  load(resolve(output, `md3e/menu/${name}.js`))
+  load(resolve(output, `pages/components/menu/${name}.js`))
   definitions[name] = native
-  templates[name] = readFileSync(resolve(output, `md3e/menu/${name}.wxml`), 'utf8')
+  templates[name] = readFileSync(resolve(output, `pages/components/menu/${name}.wxml`), 'utf8')
 }
 const wxml = templates.MenuTrigger
 assert.match(wxml, /<block wx:if="\{\{mounted\}\}">\s*<page-container\b/, 'the native container itself must be conditional; hidden containers still occupy the single page host')
@@ -387,7 +387,7 @@ function mount(name, overrides = {}, parent) {
 }
 
 // Verify placement math with real source and no mini-program host dependencies.
-const source = readFileSync('src/md3e/menu/position.ts', 'utf8')
+const source = readFileSync('src/pages/components/menu/position.ts', 'utf8')
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText
 const positionModule = { exports: {} }
 compileFunction(compiled, ['exports'])(positionModule.exports)

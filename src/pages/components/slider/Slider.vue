@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { IconName } from '../icon/glyphs'
+import type { IconName } from '../../../md3e/icon/glyphs'
 import type { SliderDirection, SliderOrientation, SliderSize, SliderVariant } from './types'
 import { computed, nextTick, onDetached, onHide, onReady, onResize, onShow, ref, useBoundingClientRect, watch } from 'wevu'
-import Md3eIcon from '../icon/Icon.vue'
+import Md3eIcon from '../../../md3e/icon/Icon.vue'
 import { finiteSliderNumber, sliderFraction, sliderLayout, sliderPosition, sliderScale, sliderSizes, sliderValue } from './slider'
 
 defineOptions({ name: 'Md3eSlider', options: { virtualHost: true } })

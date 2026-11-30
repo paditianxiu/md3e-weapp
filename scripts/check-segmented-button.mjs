@@ -321,7 +321,8 @@ for (const kind of [single, multiple]) {
 assert.equal(timers.size, 0)
 assert.deepEqual(diagnostics, [])
 assert.throws(() => mount(button, { value: 'orphan' }), /Md3eSegmentedButton must be inside/)
-assert.ok(JSON.parse(readFileSync(resolve(output, 'app.json'), 'utf8')).pages.includes('pages/segmented-button/index'))
+const app = JSON.parse(readFileSync(resolve(output, 'app.json'), 'utf8'))
+assert.ok(app.subPackages.some(pkg => pkg.root === 'pages' && pkg.pages.includes('segmented-button/index')))
 const page = resolve(output, 'pages/segmented-button/index.json')
 for (const component of Object.values(JSON.parse(readFileSync(page, 'utf8')).usingComponents)) {
   const base = component.startsWith('/') ? resolve(output, `.${component}`) : resolve(dirname(page), component)

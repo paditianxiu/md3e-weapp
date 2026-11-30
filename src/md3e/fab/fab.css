@@ -175,3 +175,46 @@
   --md3e-fab-internal-label-track: 0fr;
   --md3e-fab-internal-label-opacity: 0;
 }
+
+.md3e-fab--menu .md3e-fab__surface {
+  transition:
+    width 240ms cubic-bezier(0.2, 0, 0, 1),
+    min-width 240ms cubic-bezier(0.2, 0, 0, 1),
+    height 240ms cubic-bezier(0.2, 0, 0, 1),
+    border-radius 240ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 160ms ease-out,
+    color 160ms ease-out;
+}
+
+.md3e-fab--menu.md3e-fab--menu-open {
+  --md3e-fab-internal-size: 56px;
+  --md3e-fab-internal-radius: 28px;
+}
+
+.md3e-fab--menu .md3e-fab__icon {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 130ms ease-out,
+    transform 210ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.md3e-fab--menu .md3e-fab__icon--close,
+.md3e-fab--menu-open .md3e-fab__icon {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.md3e-fab--menu-open .md3e-fab__icon--close {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md3e-fab--menu .md3e-fab__surface,
+  .md3e-fab--menu .md3e-fab__icon {
+    transition: none;
+  }
+}

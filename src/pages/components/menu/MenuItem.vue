@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { IconName } from '../icon/glyphs'
+import type { IconName } from '../../../md3e/icon/glyphs'
 import type { MenuContext, MenuItemOrder } from './context'
 import type { MenuValue } from './types'
 import { computed, inject, onDetached, watch } from 'wevu'
-import Md3eIcon from '../icon/Icon.vue'
+import Md3eIcon from '../../../md3e/icon/Icon.vue'
 import { menuContextKey, menuSectionContextKey } from './context'
 
 defineOptions({ name: 'Md3eMenuItem', options: { virtualHost: true } })

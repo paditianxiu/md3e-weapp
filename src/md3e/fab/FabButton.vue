@@ -14,10 +14,14 @@ const props = withDefaults(defineProps<{
   ariaLabel?: string
   extended?: boolean
   expanded?: boolean
+  menuOpen?: boolean | null
+  menuCloseIcon?: IconName
 }>(), {
   size: 'baseline',
   color: 'primary-container',
   expanded: true,
+  menuOpen: null,
+  menuCloseIcon: 'close',
 })
 
 const emit = defineEmits<{ tap: [event: WechatMiniprogram.TouchEvent] }>()
@@ -66,11 +70,15 @@ onDetached(cancelPress)
         'md3e-fab--collapsed': collapsed,
         'md3e-fab--has-icon': icon,
         'md3e-fab--pressed': pressed,
+        'md3e-fab--menu': menuOpen !== null,
+        'md3e-fab--menu-open': menuOpen === true,
       },
     ]"
     size="mini"
     aria-role="button"
     :aria-label="ariaLabel || label"
+    :aria-haspopup="menuOpen !== null ? 'menu' : undefined"
+    :aria-expanded="menuOpen === null ? undefined : menuOpen ? 'true' : 'false'"
     hover-class="md3e-fab--touching"
     :hover-start-time="0"
     :hover-stay-time="80"
@@ -84,6 +92,9 @@ onDetached(cancelPress)
       <view class="md3e-fab__state" aria-hidden="true" />
       <view v-if="icon" class="md3e-fab__icon" aria-hidden="true">
         <Md3eIcon :name="icon" :size="iconSize" />
+      </view>
+      <view v-if="menuOpen !== null" class="md3e-fab__icon md3e-fab__icon--close" aria-hidden="true">
+        <Md3eIcon :name="menuCloseIcon" :size="24" />
       </view>
       <view v-if="extended" class="md3e-fab__label" :aria-hidden="collapsed">
         <text>{{ label }}</text>

@@ -37,12 +37,12 @@ function load(file) {
   return module.exports
 }
 const paths = {
-  Base: 'md3e/navigation/NavigationBarBase',
-  Short: 'md3e/short-navigation-bar/ShortNavigationBar',
-  Legacy: 'md3e/navigation-bar/NavigationBar',
-  WideRail: 'md3e/wide-navigation-rail/WideNavigationRail',
-  LegacyRail: 'md3e/navigation-rail/NavigationRail',
-  ModalRail: 'md3e/modal-wide-navigation-rail/ModalWideNavigationRail',
+  Base: 'pages/components/navigation/NavigationBarBase',
+  Short: 'pages/components/short-navigation-bar/ShortNavigationBar',
+  Legacy: 'pages/components/navigation-bar/NavigationBar',
+  WideRail: 'pages/components/wide-navigation-rail/WideNavigationRail',
+  LegacyRail: 'pages/components/navigation-rail/NavigationRail',
+  ModalRail: 'pages/components/modal-wide-navigation-rail/ModalWideNavigationRail',
   Demo: 'pages/navigation-bar/index',
   RailDemo: 'pages/navigation-rail/index',
 }
@@ -476,8 +476,9 @@ assert.match(templates.ModalRail, /aria-modal="true"/)
 await flush()
 assert.equal(timers.size, 0, 'all timers are released')
 assert.deepEqual(diagnostics, [], 'normal usage emits no runtime diagnostics')
-assert.ok(JSON.parse(readFileSync(resolve(output, 'app.json'), 'utf8')).pages.includes('pages/navigation-bar/index'))
-assert.ok(JSON.parse(readFileSync(resolve(output, 'app.json'), 'utf8')).pages.includes('pages/navigation-rail/index'))
+const app = JSON.parse(readFileSync(resolve(output, 'app.json'), 'utf8'))
+assert.ok(app.subPackages.some(pkg => pkg.root === 'pages' && pkg.pages.includes('navigation-bar/index')))
+assert.ok(app.subPackages.some(pkg => pkg.root === 'pages' && pkg.pages.includes('navigation-rail/index')))
 for (const path of Object.values(paths)) {
   const file = resolve(output, `${path}.json`)
   for (const component of Object.values(JSON.parse(readFileSync(file, 'utf8')).usingComponents)) {

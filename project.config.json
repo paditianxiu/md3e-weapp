@@ -23,7 +23,7 @@
     "compileHotReLoad": false,
     "skylineRenderEnable": false,
     "packNpmManually": true,
-    "es6": true,
+    "es6": false,
     "minifyWXML": true
   },
   "simulatorType": "wechat",

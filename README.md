@@ -14,7 +14,8 @@
 
 - 页面/组件优先使用 Vue `<script setup>`（编译宏）写法
 - 配置使用 `<json>` 自定义块
-- `app.json` 里的 `pages` 通过 `weapp-vite/auto-routes` 自动生成
+- `weapp-vite/auto-routes` 将 `src/home/` 下的首页登记到主包，将 `src/pages/` 下的示例页登记到分包
+- 进度、导航等组件位于 `src/pages/components/`，随示例页打包。示例页统一从 `src/md3e` 导入组件。
 - layout、分包、router 等验证性示例在 `e2e-apps/template-wevu-regression`
 
 ### 构建
@@ -497,7 +498,7 @@ InputChip 也可以独立使用：`v-model` 绑定布尔值，`default-selected`
 
 动画在页面隐藏、卸载时停止，显示后从暂停位置继续。组件提供 `progressbar` 角色；确定模式提供 0–100 范围和当前百分比，不确定模式省略数值属性。通过 `reduced-motion` 显式控制减少动态效果。
 
-波浪由参考项目的路径离线生成矢量字体，配合原生 view 裁剪绘制，不依赖浏览器 SVG、Canvas 或动画帧 API。维护时可用 `node scripts/generate-progress.mjs ../m3exp-web [python路径]` 再生；仅生成脚本需要 Python 的 `fonttools` / `brotli`。来源和修改说明见 `src/md3e/progress/NOTICE` 与 `LICENSE`。
+波浪由参考项目的路径离线生成矢量字体，配合原生 view 裁剪绘制，不依赖浏览器 SVG、Canvas 或动画帧 API。维护时可用 `node scripts/generate-progress.mjs ../m3exp-web [python路径]` 再生；仅生成脚本需要 Python 的 `fonttools` / `brotli`。来源和修改说明见 `src/pages/components/progress/NOTICE` 与 `LICENSE`。
 
 ## md3e LoadingIndicator
 
@@ -524,7 +525,7 @@ InputChip 也可以独立使用：`v-model` 绑定布尔值，`default-selected`
 
 在祖先容器设置 `--md3e-loading-indicator-size`、`--md3e-loading-indicator-color` 和 `--md3e-loading-indicator-container-color` 可覆盖尺寸、形状颜色和容器颜色，`size` 属性优先于继承的尺寸变量。当前提供参考项目的默认形状序列。
 
-矢量字体及动画数据可用 `node scripts/generate-loading-indicator.mjs ../m3exp-web [python路径]` 重新生成；仅该维护脚本需要 Python 的 `fonttools` 和 `brotli`，小程序运行与常规构建不需要它们。来源及许可见 `src/md3e/loading-indicator/NOTICE` 和 `LICENSE`。
+矢量字体及动画数据可用 `node scripts/generate-loading-indicator.mjs ../m3exp-web [python路径]` 重新生成；仅该维护脚本需要 Python 的 `fonttools` 和 `brotli`，小程序运行与常规构建不需要它们。来源及许可见 `src/pages/components/loading-indicator/NOTICE` 和 `LICENSE`。
 
 ## md3e Menu / MenuItem / MenuSection / MenuTrigger
 
@@ -815,3 +816,49 @@ const destinations: NavigationDestination[] = [
 - `v-model`、`default-value` 和 `value` 支持字符串或数字。省略 `v-model` 或传入 `null` 时，组件使用可用的 `default-value` 或第一个未禁用的标签。点击其他可用标签时依次触发 `update:modelValue` 和 `change`，参数为新标签的值。
 - `Tab` 可通过 `label` 或默认插槽提供文字。纯图标标签可以用 `aria-label` 命名。`badge` 接受 `true`（圆点）、数字（计数）或文本。`disabled` 可用于单个标签或整组。
 - 切换时只显示选中面板。其余面板保持挂载，保留已有状态。
+
+## md3e Tooltip
+
+从 `src/md3e` 导入 `Md3eTooltipTrigger`、`Md3ePlainTooltip` 和 `Md3eRichTooltip`。`#trigger` 插槽放触发控件，默认插槽放一个提示组件。
+
+```vue
+<Md3eTooltipTrigger trigger="tap" position="below">
+  <template #trigger><Md3eButton>权限说明</Md3eButton></template>
+  <Md3eRichTooltip subhead="管理权限" action-label="申请访问" caret @action="requestAccess">
+    访问共享文件前，请先向管理员申请权限。
+  </Md3eRichTooltip>
+</Md3eTooltipTrigger>
+```
+
+- 默认长按显示，定位完成后 1500ms 自动关闭。可用 `duration` 修改毫秒数，用 `persistent` 保持显示。`trigger="tap"` 时点击打开，再点锚点或外部关闭。
+- `position` 支持 `above`、`below`、`left`、`right`、`start` 和 `end`，默认为 `above`。`direction="rtl"` 会反转 `start` 和 `end`。空间不足时提示自动换边。
+- 显隐支持 `v-model`、`default-open` 和 `disabled`。触发后发出 `open-change`，关闭时可通过 `dismiss` 获取原因。
+- 两种提示都支持 `text`、默认插槽和 `caret`。丰富提示还支持 `subhead` 和 `action-label`。点击操作按钮发出 `action` 并关闭提示。
+
+## md3e TopAppBar
+
+从 `src/md3e` 导入 `Md3eTopAppBar`。`#navigation` 放导航按钮，`#actions` 放尾部操作。
+
+```vue
+<Md3eTopAppBar variant="large-flexible" title="收件箱" subtitle="8 条消息"
+  scroll-behavior="exit-until-collapsed" :scroll-top="scrollTop">
+  <template #navigation><Md3eIconButton icon="arrow_back" aria-label="返回" @tap="goBack" /></template>
+  <template #actions><Md3eIconButton icon="search" aria-label="搜索" @tap="openSearch" /></template>
+</Md3eTopAppBar>
+```
+
+- `variant` 支持 `small`（默认）、`center-aligned`、`medium-flexible`、`large-flexible` 和 `two-rows`。双行变体可用 `expanded-title` 与 `expanded-subtitle` 单独设置展开后的内容。
+- 从页面滚动事件或 `scroll-view` 的 `@scroll` 取得 `scrollTop`，并传给 `scroll-top`。`pinned` 只改变底色，`enter-always` 在回滚时立即展开，`exit-until-collapsed` 在回到顶部时恢复为完整高度。双行变体折叠时保留顶部操作行。
+- `sticky` 让组件吸附在滚动容器顶部。也可把它放在独立的 `scroll-view` 上方。应用栏默认在小程序页面内容区内使用。
+
+## md3e FabMenu
+
+从 `src/md3e` 导入 `Md3eFabMenu`。通过 `items` 传入带唯一 `key` 的操作项。每项包含 `label`，也可以添加 `icon` 或设置 `disabled`。
+
+```vue
+<Md3eFabMenu v-model="open" :items="actions" aria-label="新建" fixed @select="handleAction" />
+```
+
+- `v-model` 控制显隐，也可以用 `default-open` 指定初始状态。点击关闭按钮、菜单外部或可用选项都会收起菜单。`select` 接收完整的选项对象，`dismiss` 接收关闭原因。
+- `size` 支持 `baseline`、`medium` 和 `large`，对应关闭前的 FAB 尺寸。`color` 支持 `primary`、`secondary` 和 `tertiary`。`align` 支持 `start`、`center` 和 `end`，默认为 `end`。
+- 默认随布局放置，添加 `fixed` 后固定在页面底部，并可用 `bottom-offset` 调整距离。`scrim` 默认显示半透明遮罩，设为 `false` 时仍可点外部收起。

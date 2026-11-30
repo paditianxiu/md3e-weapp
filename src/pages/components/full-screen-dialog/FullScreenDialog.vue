@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { DialogDismissReason, DialogStateProps } from '../dialog/types'
+import type { DialogDismissReason, DialogStateProps } from '../../../md3e/dialog/types'
 import { computed, ref, watch } from 'wevu'
-import Md3eIcon from '../icon/Icon.vue'
+import Md3eIcon from '../../../md3e/icon/Icon.vue'
 
 defineOptions({ name: 'Md3eFullScreenDialog', options: { virtualHost: true } })
 
@@ -112,4 +112,4 @@ function onBeforeLeave() {
   </page-container>
 </template>
 
-<style src="../dialog/dialog.css"></style>
+<style src="../../../md3e/dialog/dialog.css"></style>

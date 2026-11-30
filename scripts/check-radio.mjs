@@ -262,7 +262,8 @@ function mount(name, overrides = {}, parent) {
 assert.equal(timers.size, 0, 'all component timers are released')
 assert.deepEqual(diagnostics, [], 'normal usage emits no runtime diagnostics')
 assert.throws(() => mount('Radio', { value: 'orphan' }), /Md3eRadio must be inside Md3eRadioGroup/)
-assert.ok(JSON.parse(readFileSync(resolve(output, 'app.json'), 'utf8')).pages.includes('pages/radio/index'))
+const app = JSON.parse(readFileSync(resolve(output, 'app.json'), 'utf8'))
+assert.ok(app.subPackages.some(pkg => pkg.root === 'pages' && pkg.pages.includes('radio/index')))
 const page = resolve(output, 'pages/radio/index.json')
 for (const component of Object.values(JSON.parse(readFileSync(page, 'utf8')).usingComponents)) {
   const base = component.startsWith('/') ? resolve(output, `.${component}`) : resolve(dirname(page), component)

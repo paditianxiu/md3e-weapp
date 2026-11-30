@@ -1,0 +1,91 @@
+.md3e-tooltip {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 40px;
+  min-height: 24px;
+  overflow-wrap: break-word;
+  background: var(--md3e-tooltip-surface);
+}
+
+.md3e-tooltip--plain {
+  --md3e-tooltip-surface: var(--md3e-color-inverse-surface);
+
+  max-width: 200px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--md3e-color-inverse-on-surface);
+  text-align: center;
+  letter-spacing: 0.4px;
+  border-radius: 4px;
+}
+
+.md3e-tooltip--rich {
+  --md3e-tooltip-surface: var(--md3e-color-surface-container);
+
+  max-width: 320px;
+  padding: 12px 16px 16px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--md3e-color-on-surface-variant);
+  letter-spacing: 0.25px;
+  pointer-events: auto;
+  border-radius: 12px;
+  box-shadow:
+    0 2px 6px rgb(0 0 0 / 16%),
+    0 1px 2px rgb(0 0 0 / 18%);
+}
+
+.md3e-tooltip__subhead {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+
+.md3e-tooltip__actions {
+  display: flex;
+  margin: 8px 0 -8px -12px;
+}
+
+.md3e-tooltip__caret {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  border: 0 solid transparent;
+}
+
+.md3e-tooltip__caret--above {
+  top: calc(100% - 1px);
+  left: var(--md3e-tooltip-tip-x);
+  border-width: 8px 8px 0;
+  border-top-color: var(--md3e-tooltip-surface);
+  transform: translateX(-50%);
+}
+
+.md3e-tooltip__caret--below {
+  bottom: calc(100% - 1px);
+  left: var(--md3e-tooltip-tip-x);
+  border-width: 0 8px 8px;
+  border-bottom-color: var(--md3e-tooltip-surface);
+  transform: translateX(-50%);
+}
+
+.md3e-tooltip__caret--left {
+  top: var(--md3e-tooltip-tip-y);
+  left: calc(100% - 1px);
+  border-width: 8px 0 8px 8px;
+  border-left-color: var(--md3e-tooltip-surface);
+  transform: translateY(-50%);
+}
+
+.md3e-tooltip__caret--right {
+  top: var(--md3e-tooltip-tip-y);
+  right: calc(100% - 1px);
+  border-width: 8px 8px 8px 0;
+  border-right-color: var(--md3e-tooltip-surface);
+  transform: translateY(-50%);
+}

@@ -44,7 +44,7 @@ function load(file) {
 const output = resolve(argv[2] ?? 'dist')
 const definitions = []
 for (const [folder, name] of [['linear-progress', 'LinearProgress'], ['circular-progress', 'CircularProgress']]) {
-  load(resolve(output, `md3e/${folder}/${name}.js`))
+  load(resolve(output, `pages/components/${folder}/${name}.js`))
   assert.equal(native.properties.value.value, null, 'an omitted value must stay indeterminate')
   assert.equal(native.properties.amplitude.value, null, 'an omitted amplitude must remain automatic')
   assert.equal(native.properties.waveSpeed.value, null, 'an omitted speed must animate')
@@ -213,11 +213,11 @@ for (const { name, folder, native: definition } of definitions) {
   }
   reduced.close()
 
-  const template = readFileSync(resolve(output, `md3e/${folder}/${name}.wxml`), 'utf8')
+  const template = readFileSync(resolve(output, `pages/components/${folder}/${name}.wxml`), 'utf8')
   assert.match(template, /aria-role="progressbar"/)
   assert.match(template, /aria-valuenow="\{\{determinate \? percentage : undefined\}\}"/)
   assert.match(template, /aria-hidden="true"/)
-  const styles = readFileSync(resolve(output, `md3e/${folder}/${name}.wxss`), 'utf8')
+  const styles = readFileSync(resolve(output, `pages/components/${folder}/${name}.wxss`), 'utf8')
   assert.match(styles, /data:font\/woff2;base64,/, 'the compiled component contains its vector font')
   console.log(`PASS ${name}: modes, clamping, spring interruption, waves, lifecycle cleanup and native accessibility`)
 }
@@ -254,10 +254,10 @@ for (const { name, folder, native: definition } of definitions) {
 }
 
 const app = JSON.parse(readFileSync(resolve(output, 'app.json'), 'utf8'))
-assert.ok(app.pages.includes('pages/progress/index'))
+assert.ok(app.subPackages.some(pkg => pkg.root === 'pages' && pkg.pages.includes('progress/index')))
 const demo = JSON.parse(readFileSync(resolve(output, 'pages/progress/index.json'), 'utf8'))
-assert.equal(demo.usingComponents['md3e-linear-progress'], '/md3e/linear-progress/LinearProgress')
-assert.equal(demo.usingComponents['md3e-circular-progress'], '/md3e/circular-progress/CircularProgress')
-assert.equal(demo.usingComponents['md3e-slider'], '/md3e/slider/Slider')
+assert.equal(demo.usingComponents['md3e-linear-progress'], '/pages/components/linear-progress/LinearProgress')
+assert.equal(demo.usingComponents['md3e-circular-progress'], '/pages/components/circular-progress/CircularProgress')
+assert.equal(demo.usingComponents['md3e-slider'], '/pages/components/slider/Slider')
 assert.equal(animationTimers().length, 0)
 console.log('PASS demo route, progress component registrations and Slider integration')

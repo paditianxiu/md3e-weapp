@@ -42,7 +42,7 @@ function load(file) {
 }
 
 const output = resolve(argv[2] ?? 'dist')
-load(resolve(output, 'md3e/loading-indicator/LoadingIndicator.js'))
+load(resolve(output, 'pages/components/loading-indicator/LoadingIndicator.js'))
 assert.equal(native.properties.progress.value, null, 'omitted native progress must stay indeterminate')
 assert.equal(native.properties.reducedMotion.value, false)
 const animationTimers = () => [...timers].filter(([, timer]) => timer.delay === 33)
@@ -170,10 +170,10 @@ console.log('PASS progress zero, updates, endpoints, NaN and range clamping')
   console.log('PASS initial static mode, size validation and determinate updates under reduced motion')
 }
 
-const template = readFileSync(resolve(output, 'md3e/loading-indicator/LoadingIndicator.wxml'), 'utf8')
+const template = readFileSync(resolve(output, 'pages/components/loading-indicator/LoadingIndicator.wxml'), 'utf8')
 assert.match(template, /aria-role="progressbar"/)
 assert.match(template, /aria-valuenow="\{\{isDeterminate \? percentage : undefined\}\}"/)
 assert.match(template, /aria-hidden="true"/)
 const app = JSON.parse(readFileSync(resolve(output, 'app.json'), 'utf8'))
-assert.ok(app.pages.includes('pages/loading-indicator/index'))
+assert.ok(app.subPackages.some(pkg => pkg.root === 'pages' && pkg.pages.includes('loading-indicator/index')))
 console.log('PASS progressbar template contract and generated demo route')

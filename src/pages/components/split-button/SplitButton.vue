@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { ButtonSize } from '../button/types'
-import type { IconName } from '../icon/glyphs'
+import type { ButtonSize } from '../../../md3e/button/types'
+import type { IconName } from '../../../md3e/icon/glyphs'
 import type { MenuDismissReason, MenuPosition } from '../menu/types'
 import type { SplitButtonVariant } from './types'
 import { computed, ref, watch } from 'wevu'
-import Md3eButton from '../button/Button.vue'
-import Md3eIcon from '../icon/Icon.vue'
+import Md3eButton from '../../../md3e/button/Button.vue'
+import Md3eIcon from '../../../md3e/icon/Icon.vue'
 import Md3eMenuTrigger from '../menu/MenuTrigger.vue'
 
 defineOptions({ name: 'Md3eSplitButton', options: { virtualHost: true, multipleSlots: true } })

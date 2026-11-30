@@ -3,6 +3,7 @@ import autoRoutes from 'weapp-vite/auto-routes'
 
 defineAppJson({
   pages: autoRoutes.pages,
+  subPackages: autoRoutes.subPackages,
   window: {
     navigationBarTitleText: 'md3e',
     navigationBarBackgroundColor: '#fdf7ff',

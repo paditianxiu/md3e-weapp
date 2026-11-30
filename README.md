@@ -575,6 +575,51 @@ const channel = ref<RadioValue>('email')
 
 尺寸和配色参考 `m3exp-web` 的 `RadioButton.tsx`、`radio-button.css` 及生成 tokens：20px 圆环、2px 描边、10px 可见选中圆点、40px 按压层、48px 点击区域、纵向 56px 选项行。圆点使用 CSS 缩放与弹性缓动，禁用时圆环及圆点透明度为 0.38，按钮背景保持透明；不依赖 Web 的 `@property` 或 `color-mix()`。
 
+## md3e ShortNavigationBar / NavigationBar
+
+从 `src/md3e` 导入 `Md3eShortNavigationBar`、`Md3eNavigationBar` 和 `NavigationDestination`。首页 Navigation Bar 页面提供双向绑定、横向布局、独立默认值、禁用、徽标、仅图标和深色主题示例。
+
+```vue
+<script setup lang="ts">
+import type { NavigationDestination, NavigationKey } from '../../md3e'
+import { ref } from 'wevu'
+import { Md3eNavigationBar, Md3eShortNavigationBar } from '../../md3e'
+
+const destination = ref<NavigationKey>('home')
+const destinations: NavigationDestination[] = [
+  { key: 'home', icon: 'home', label: '首页' },
+  { key: 'mail', icon: 'mail', label: '消息', badge: 12, badgeLabel: '12 条未读消息' },
+  { key: 'person', icon: 'person', label: '我的' },
+]
+</script>
+
+<template>
+  <Md3eShortNavigationBar v-model="destination" :items="destinations" aria-label="主导航" />
+  <Md3eNavigationBar :items="destinations" default-value="home" :safe-area="false" />
+</template>
+```
+
+| 共用属性 | 用途 | 默认值 |
+| --- | --- | --- |
+| `items` | `NavigationDestination[]`，条目的 `key` 必须唯一 | 必填 |
+| `v-model` | 受控的单个 `string \| number` 选中值 | `null`，由组件管理 |
+| `default-value` | 非受控模式的初始值，只在挂载时读取 | `null`，无选择 |
+| `disabled` | 禁用所有条目，保留当前选择 | `false` |
+| `safe-area` | 为底部及左右安全区增加内边距 | `true` |
+| `aria-label` | 导航区域的读屏名称 | `主导航` |
+
+`ShortNavigationBar` 高 64px，额外支持 `layout="vertical | horizontal"`（默认 `vertical`）：纵向布局图标在标签上方，各项等宽；横向布局图标在标签前方，条目居中，适合较宽空间或较少目的地。`NavigationBar` 高 80px，条目等宽、间隔 8px。安全区内边距另计；放进展示卡片时可设置 `:safe-area="false"`。
+
+每个条目包含 `key`、`icon`、`label`，可选 `selectedIcon`（选中图标）、`disabled`、`labelHidden`、`badge`、`badgeLabel` 和 `ariaLabel`。`icon` / `selectedIcon` 使用现有 Material Symbols 名称，选中时使用填充图标。隐藏可见标签后，读屏仍能读取条目名称。禁用图标和标签透明度为 0.38，原生按钮背景保持透明。
+
+`badge` 为 `true` 或 `''` 时显示圆点，非负数字或纯数字字符串显示计数，超过 999 显示 `999+`，其他短文字原样显示；`null` / `false` / 省略表示隐藏。`badgeLabel` 默认使用可见文字，圆点默认“新通知”，传 `''` 可省略徽标读屏说明。条目读屏名称按“标签、徽标说明”顺序组合。选择不会自动清除徽标。
+
+选择新项依次触发 `update:modelValue`、`selection-change`、`action`，参数均为条目 `key`；重复点击已选项只触发 `action`。父级更新选中值不触发这些事件；受控时显示等待父级回写。数字 `0` 和字符串 `'0'` 不同；与现有组件一致，`null` 表示非受控模式，受控时可传入不匹配条目的值清空选择。没有初始值时不自动选择第一项。
+
+组件按正常文档流布局；业务通过 `v-model` 切换内容，或在 `@action` 中执行跳转、刷新、回到顶部等操作，并自行决定页面固定定位。提供 `navigation` 区域、原生按钮、`aria-current="page"` 和禁用状态。
+
+尺寸与配色改编自 `m3exp-web` 的 `ShortNavigationBar.tsx`、`NavigationBar.tsx`、`NavigationItem.tsx` 及 CSS tokens：56×32px 纵向选中胶囊、40px 高横向胶囊、24px 图标、12/16px 标签，以及 `surface-container` / `secondary-container` 色板。动画使用 CSS 缩放与弹性缓动近似参考效果，支持减少动态效果的系统偏好。
+
 ## 文档地址
 
 0. `weapp-vite`: https://vite.weapp.dev/

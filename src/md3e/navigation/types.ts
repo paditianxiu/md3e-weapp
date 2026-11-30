@@ -1,0 +1,17 @@
+import type { IconName } from '../icon/glyphs'
+
+export type NavigationKey = string | number
+export type NavigationBarLayout = 'vertical' | 'horizontal'
+export type NavigationBadgeValue = boolean | number | string | null
+
+export interface NavigationDestination {
+  key: NavigationKey
+  icon: IconName
+  selectedIcon?: IconName
+  label: string
+  disabled?: boolean
+  labelHidden?: boolean
+  badge?: NavigationBadgeValue
+  badgeLabel?: string
+  ariaLabel?: string
+}

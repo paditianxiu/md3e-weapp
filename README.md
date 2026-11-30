@@ -246,6 +246,28 @@ InputChip 也可以独立使用：`v-model` 绑定布尔值，`default-selected`
 - `dismiss-on-scrim` 默认开启，可设为 `false` 禁止点击遮罩关闭。`@opened`、`@closed` 在原生进出动画完成时触发。`aria-label` 可以覆盖标题提供的读屏名称，`z-index` 默认 1000。
 - 沿用项目现有 `page-container` 弹层方式及原生动画，系统返回关闭弹层。每页使用一个此类原生弹层实例；需要多种提示时复用同一实例并切换内容。全屏范围是小程序页面内容区，保留宿主导航栏；浅色及 `md3e-theme--dark` 主题均可用。
 
+## md3e Divider
+
+从 `src/md3e` 导入 `Md3eDivider`。默认显示横向分隔线，厚度为 1px，颜色跟随主题的 `outline-variant`。首页的 Divider 页面包含通栏、单侧与双侧缩进、纵向、自定义样式和深色主题示例。
+
+```vue
+<Md3eDivider />
+
+<view style="margin-inline: 16px;">
+  <Md3eDivider />
+</view>
+
+<view style="display: flex; align-items: center; gap: 16px; height: 48px;">
+  <text>左侧</text>
+  <Md3eDivider orientation="vertical" />
+  <text>右侧</text>
+</view>
+```
+
+- `orientation` 支持 `horizontal`（默认）和 `vertical`，类型为 `DividerOrientation`。横向填满可用宽度；纵向在横向 flex 容器内拉伸至行高，父容器需有内容或高度。
+- 缩进和分隔线周围的间距由外层容器设置。容器上的 `--md3e-divider-thickness` 和 `--md3e-divider-color` 可分别覆盖厚度和颜色，两种方向均生效。
+- 组件提供 `separator` 无障碍角色和对应方向，可用 `aria-label` 命名分隔线。没有交互和插槽。
+
 ## md3e Checkbox
 
 从 `src/md3e` 导入 `Md3eCheckbox`。`v-model` 绑定布尔值，`@change` 接收用户切换后的新值。首页的 Checkbox 示例页包含选择状态、全选联动、错误、禁用、只读和深色主题。

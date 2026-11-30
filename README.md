@@ -375,6 +375,33 @@ InputChip 也可以独立使用：`v-model` 绑定布尔值，`default-selected`
 
 `checked-icon` 和 `unchecked-icon` 接受 `Md3eIcon` 的图标名称，可分别省略。标签默认显示在轨道末侧，`label-position="start"` 将它放到起始侧。只有开关图形时可用 `aria-label` 提供读屏名称。
 
+## md3e LoadingIndicator
+
+从 `src/md3e` 导入 `Md3eLoadingIndicator`。默认以七种形状循环变换，`contained` 添加圆形主题容器。首页的 LoadingIndicator 页面提供进度滑块、模式切换、尺寸、配色和深色主题示例。
+
+```vue
+<Md3eLoadingIndicator aria-label="正在加载内容" />
+<Md3eLoadingIndicator contained aria-label="正在加载内容" />
+<Md3eLoadingIndicator :progress="0.4" aria-label="文件上传进度" />
+<Md3eLoadingIndicator contained :size="64" reduced-motion aria-label="正在加载内容" />
+```
+
+| 属性 | 用途 | 默认值 |
+| --- | --- | --- |
+| `contained` | 显示容器，使用 `primary-container` / `on-primary-container` | `false` |
+| `progress` | 0–1 的实际进度；省略或传入 `null` 时循环加载 | `null` |
+| `size` | 正方形容器尺寸，单位 px | 48 |
+| `reduced-motion` | 停止循环，显示初始形状；实际进度仍随属性变化 | `false` |
+| `aria-label` | 读屏名称，建议按加载任务设置 | 加载中 |
+
+`progress` 被限制在 0–1，`NaN` 视为 0；传入 0 是实际零进度。实际进度从圆形变为 SoftBurst，同时逆时针转过 180°，不会自动循环。组件提供 `progressbar` 角色，实际进度下提供 0–100 的无障碍数值。
+
+采用参考项目的 38 / 48 图形比例、650ms 变形间隔、弹簧形变和 4666ms 全局旋转。形状预生成为离线矢量字体，循环每段采样 20 帧，实际进度按 1% 采样，运行时约每 33ms 更新循环帧。页面隐藏和组件卸载时清理计时器，页面显示时继续。`reduced-motion` 由调用方根据用户设置传入。
+
+在祖先容器设置 `--md3e-loading-indicator-size`、`--md3e-loading-indicator-color` 和 `--md3e-loading-indicator-container-color` 可覆盖尺寸、形状颜色和容器颜色，`size` 属性优先于继承的尺寸变量。当前提供参考项目的默认形状序列。
+
+矢量字体及动画数据可用 `node scripts/generate-loading-indicator.mjs ../m3exp-web [python路径]` 重新生成；仅该维护脚本需要 Python 的 `fonttools` 和 `brotli`，小程序运行与常规构建不需要它们。来源及许可见 `src/md3e/loading-indicator/NOTICE` 和 `LICENSE`。
+
 ## 文档地址
 
 0. `weapp-vite`: https://vite.weapp.dev/

@@ -1,0 +1,37 @@
+@import './loading-indicator-font.css';
+
+.md3e-loading-indicator {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--md3e-loading-indicator-size, 48px);
+  height: var(--md3e-loading-indicator-size, 48px);
+  overflow: hidden;
+  vertical-align: middle;
+  color: var(--md3e-loading-indicator-color, var(--md3e-color-primary));
+  border-radius: 9999px;
+}
+
+.md3e-loading-indicator--contained {
+  color: var(--md3e-loading-indicator-color, var(--md3e-color-on-primary-container));
+  background: var(--md3e-loading-indicator-container-color, var(--md3e-color-primary-container));
+}
+
+.md3e-loading-indicator__shape {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: 100%;
+  font-family: 'Md3e Loading Frames', sans-serif;
+  font-size: var(--md3e-loading-indicator-size, 48px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  color: currentcolor;
+  text-align: center;
+  letter-spacing: 0;
+  white-space: nowrap;
+  user-select: none;
+}

@@ -19,6 +19,7 @@ const components = [
   { name: 'FullScreenDialog', description: '全屏编辑、顶部操作和滚动标题栏', url: '/pages/full-screen-dialog/index' },
   { name: 'Divider', description: '横向、纵向、缩进和主题分隔线', url: '/pages/divider/index' },
   { name: 'Fab / ExtendedFab', description: '悬浮操作、尺寸、配色和展开收起', url: '/pages/fab/index' },
+  { name: 'LoadingIndicator', description: '形状变换、加载进度和容器样式', url: '/pages/loading-indicator/index' },
   { name: 'Switch', description: '开关状态、图标和标签', url: '/pages/switch/index' },
   { name: 'TextField', description: '填充、描边和多行文本输入', url: '/pages/text-field/index' },
 ]

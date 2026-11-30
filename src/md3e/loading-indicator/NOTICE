@@ -1,0 +1,16 @@
+LoadingIndicator vector frames
+
+Derived from m3exp-web, Copyright 2026 Kyra Labs, Apache License 2.0.
+Source: packages/m3e-shapes/src/loading-indicator.ts, material-shapes.ts,
+graphics-shapes; packages/m3e-motion/src/loading-indicator.ts and spring helpers.
+
+These sources include ports of AndroidX Compose Material3 and AndroidX
+graphics-shapes, Copyright The Android Open Source Project, Apache License 2.0.
+Compose source revision: 19991f2c0858aadfcb442ce02b2c8e4743c96898.
+Graphics-shapes source: androidx.graphics:graphics-shapes:1.0.1.
+
+Modifications: reference paths sampled as cubic vector font glyphs for the
+WeChat mini-program runtime. Seven indeterminate morphs have 20 samples each;
+the determinate circle-to-SoftBurst morph has 101 samples.
+The original 38 / 48 active scale and spring timing are preserved.
+See the accompanying LICENSE for the Apache License, Version 2.0.

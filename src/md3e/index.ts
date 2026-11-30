@@ -54,6 +54,8 @@ export type { SegmentedButtonDirection, SegmentedButtonValue } from './segmented
 export { default as Md3eShortNavigationBar } from './short-navigation-bar/ShortNavigationBar.vue'
 export { default as Md3eSlider } from './slider/Slider.vue'
 export type { SliderDirection, SliderOrientation, SliderSize, SliderVariant } from './slider/types'
+export { default as Md3eSnackbar } from './snackbar/Snackbar.vue'
+export type { SnackbarDismissReason, SnackbarDuration } from './snackbar/types'
 export { default as Md3eSuggestionChip } from './suggestion-chip/SuggestionChip.vue'
 export { default as Md3eSwitch } from './switch/Switch.vue'
 export { default as Md3eTextField } from './text-field/TextField.vue'

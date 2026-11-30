@@ -359,6 +359,24 @@ InputChip 也可以独立使用：`v-model` 绑定布尔值，`default-selected`
 - `label` 提供整行可点击的文本，`label-position="start"` 将标签放在起始侧。独立图形通过 `aria-label` 提供读屏名称。
 - 图形采用参考项目的 18 px 方框、2 px 描边、40 px 状态层和 48 px 触控区域。勾选与半选使用小程序视图和 CSS 过渡绘制，支持现有浅色和深色主题。表单值由 `v-model` 管理。
 
+## md3e Snackbar
+
+从 `src/md3e` 导入 `Md3eSnackbar`。在页面放置一个实例，通过 `v-model` 打开或关闭。
+
+```vue
+<Md3eSnackbar
+  v-model="showFeedback"
+  message="邮件已归档"
+  action-label="撤销"
+  @action="undoArchive"
+/>
+```
+
+- `duration` 支持 `short`（4 秒）、`long`（10 秒）和 `indefinite`（持续显示）。无操作时默认 `short`，带操作时默认 `indefinite`。页面隐藏期间暂停计时。
+- `action-on-new-line` 让操作另起一行。持续显示时默认提供关闭按钮，也可用 `dismissible` 控制。`@dismiss` 收到 `timeout`、`close` 或 `action`。
+- `bottom-offset` 默认 16px，并叠加设备底部安全区。可增加这个值为自定义底栏留出空间。
+- 修改 `message` 或 `message-key` 会更新当前提示并重置计时。重复展示相同的提示时，可以递增 `message-key`。
+
 ## md3e Switch
 
 从 `src/md3e` 导入 `Md3eSwitch`。`v-model` 绑定布尔值，用户切换时 `@change` 收到新值。独立使用时可用 `default-checked` 设初始值。`disabled` 禁用交互。

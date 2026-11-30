@@ -412,6 +412,38 @@ InputChip 也可以独立使用：`v-model` 绑定布尔值，`default-selected`
 
 可在祖先容器设置 `--md3e-slider-length`、`--md3e-slider-active-color`、`--md3e-slider-inactive-color` 和 `--md3e-slider-handle-color` 覆盖长度及配色；`length` 属性优先于继承的长度变量。
 
+## md3e LinearProgress / CircularProgress
+
+从 `src/md3e` 导入 `Md3eLinearProgress`、`Md3eCircularProgress`。`value` 为 0–1 的确定进度；省略或传入 `null` 时循环加载。首页的 Progress 页面用 `Md3eSlider` 实时联动两个组件，并展示形状、粗细、边界值、配色和深色主题。
+
+```vue
+<Md3eLinearProgress :value="0.4" aria-label="下载进度" />
+<Md3eLinearProgress shape="wavy" aria-label="正在加载列表" />
+<Md3eCircularProgress :value="0.4" shape="wavy" aria-label="下载进度" />
+<Md3eCircularProgress thickness="thick" aria-label="正在同步" />
+```
+
+| 属性 | 用途 | 默认值 |
+| --- | --- | --- |
+| `value` | 0–1 的进度；省略 / `null` 为不确定模式，`0` 为零进度 | `null` |
+| `shape` | `flat` 直线 / 圆弧，或 `wavy` 波浪 | `flat` |
+| `thickness` | `default` 4px 或 `thick` 8px | `default` |
+| `amplitude` | 波浪振幅比例，0–1；按 0.05 的间隔绘制 | 自动 |
+| `wave-speed` | 波浪移动速度，单位 px/s；0 或负数静止 | 每秒一个波长 |
+| `reduced-motion` | 停止循环、波浪和进度过渡，保留实际数值 | `false` |
+| `aria-label` | 读屏名称 | 加载中 |
+| `width` | LinearProgress 宽度，px；最大为容器宽度 | 240 |
+| `direction` | LinearProgress 的 `ltr` / `rtl` | `ltr` |
+| `size` | CircularProgress 的正方形尺寸，px；等比缩放绘图 | 40 / 48 / 52 |
+
+默认环形尺寸：普通 40px、波浪 48px、加粗 52px。线性普通高度为 4 / 8px，波浪容器为 10 / 14px。两种组件的进度均限制在 0–1，`NaN` 为 0；确定进度从当前位置平滑过渡，读屏数值立即反映目标百分比。波浪在进度 ≤10% 或 ≥95% 时自动收平，循环模式默认使用完整振幅。线性保留轨道间隙和末端停止圆点，环形从顶部顺时针增加。
+
+颜色继承主题，可在祖先设置 `--md3e-progress-color`、`--md3e-progress-track-color` 和线性末端的 `--md3e-progress-stop-color`。线性自适应宽度可设置 `--md3e-linear-progress-width: 100%`，`width` 属性优先。父容器宽度变化后，可通过原生页面 resize 或更新 `width` 重新测量。
+
+动画在页面隐藏、卸载时停止，显示后从暂停位置继续。组件提供 `progressbar` 角色；确定模式提供 0–100 范围和当前百分比，不确定模式省略数值属性。通过 `reduced-motion` 显式控制减少动态效果。
+
+波浪由参考项目的路径离线生成矢量字体，配合原生 view 裁剪绘制，不依赖浏览器 SVG、Canvas 或动画帧 API。维护时可用 `node scripts/generate-progress.mjs ../m3exp-web [python路径]` 再生；仅生成脚本需要 Python 的 `fonttools` / `brotli`。来源和修改说明见 `src/md3e/progress/NOTICE` 与 `LICENSE`。
+
 ## md3e LoadingIndicator
 
 从 `src/md3e` 导入 `Md3eLoadingIndicator`。默认以七种形状循环变换，`contained` 添加圆形主题容器。首页的 LoadingIndicator 页面提供进度滑块、模式切换、尺寸、配色和深色主题示例。

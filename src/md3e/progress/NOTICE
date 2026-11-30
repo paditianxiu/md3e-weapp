@@ -1,0 +1,16 @@
+LinearProgress and CircularProgress
+
+Adapted from m3exp-web, Copyright 2026 Kyra Labs, Apache License 2.0:
+packages/m3e-motion/src/progress-indicator.ts;
+packages/m3e-shapes/src/progress-indicator.ts;
+packages/m3e-css/src/{linear,circular}-progress.css; generated progress tokens.
+
+The originals port AndroidX Compose Material3 ProgressIndicator.kt,
+WavyProgressIndicator.kt, LinearWavyProgressModifiers.kt and
+CircularWavyProgressModifiers.kt, Copyright The Android Open Source Project.
+Compose revision: 19991f2c0858aadfcb442ce02b2c8e4743c96898.
+
+Modifications: native view clipping and offline stroked vector fonts, sampled
+amplitude and arc-length tables, a timer/lifecycle driver, mini-program props
+and accessibility. No browser renderer or Node APIs run in the mini-program.
+See LICENSE for the Apache License, Version 2.0.

@@ -1,0 +1,142 @@
+@import '../progress/progress-font.css';
+
+.md3e-progress-glyph {
+  display: block;
+  font-family: 'Md3e Progress', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  color: currentcolor;
+  text-align: left;
+  letter-spacing: 0;
+  white-space: nowrap;
+  user-select: none;
+  direction: ltr;
+}
+
+.md3e-linear-progress {
+  position: relative;
+  box-sizing: border-box;
+  display: block;
+  width: var(--md3e-linear-progress-width, 240px);
+  max-width: 100%;
+  height: var(--md3e-progress-height);
+  color: var(--md3e-progress-color, var(--md3e-color-primary));
+}
+
+.md3e-linear-progress__drawing {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.md3e-linear-progress__drawing--rtl {
+  transform: rotate(180deg);
+}
+
+.md3e-linear-progress__bar,
+.md3e-linear-progress__cap {
+  position: absolute;
+  top: 50%;
+  height: var(--md3e-progress-stroke);
+  background: currentcolor;
+  border-radius: 9999px;
+  transform: translateY(-50%);
+}
+
+.md3e-linear-progress__bar--track {
+  background: var(--md3e-progress-track-color, var(--md3e-color-secondary-container));
+}
+
+.md3e-linear-progress__clip {
+  position: absolute;
+  inset: 0 auto;
+  overflow: hidden;
+}
+
+.md3e-linear-progress__ink {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  font-size: var(--md3e-progress-height);
+}
+
+.md3e-linear-progress__cap {
+  width: var(--md3e-progress-stroke);
+  transform: translate(-50%, -50%);
+}
+
+.md3e-linear-progress__stop {
+  position: absolute;
+  top: 50%;
+  background: var(--md3e-progress-stop-color, currentcolor);
+  border-radius: 9999px;
+  transform: translateY(-50%);
+}
+
+.md3e-circular-progress {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  width: var(--md3e-circular-progress-size);
+  height: var(--md3e-circular-progress-size);
+  vertical-align: middle;
+  color: var(--md3e-progress-color, var(--md3e-color-primary));
+}
+
+.md3e-circular-progress__drawing,
+.md3e-circular-progress__layer,
+.md3e-circular-progress__sector,
+.md3e-circular-progress__ring,
+.md3e-circular-progress__ink {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+}
+
+.md3e-circular-progress__layer--track {
+  color: var(--md3e-progress-track-color, var(--md3e-color-secondary-container));
+}
+
+.md3e-circular-progress__ring {
+  border: var(--md3e-progress-stroke) solid currentcolor;
+  border-radius: 50%;
+}
+
+.md3e-circular-progress__ink {
+  font-size: var(--md3e-circular-progress-size);
+}
+
+.md3e-circular-progress__half {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.md3e-circular-progress__cut {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 200%;
+  height: 100%;
+}
+
+.md3e-circular-progress__ink--clipped {
+  left: -100%;
+  width: 200%;
+}
+
+.md3e-circular-progress__cap {
+  position: absolute;
+  width: var(--md3e-progress-stroke);
+  height: var(--md3e-progress-stroke);
+  background: currentcolor;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}

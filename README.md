@@ -217,6 +217,35 @@ InputChipGroup 默认 `selection-mode="none"`，点击只触发 `@action(value)`
 
 InputChip 也可以独立使用：`v-model` 绑定布尔值，`default-selected` 设置初始值，`removable` 显示移除按钮。小程序通过原生按钮和滚动组件处理触摸操作，表单值由绑定状态管理。
 
+## md3e Dialog
+
+从 `src/md3e` 导入 `Md3eAlertDialog` 和 `Md3eFullScreenDialog`。两者使用 `v-model` 控制开关，省略绑定时可用 `default-open` 设置初始状态。首页提供独立的 AlertDialog 和 FullScreenDialog 示例页。
+
+```vue
+<Md3eAlertDialog v-model="confirmOpen" headline="删除草稿？" icon="delete">
+  删除后无法恢复。
+  <template #dismiss-button>
+    <Md3eButton variant="text" @tap="confirmOpen = false">取消</Md3eButton>
+  </template>
+  <template #confirm-button>
+    <Md3eButton variant="text" @tap="deleteDraft">删除</Md3eButton>
+  </template>
+</Md3eAlertDialog>
+
+<Md3eFullScreenDialog v-model="editorOpen" headline="新建活动">
+  <Md3eTextField v-model="eventTitle" label="活动名称" />
+  <template #action>
+    <Md3eButton variant="text" @tap="saveEvent">保存</Md3eButton>
+  </template>
+</Md3eFullScreenDialog>
+```
+
+- AlertDialog 的 `headline` 是标题，`icon` 为可选图标，默认插槽是正文；纯文本正文也可以传 `supporting-text`。`#dismiss-button` 在前，`#confirm-button` 在后，窄空间内操作向上换行。面板最大宽度 560px、四周留白 24px、圆角 28px，长正文单独滚动。
+- FullScreenDialog 的默认插槽是正文，`#action` 是保存等主要操作。窄屏使用 56px 标题栏，关闭按钮的读屏名称通过 `close-label` 设置。正文滚动时标题栏改变背景；宽度达到 600px 后使用居中面板，主要操作移至底部。
+- 按钮插槽由页面处理，不自动提交或关闭；完成校验、保存或取消后自行修改 `v-model`。`@dismiss` 接收 `scrim`、`back` 或 `close-button`，关闭操作会先同步本地显隐并发出 `update:modelValue(false)`。直接修改绑定值不会触发 `dismiss`。
+- `dismiss-on-scrim` 默认开启，可设为 `false` 禁止点击遮罩关闭。`@opened`、`@closed` 在原生进出动画完成时触发。`aria-label` 可以覆盖标题提供的读屏名称，`z-index` 默认 1000。
+- 沿用项目现有 `page-container` 弹层方式及原生动画，系统返回关闭弹层。每页使用一个此类原生弹层实例；需要多种提示时复用同一实例并切换内容。全屏范围是小程序页面内容区，保留宿主导航栏；浅色及 `md3e-theme--dark` 主题均可用。
+
 ## md3e Checkbox
 
 从 `src/md3e` 导入 `Md3eCheckbox`。`v-model` 绑定布尔值，`@change` 接收用户切换后的新值。首页的 Checkbox 示例页包含选择状态、全选联动、错误、禁用、只读和深色主题。

@@ -14,6 +14,8 @@ const components = [
   { name: 'Checkbox', description: '选中、半选、全选联动和错误提示', url: '/pages/checkbox/index' },
   { name: 'AssistChip', description: '快捷操作、图标和阴影', url: '/pages/assist-chip/index' },
   { name: 'Chips', description: 'ChipSet、建议、筛选和可移除输入项', url: '/pages/chips/index' },
+  { name: 'AlertDialog', description: '提示、确认和长正文滚动', url: '/pages/alert-dialog/index' },
+  { name: 'FullScreenDialog', description: '全屏编辑、顶部操作和滚动标题栏', url: '/pages/full-screen-dialog/index' },
   { name: 'Switch', description: '开关状态、图标和标签', url: '/pages/switch/index' },
   { name: 'TextField', description: '填充、描边和多行文本输入', url: '/pages/text-field/index' },
 ]

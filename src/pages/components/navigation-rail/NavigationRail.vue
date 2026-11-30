@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { NavigationDestination, NavigationKey, NavigationRailDirection } from '../navigation/types'
-import Md3eNavigationBarBase from '../navigation/NavigationBarBase.vue'
+import type { NavigationDestination, NavigationKey, NavigationRailDirection } from '../../../md3e/navigation/types'
+import Md3eNavigationBarBase from '../../../md3e/navigation/NavigationBarBase.vue'
 
 defineOptions({ name: 'Md3eNavigationRail', options: { virtualHost: true, multipleSlots: true } })
 

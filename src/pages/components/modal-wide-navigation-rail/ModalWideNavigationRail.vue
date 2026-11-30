@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { NavigationDestination, NavigationKey, NavigationRailDirection, NavigationRailDismissReason } from '../navigation/types'
+import type { NavigationDestination, NavigationKey, NavigationRailDirection, NavigationRailDismissReason } from '../../../md3e/navigation/types'
 import { computed, onDetached, onHide, onShow, ref, watch } from 'wevu'
-import Md3eNavigationBarBase from '../navigation/NavigationBarBase.vue'
+import Md3eNavigationBarBase from '../../../md3e/navigation/NavigationBarBase.vue'
 
 defineOptions({ name: 'Md3eModalWideNavigationRail', options: { virtualHost: true, multipleSlots: true } })
 

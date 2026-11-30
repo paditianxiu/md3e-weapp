@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { NavigationBarLayout, NavigationDestination, NavigationKey, NavigationRailDirection } from './types'
 import { computed, onDetached, onHide, ref, watch } from 'wevu'
-import Md3eBadge from '../../../md3e/badge/Badge.vue'
-import Md3eBadgedBox from '../../../md3e/badge/BadgedBox.vue'
-import Md3eIcon from '../../../md3e/icon/Icon.vue'
+import Md3eBadge from '../badge/Badge.vue'
+import Md3eBadgedBox from '../badge/BadgedBox.vue'
+import Md3eIcon from '../icon/Icon.vue'
 import { navigationBadge, navigationCenteredStyle } from './navigation'
 
 defineOptions({ name: 'Md3eNavigationBarBase', options: { virtualHost: true, multipleSlots: true } })

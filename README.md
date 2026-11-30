@@ -15,7 +15,7 @@
 - 页面/组件优先使用 Vue `<script setup>`（编译宏）写法
 - 配置使用 `<json>` 自定义块
 - `weapp-vite/auto-routes` 将 `src/home/` 下的首页登记到主包，将 `src/pages/` 下的示例页登记到分包
-- 进度、导航等组件位于 `src/pages/components/`，随示例页打包。示例页统一从 `src/md3e` 导入组件。
+- 进度、菜单等组件位于 `src/pages/components/`，随示例页打包。示例页统一从 `src/md3e` 导入组件。
 - layout、分包、router 等验证性示例在 `e2e-apps/template-wevu-regression`
 
 ### 构建

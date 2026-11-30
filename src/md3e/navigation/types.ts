@@ -1,4 +1,4 @@
-import type { IconName } from '../../../md3e/icon/glyphs'
+import type { IconName } from '../icon/glyphs'
 
 export type NavigationKey = string | number
 export type NavigationBarLayout = 'vertical' | 'horizontal'

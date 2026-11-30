@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { NavigationBarLayout, NavigationDestination, NavigationKey } from '../navigation/types'
-import Md3eNavigationBarBase from '../navigation/NavigationBarBase.vue'
+import type { NavigationBarLayout, NavigationDestination, NavigationKey } from '../../../md3e/navigation/types'
+import Md3eNavigationBarBase from '../../../md3e/navigation/NavigationBarBase.vue'
 
 defineOptions({ name: 'Md3eShortNavigationBar', options: { virtualHost: true } })
 

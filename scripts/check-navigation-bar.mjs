@@ -37,9 +37,9 @@ function load(file) {
   return module.exports
 }
 const paths = {
-  Base: 'pages/components/navigation/NavigationBarBase',
+  Base: 'md3e/navigation/NavigationBarBase',
   Short: 'pages/components/short-navigation-bar/ShortNavigationBar',
-  Legacy: 'pages/components/navigation-bar/NavigationBar',
+  Legacy: 'md3e/navigation-bar/NavigationBar',
   WideRail: 'pages/components/wide-navigation-rail/WideNavigationRail',
   LegacyRail: 'pages/components/navigation-rail/NavigationRail',
   ModalRail: 'pages/components/modal-wide-navigation-rail/ModalWideNavigationRail',

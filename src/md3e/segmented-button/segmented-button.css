@@ -1,0 +1,205 @@
+/* m3exp-web outlined-segmented-button / segmented-button-defaults tokens. */
+.md3e-segmented-button.md3e-segmented-button {
+  --md3e-segment-start-radius: 0px;
+  --md3e-segment-end-radius: 0px;
+  --md3e-segment-container: transparent;
+  --md3e-segment-content: var(--md3e-color-on-surface);
+  --md3e-segment-spatial-easing: cubic-bezier(0.42, 1.67, 0.21, 0.9);
+
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 58px;
+  min-height: 48px;
+  padding: 14px 12px;
+  margin: 0 -1px 0 0;
+  overflow: visible;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  vertical-align: middle;
+  color: var(--md3e-segment-content);
+  text-align: center;
+  letter-spacing: 0.1px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.md3e-segmented-button::after {
+  border: 0;
+}
+
+.md3e-segmented-button.md3e-segmented-button:first-child {
+  --md3e-segment-start-radius: 999px;
+}
+
+.md3e-segmented-button.md3e-segmented-button:last-child {
+  --md3e-segment-end-radius: 999px;
+}
+
+.md3e-segmented-button.md3e-segmented-button--selected {
+  --md3e-segment-container: var(--md3e-color-secondary-container);
+  --md3e-segment-content: var(--md3e-color-on-secondary-container);
+
+  z-index: 5;
+}
+
+.md3e-segmented-button.md3e-segmented-button--rtl {
+  margin: 0 0 0 -1px;
+}
+
+/* Outrank native style v2 disabled backgrounds; fade only content and outline. */
+.md3e-segmented-button.md3e-segmented-button.md3e-segmented-button--disabled {
+  --md3e-segment-content: var(--md3e-color-on-surface);
+
+  color: var(--md3e-segment-content);
+  background: transparent;
+}
+
+.md3e-segmented-button__surface {
+  position: absolute;
+  inset: 4px 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--md3e-segment-container);
+  border-radius: var(--md3e-segment-start-radius) var(--md3e-segment-end-radius) var(--md3e-segment-end-radius)
+    var(--md3e-segment-start-radius);
+}
+
+.md3e-segmented-button--rtl .md3e-segmented-button__surface {
+  border-radius: var(--md3e-segment-end-radius) var(--md3e-segment-start-radius) var(--md3e-segment-start-radius)
+    var(--md3e-segment-end-radius);
+}
+
+.md3e-segmented-button__surface::before,
+.md3e-segmented-button__surface::after {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  content: '';
+  border-radius: inherit;
+}
+
+.md3e-segmented-button__surface::before {
+  border: 1px solid var(--md3e-color-outline);
+}
+
+.md3e-segmented-button__surface::after {
+  background: currentcolor;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+
+.md3e-segmented-button__content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.md3e-segmented-button__icon {
+  --md3e-icon-size: 18px;
+
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.md3e-segmented-button__check,
+.md3e-segmented-button__inactive-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.md3e-segmented-button__check {
+  opacity: 0;
+  transform: scale(0);
+  transform-origin: left bottom;
+}
+
+.md3e-segmented-button--rtl .md3e-segmented-button__check {
+  transform-origin: right bottom;
+}
+
+.md3e-segmented-button__label {
+  margin-left: 8px;
+  white-space: nowrap;
+  transform: translateX(-13px);
+  transition: transform 350ms var(--md3e-segment-spatial-easing);
+}
+
+.md3e-segmented-button--rtl .md3e-segmented-button__label {
+  margin-right: 8px;
+  margin-left: 0;
+  transform: translateX(13px);
+}
+
+.md3e-segmented-button--selected .md3e-segmented-button__label,
+.md3e-segmented-button--with-icon .md3e-segmented-button__label {
+  transform: translateX(0);
+}
+
+.md3e-segmented-button--selected .md3e-segmented-button__check {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 200ms ease-out,
+    transform 350ms var(--md3e-segment-spatial-easing);
+}
+
+.md3e-segmented-button--with-icon .md3e-segmented-button__check,
+.md3e-segmented-button__inactive-icon {
+  transform: scale(1);
+  transition: opacity 200ms ease-out;
+}
+
+.md3e-segmented-button--selected .md3e-segmented-button__inactive-icon {
+  opacity: 0;
+}
+
+.md3e-segmented-button.md3e-segmented-button--touching,
+.md3e-segmented-button.md3e-segmented-button--pressed {
+  z-index: 1;
+}
+
+.md3e-segmented-button--selected.md3e-segmented-button--touching,
+.md3e-segmented-button--selected.md3e-segmented-button--pressed {
+  z-index: 6;
+}
+
+.md3e-segmented-button--touching .md3e-segmented-button__surface::after,
+.md3e-segmented-button--pressed .md3e-segmented-button__surface::after {
+  opacity: 0.1;
+  transition-duration: 45ms;
+}
+
+.md3e-segmented-button--disabled .md3e-segmented-button__content {
+  opacity: 0.38;
+}
+
+.md3e-segmented-button--disabled .md3e-segmented-button__surface::before {
+  opacity: 0.12;
+}
+
+.md3e-segmented-button--disabled .md3e-segmented-button__surface::after {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md3e-segmented-button .md3e-segmented-button__label,
+  .md3e-segmented-button .md3e-segmented-button__check,
+  .md3e-segmented-button .md3e-segmented-button__inactive-icon,
+  .md3e-segmented-button .md3e-segmented-button__surface::after {
+    transition: none;
+  }
+}

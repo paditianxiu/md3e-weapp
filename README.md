@@ -686,6 +686,35 @@ const destinations: NavigationDestination[] = [
 
 生产构建启用 JavaScript 压缩，以将持续增加的组件展示页控制在微信主包体积限制内。显式设置 `build.cssMinify: false`，避免 CSS 压缩将逻辑定位属性转换为微信 WXSS 无法编译的 `:lang()` / `:is()` 选择器。
 
+## md3e SegmentedButton
+
+从 `src/md3e` 导入 `Md3eSegmentedButton`、`Md3eSingleChoiceSegmentedButtonRow` 和 `Md3eMultiChoiceSegmentedButtonRow`。按钮必须置于其中一种分组内；首页的 SegmentedButton 入口展示单选、多选、默认值、禁用、只读、RTL 和深色主题。
+
+```vue
+<Md3eSingleChoiceSegmentedButtonRow v-model="range" aria-label="时间范围">
+  <Md3eSegmentedButton value="day" label="日" />
+  <Md3eSegmentedButton value="week" label="周" />
+  <Md3eSegmentedButton value="month" label="月" />
+</Md3eSingleChoiceSegmentedButtonRow>
+
+<Md3eMultiChoiceSegmentedButtonRow v-model="filters" aria-label="筛选">
+  <Md3eSegmentedButton value="favorites" label="收藏" icon="star" />
+  <Md3eSegmentedButton value="saved" label="已存" icon="bookmark" />
+</Md3eMultiChoiceSegmentedButtonRow>
+```
+
+| 组件 | 属性与事件 |
+| --- | --- |
+| 单选行 | `v-model` / `default-value` 为 `string \| number`；已选按钮再次点按保持选中。`required` 提供必选语义，实际校验由调用方处理。 |
+| 多选行 | `v-model` / `default-value` 为 `(string \| number)[]`；允许全部取消，重复值去重且不修改传入数组。 |
+| 两种分组 | `disabled`、`read-only`、`aria-label`、`direction="ltr\|rtl"`（默认 `ltr`）；`change` 接收更新后的值，同时发出 `update:modelValue`。 |
+| 按钮 | 必传 `value`，支持 `label`、`icon`、`disabled`、`aria-label`；默认插槽替换标签，`#icon` 替换未选中图标（默认 18px）。 |
+| 按钮事件 | `change` 接收这次请求的选中状态（布尔值），`tap` 接收原生点击事件；再次点击单选已选项只发出 `tap`。 |
+
+不传 `v-model`（或值为 `null`）时使用内部状态，`default-value` 只在挂载时读取。受控模式等待父级回写后更新外观；外部修改值不发出变更事件。单选需要从外部清空时，可写入不匹配任何按钮的值，例如 `''`；多选写入 `[]`。数字 `0` 与字符串 `'0'` 是不同选项。禁用、只读均阻止点击产生的选择和按钮事件，外部仍可更新值。
+
+布局和配色参考 `m3exp-web` 的 SegmentedButton、单选/多选行、`segmented-button.css` 及生成 tokens（Kyra Labs / AndroidX Compose Material3，Apache-2.0）：40px 表面、48px 点击区域、等宽分段、1px 重叠描边、18px 图标、选中 `secondary-container` 和禁用内容/描边的 0.38/0.12 透明度。小程序使用显式状态类与原生按钮事件，勾号和标签采用 CSS 过渡。
+
 ## 文档地址
 
 0. `weapp-vite`: https://vite.weapp.dev/

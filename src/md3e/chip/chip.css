@@ -1,0 +1,329 @@
+/* Adapted from m3exp-web chip tokens: 32px surfaces centred in 48px touch targets. */
+.md3e-chip.md3e-chip {
+  --md3e-chip-container: transparent;
+  --md3e-chip-outline: var(--md3e-color-outline-variant);
+  --md3e-chip-outline-width: 1px;
+  --md3e-chip-label: var(--md3e-color-on-surface-variant);
+  --md3e-chip-leading: var(--md3e-color-primary);
+  --md3e-chip-trailing: var(--md3e-color-on-surface-variant);
+  --md3e-chip-state: var(--md3e-color-on-surface);
+  --md3e-chip-radius: 8px;
+  --md3e-chip-label-start: 8px;
+  --md3e-chip-label-end: 8px;
+  --md3e-chip-shadow: none;
+  --md3e-chip-spatial-easing: cubic-bezier(0.18, 0.9, 0.3, 1.14);
+
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0 8px;
+  margin: 0;
+  overflow: visible;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  vertical-align: middle;
+  color: var(--md3e-chip-label);
+  text-align: start;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.md3e-chip::after,
+.md3e-chip__primary::after,
+.md3e-chip__remove::after {
+  border: 0;
+}
+
+.md3e-chip.md3e-chip--assist {
+  --md3e-chip-label: var(--md3e-color-on-surface);
+  --md3e-chip-trailing: var(--md3e-color-primary);
+}
+
+.md3e-chip.md3e-chip--elevated {
+  --md3e-chip-container: var(--md3e-color-surface-container-low);
+  --md3e-chip-outline-width: 0px;
+  --md3e-chip-shadow: 0 1px 3px rgb(0 0 0 / 30%), 0 1px 2px rgb(0 0 0 / 15%);
+}
+
+.md3e-chip.md3e-chip--selected {
+  --md3e-chip-container: var(--md3e-color-secondary-container);
+  --md3e-chip-outline-width: 0px;
+  --md3e-chip-label: var(--md3e-color-on-secondary-container);
+  --md3e-chip-trailing: var(--md3e-color-on-secondary-container);
+  --md3e-chip-state: var(--md3e-color-on-secondary-container);
+}
+
+.md3e-chip--filter.md3e-chip--selected {
+  --md3e-chip-leading: var(--md3e-color-on-secondary-container);
+}
+
+.md3e-chip.md3e-chip--expressive {
+  --md3e-chip-radius: 12px;
+  --md3e-chip-leading: var(--md3e-color-on-surface-variant);
+}
+
+.md3e-chip--expressive.md3e-chip--has-leading,
+.md3e-chip--expressive.md3e-chip--has-trailing {
+  --md3e-chip-label-start: 4px;
+}
+
+.md3e-chip--expressive.md3e-chip--has-leading.md3e-chip--has-trailing {
+  --md3e-chip-label-end: 4px;
+}
+
+.md3e-chip--expressive.md3e-chip--selected {
+  --md3e-chip-radius: 16px;
+}
+
+.md3e-chip--filter.md3e-chip--expressive.md3e-chip--selected {
+  --md3e-chip-leading: var(--md3e-color-on-secondary-container);
+}
+
+.md3e-chip--expressive.md3e-chip--touching,
+.md3e-chip--expressive.md3e-chip--pressed {
+  --md3e-chip-radius: 8px;
+}
+
+.md3e-chip__surface,
+.md3e-chip__state {
+  position: absolute;
+  inset: 8px 0;
+  pointer-events: none;
+  border-radius: var(--md3e-chip-radius);
+  transition: border-radius 240ms var(--md3e-chip-spatial-easing);
+}
+
+.md3e-chip__surface {
+  background: var(--md3e-chip-container);
+  box-shadow: var(--md3e-chip-shadow);
+}
+
+.md3e-chip__surface::before,
+.md3e-chip__surface::after {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  content: '';
+  border-radius: inherit;
+}
+
+.md3e-chip__surface::after {
+  border: var(--md3e-chip-outline-width) solid var(--md3e-chip-outline);
+}
+
+.md3e-chip__state {
+  background: var(--md3e-chip-state);
+  opacity: 0;
+  transition:
+    opacity 160ms ease-out,
+    border-radius 240ms var(--md3e-chip-spatial-easing);
+}
+
+.md3e-chip--touching .md3e-chip__state,
+.md3e-chip--pressed .md3e-chip__state {
+  opacity: 0.1;
+  transition-duration: 45ms, 240ms;
+}
+
+.md3e-chip__label {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding-inline: var(--md3e-chip-label-start) var(--md3e-chip-label-end);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.md3e-chip__leading,
+.md3e-chip__trailing,
+.md3e-chip__input-icon {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: var(--md3e-chip-leading);
+}
+
+.md3e-chip__leading {
+  width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    width 200ms var(--md3e-chip-spatial-easing),
+    opacity 100ms ease-out;
+}
+
+.md3e-chip--has-leading .md3e-chip__leading {
+  width: 18px;
+  opacity: 1;
+  transition-duration: 240ms, 200ms;
+}
+
+.md3e-chip__leading-icon,
+.md3e-chip__check {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 18px;
+  height: 18px;
+  transition: opacity 160ms ease-out;
+}
+
+.md3e-chip__check,
+.md3e-chip--filter.md3e-chip--selected .md3e-chip__leading-icon {
+  opacity: 0;
+}
+
+.md3e-chip--filter.md3e-chip--selected .md3e-chip__check {
+  opacity: 1;
+}
+
+.md3e-chip__trailing {
+  color: var(--md3e-chip-trailing);
+}
+
+.md3e-chip.md3e-chip--input {
+  padding-inline: 4px;
+}
+
+.md3e-chip--input.md3e-chip--has-leading:not(.md3e-chip--has-avatar) {
+  padding-inline-start: 8px;
+}
+
+.md3e-chip--input.md3e-chip--has-trailing {
+  padding-inline-end: 8px;
+}
+
+.md3e-chip--input:not(.md3e-chip--expressive) {
+  --md3e-chip-leading: var(--md3e-color-on-surface-variant);
+}
+
+.md3e-chip--input.md3e-chip--selected {
+  --md3e-chip-leading: var(--md3e-color-primary);
+}
+
+.md3e-chip__primary.md3e-chip__primary,
+.md3e-chip__remove.md3e-chip__remove {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.md3e-chip__primary.md3e-chip__primary {
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+
+.md3e-chip__remove.md3e-chip__remove {
+  flex: 0 0 48px;
+  width: 48px;
+  margin-inline: -15px;
+  color: var(--md3e-chip-trailing);
+}
+
+.md3e-chip__remove--touching::before {
+  position: absolute;
+  inset: 8px;
+  content: '';
+  background: var(--md3e-chip-state);
+  border-radius: 50%;
+  opacity: 0.1;
+}
+
+.md3e-chip__avatar {
+  position: relative;
+  display: flex;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--md3e-color-on-primary-container);
+  background: var(--md3e-color-primary-container);
+  border-radius: 50%;
+}
+
+.md3e-chip__avatar-image {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+/* Disabled content is 38%; the independent container and outline layers are 12%. */
+.md3e-chip.md3e-chip.md3e-chip--disabled,
+.md3e-chip--disabled .md3e-chip__primary.md3e-chip__primary,
+.md3e-chip--disabled .md3e-chip__remove.md3e-chip__remove {
+  color: var(--md3e-color-on-surface);
+  background-color: transparent;
+}
+
+.md3e-chip.md3e-chip.md3e-chip--disabled {
+  --md3e-chip-container: transparent;
+  --md3e-chip-outline: var(--md3e-color-on-surface);
+  --md3e-chip-leading: var(--md3e-color-on-surface);
+  --md3e-chip-trailing: var(--md3e-color-on-surface);
+  --md3e-chip-shadow: none;
+}
+
+.md3e-chip--disabled .md3e-chip__surface::after {
+  opacity: 0.12;
+}
+
+.md3e-chip--disabled.md3e-chip--selected .md3e-chip__surface::before,
+.md3e-chip--disabled.md3e-chip--elevated .md3e-chip__surface::before {
+  background: var(--md3e-color-on-surface);
+  opacity: 0.12;
+}
+
+.md3e-chip--disabled .md3e-chip__label,
+.md3e-chip--disabled .md3e-chip__leading,
+.md3e-chip--disabled .md3e-chip__trailing,
+.md3e-chip--disabled .md3e-chip__input-icon,
+.md3e-chip--disabled .md3e-chip__avatar,
+.md3e-chip--disabled .md3e-chip__remove.md3e-chip__remove {
+  opacity: 0.38;
+}
+
+.md3e-chip--disabled .md3e-chip__state {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md3e-chip .md3e-chip__surface,
+  .md3e-chip .md3e-chip__state,
+  .md3e-chip .md3e-chip__leading,
+  .md3e-chip .md3e-chip__leading-icon,
+  .md3e-chip .md3e-chip__check {
+    transition: none;
+  }
+}

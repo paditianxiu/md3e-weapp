@@ -4,6 +4,10 @@ export default defineConfig(() => ({
   weapp: {
     srcRoot: 'src',
     autoRoutes: true,
+    chunks: {
+      // Keep the shared chip helper at the same path in full and incremental builds.
+      preserveModules: ['md3e/chip/use-chip-press.ts'],
+    },
     hmr: { runtime: 'classic' },
     vue: {
       template: { scopedSlotsRequireProps: true, nativeSlotContext: true },

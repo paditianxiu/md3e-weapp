@@ -167,6 +167,76 @@ const saved = ref(false)
 - 可翻页布局的 `v-model` 表示当前主卡片的索引。从零开始，手势切页触发 `@change`，并更新 `v-model`。Uncontained 的滚动位置由原生滚动组件管理。
 - `Md3eCarouselItem` 的默认插槽接受图片、文本和自定义布局。开启 `interactive` 让整张卡片触发 `@action`。静态项可以在插槽内放置独立操作。
 
+## md3e Chips
+
+从 `src/md3e` 导入 `Md3eAssistChip`、`Md3eChipSet`、`Md3eSuggestionChip`、`Md3eFilterChip`、`Md3eInputChip` 和 `Md3eInputChipGroup`。首页的 AssistChip 和 Chips 页面包含快捷操作、布局、选择、移除、禁用及深色主题示例。
+
+四种 Chip 的可见表面高 32 px，触控区域高 48 px。图标为 18 px，InputChip 头像为 24 px。默认插槽放标签，也可以直接传 `label`；自定义内容通过 `aria-label` 提供读屏文案。
+
+```vue
+<Md3eChipSet aria-label="快捷操作">
+  <Md3eAssistChip leading-icon="event" @tap="addToCalendar">添加到日历</Md3eAssistChip>
+  <Md3eSuggestionChip variant="elevated" icon="chat" @tap="reply">稍后回复</Md3eSuggestionChip>
+  <Md3eFilterChip v-model="saved" expressive leading-icon="bookmark">已收藏</Md3eFilterChip>
+</Md3eChipSet>
+```
+
+| 组件 | 接口 |
+| --- | --- |
+| `Md3eChipSet` | 默认自动换行，`single-line` 使用原生横向滚动；`aria-label` 命名分组 |
+| `Md3eAssistChip` | `variant="flat\|elevated"`、`leading-icon`、`trailing-icon`、`disabled`、`@tap` |
+| `Md3eSuggestionChip` | `variant="flat\|elevated"`、`icon`、`disabled`、`@tap` |
+| `Md3eFilterChip` | `v-model` 布尔值、`default-selected`、`variant`、`expressive`、`leading-icon`、`trailing-icon`、`disabled`、`read-only`；`@change` 接收新布尔值 |
+| `Md3eInputChip` | 唯一的 `value`（字符串或数字）、`leading-icon`、`avatar` 图片地址、`avatar-text` 头像文字、`disabled`、`read-only`、`remove-label`；`@tap` 和 `@remove(value)` |
+| `Md3eInputChipGroup` | `v-model` 选中值数组、`default-value`、`selection-mode="none\|single\|multiple"`、`disallow-empty-selection`、`disabled-values`、`disabled`、`read-only`、`expressive`、`removable`、`single-line` |
+
+Assist、Suggestion 和 Filter 的 `variant` 默认 `flat`。Filter 选中后显示勾号并替换前缀图标；省略 `v-model` 时使用内部状态。`expressive` 让 Filter 和 Input 的圆角在默认 12 px、选中 16 px、按压 8 px 之间变化。Input 的 `avatar` / `avatar-text` 优先于前缀图标，图片优先于文字。
+
+InputChipGroup 默认 `selection-mode="none"`，点击只触发 `@action(value)`。选择组的 `v-model` 使用数组，单选时最多一个值，`@selection-change` 接收 `{ value, selected, values }`。组内 InputChip 的选择状态由组控制；组上的 `expressive` 和 `removable` 可以被单项显式覆盖，组上的 `disabled` 和 `read-only` 始终生效。
+
+```vue
+<Md3eInputChipGroup
+  v-model="selectedPeople"
+  selection-mode="multiple"
+  expressive
+  removable
+  aria-label="收件人"
+  @remove="removePeople"
+>
+  <Md3eInputChip
+    v-for="person in people"
+    :key="person.id"
+    :value="person.id"
+    :label="person.name"
+    :avatar-text="person.initials"
+  />
+</Md3eInputChipGroup>
+```
+
+组的 `@remove` 接收待移除值的数组。父组件负责过滤 `people`，并清理 `selectedPeople` 中已移除的值。移除按钮独立处理点击，不会触发标签选择；`removable` 默认关闭。`disallow-empty-selection` 阻止点击取消最后一个选中项，父组件仍可主动更新或移除它。
+
+InputChip 也可以独立使用：`v-model` 绑定布尔值，`default-selected` 设置初始值，`removable` 显示移除按钮。小程序通过原生按钮和滚动组件处理触摸操作，表单值由绑定状态管理。
+
+## md3e Checkbox
+
+从 `src/md3e` 导入 `Md3eCheckbox`。`v-model` 绑定布尔值，`@change` 接收用户切换后的新值。首页的 Checkbox 示例页包含选择状态、全选联动、错误、禁用、只读和深色主题。
+
+```vue
+<Md3eCheckbox v-model="accepted" label="同意条款" :invalid="!accepted" required />
+<Md3eCheckbox
+  :model-value="all"
+  :indeterminate="some"
+  label="全选"
+  @change="toggleAll"
+/>
+```
+
+- 省略 `v-model` 时通过 `default-checked` 设置初始选中状态。`default-indeterminate` 设置独立控件的初始半选状态，点击后会清除半选。
+- `indeterminate` 的显示优先于选中状态，可用 `v-model:indeterminate` 控制。点击会发出 `update:indeterminate(false)`，然后更新选中值并触发 `change`；受控属性以父组件传入的值为准。
+- `invalid` 使用错误颜色；`disabled` 优先使用禁用颜色并阻止交互。`read-only` 保留正常外观并阻止交互。`required` 提供无障碍必填语义。
+- `label` 提供整行可点击的文本，`label-position="start"` 将标签放在起始侧。独立图形通过 `aria-label` 提供读屏名称。
+- 图形采用参考项目的 18 px 方框、2 px 描边、40 px 状态层和 48 px 触控区域。勾选与半选使用小程序视图和 CSS 过渡绘制，支持现有浅色和深色主题。表单值由 `v-model` 管理。
+
 ## md3e Switch
 
 从 `src/md3e` 导入 `Md3eSwitch`。`v-model` 绑定布尔值，用户切换时 `@change` 收到新值。独立使用时可用 `default-checked` 设初始值。`disabled` 禁用交互。

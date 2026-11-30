@@ -1,0 +1,221 @@
+/* m3exp-web Checkbox styling-fix tokens: 18px box, 2px stroke, 48px target. */
+.md3e-checkbox.md3e-checkbox {
+  --md3e-checkbox-fill: transparent;
+  --md3e-checkbox-outline: var(--md3e-color-on-surface-variant);
+  --md3e-checkbox-mark: var(--md3e-color-on-primary);
+  --md3e-checkbox-state: var(--md3e-color-primary);
+  --md3e-checkbox-spatial-easing: cubic-bezier(0.18, 0.9, 0.3, 1.14);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  vertical-align: middle;
+  color: var(--md3e-color-on-surface);
+  text-align: start;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.md3e-checkbox::after {
+  border: 0;
+}
+
+.md3e-checkbox.md3e-checkbox--selected {
+  --md3e-checkbox-fill: var(--md3e-color-primary);
+  --md3e-checkbox-outline: var(--md3e-color-primary);
+}
+
+.md3e-checkbox.md3e-checkbox--invalid {
+  --md3e-checkbox-outline: var(--md3e-color-error);
+  --md3e-checkbox-state: var(--md3e-color-error);
+}
+
+.md3e-checkbox--invalid.md3e-checkbox--selected {
+  --md3e-checkbox-fill: var(--md3e-color-error);
+  --md3e-checkbox-mark: var(--md3e-color-on-error);
+}
+
+/* Override WeChat style v2's disabled button colors; only the box is translucent. */
+.md3e-checkbox.md3e-checkbox.md3e-checkbox--disabled {
+  color: var(--md3e-color-on-surface);
+  background-color: transparent;
+}
+
+.md3e-checkbox.md3e-checkbox--disabled {
+  --md3e-checkbox-fill: transparent;
+  --md3e-checkbox-outline: var(--md3e-color-on-surface);
+  --md3e-checkbox-mark: var(--md3e-color-surface);
+}
+
+.md3e-checkbox--disabled.md3e-checkbox--selected {
+  --md3e-checkbox-fill: var(--md3e-color-on-surface);
+  --md3e-checkbox-outline: transparent;
+}
+
+.md3e-checkbox__target {
+  position: relative;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  pointer-events: none;
+}
+
+.md3e-checkbox__box {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  width: 18px;
+  height: 18px;
+}
+
+.md3e-checkbox__box::before {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  content: '';
+  background-color: var(--md3e-checkbox-fill);
+  background-clip: padding-box;
+  border: 2px solid var(--md3e-checkbox-outline);
+  border-radius: 2px;
+  transition: background-color 100ms ease-out, border-color 100ms ease-out;
+}
+
+.md3e-checkbox--selected .md3e-checkbox__box::before {
+  background-clip: border-box;
+  transition-duration: 160ms;
+}
+
+.md3e-checkbox__mark {
+  position: absolute;
+  inset: 0;
+  color: var(--md3e-checkbox-mark);
+  opacity: 0;
+  transition: color 100ms ease-out, opacity 100ms ease-out;
+}
+
+.md3e-checkbox--selected .md3e-checkbox__mark {
+  opacity: 1;
+  transition-duration: 160ms;
+}
+
+/* Compose drawCheck points: (.25,.5) -> (.4,.65) -> (.75,.3), scaled by 18. */
+.md3e-checkbox__stroke {
+  position: absolute;
+  height: 2px;
+  transform-origin: 0 50%;
+  transition:
+    top 300ms var(--md3e-checkbox-spatial-easing),
+    left 300ms var(--md3e-checkbox-spatial-easing),
+    width 300ms var(--md3e-checkbox-spatial-easing),
+    transform 300ms var(--md3e-checkbox-spatial-easing);
+}
+
+.md3e-checkbox__stroke--first {
+  top: 8px;
+  left: 4.5px;
+  width: 3.8184px;
+  transform: rotate(45deg);
+}
+
+.md3e-checkbox__stroke--second {
+  top: 10.7px;
+  left: 7.2px;
+  width: 8.9095px;
+  transform: rotate(-45deg);
+}
+
+/* Square caps extend 1px beyond each path endpoint, as in the reference SVG. */
+.md3e-checkbox__stroke::before {
+  position: absolute;
+  inset: 0 -1px;
+  content: '';
+  background: currentcolor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 100ms steps(1, end);
+}
+
+.md3e-checkbox--selected .md3e-checkbox__stroke::before {
+  transform: scaleX(1);
+  transition: transform 90ms ease-out;
+}
+
+.md3e-checkbox--selected .md3e-checkbox__stroke--second::before {
+  transition-delay: 70ms;
+  transition-duration: 170ms;
+}
+
+.md3e-checkbox--indeterminate .md3e-checkbox__stroke {
+  top: 8px;
+  width: 4.5px;
+  transform: rotate(0deg);
+}
+
+.md3e-checkbox--indeterminate .md3e-checkbox__stroke--second {
+  left: 9px;
+}
+
+/* From unchecked, draw a dash directly instead of rotating an invisible check into it. */
+.md3e-checkbox--from-unchecked.md3e-checkbox--indeterminate .md3e-checkbox__stroke {
+  transition: none;
+}
+
+.md3e-checkbox__state {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 40px;
+  height: 40px;
+  background: var(--md3e-checkbox-state);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 160ms ease-out, transform 200ms ease-out;
+}
+
+.md3e-checkbox--touching .md3e-checkbox__state,
+.md3e-checkbox--pressed .md3e-checkbox__state {
+  opacity: 0.1;
+  transform: scale(1);
+  transition-duration: 45ms, 160ms;
+}
+
+.md3e-checkbox--disabled .md3e-checkbox__box::before {
+  opacity: 0.38;
+  transition: none;
+}
+
+.md3e-checkbox--disabled .md3e-checkbox__state {
+  opacity: 0;
+}
+
+.md3e-checkbox__label {
+  min-width: 0;
+  margin-inline-start: 16px;
+  overflow-wrap: break-word;
+}
+
+.md3e-checkbox__label--start {
+  order: -1;
+  margin-inline: 0 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md3e-checkbox .md3e-checkbox__box::before,
+  .md3e-checkbox .md3e-checkbox__mark,
+  .md3e-checkbox .md3e-checkbox__stroke,
+  .md3e-checkbox .md3e-checkbox__stroke::before,
+  .md3e-checkbox .md3e-checkbox__state {
+    transition: none;
+  }
+}

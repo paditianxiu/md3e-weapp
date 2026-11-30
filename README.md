@@ -375,6 +375,43 @@ InputChip 也可以独立使用：`v-model` 绑定布尔值，`default-selected`
 
 `checked-icon` 和 `unchecked-icon` 接受 `Md3eIcon` 的图标名称，可分别省略。标签默认显示在轨道末侧，`label-position="start"` 将它放到起始侧。只有开关图形时可用 `aria-label` 提供读屏名称。
 
+## md3e Slider
+
+从 `src/md3e` 导入 `Md3eSlider`，使用 `v-model` 绑定数字。首页的 Slider 页面展示连续调整、步进刻度、五档尺寸、居中轨道、图标、纵向、反向及深色主题。
+
+```vue
+<Md3eSlider v-model="volume" aria-label="音量" />
+<Md3eSlider v-model="percentage" :max="100" :step="10" aria-label="百分比" />
+<Md3eSlider v-model="balance" variant="centered" :min="-50" :max="50" aria-label="声道平衡" />
+<Md3eSlider :default-value="0.6" size="m" icon="volume_up" aria-label="媒体音量" />
+<Md3eSlider v-model="brightness" orientation="vertical" :length="240" aria-label="亮度" />
+```
+
+| 属性 | 用途 | 默认值 |
+| --- | --- | --- |
+| `model-value` / `v-model` | 受控数值；省略或 `null` 时由组件管理 | `null` |
+| `default-value` | 独立组件的初始值 | `min` |
+| `min` / `max` | 数值范围；`max <= min` 时固定在最小值 | 0 / 1 |
+| `step` | 步进；省略、0 或负数为连续调整 | 0 |
+| `size` | `xs`、`s`、`m`、`l`、`xl` | `xs` |
+| `variant` | `standard` 或从范围中点延伸高亮的 `centered` | `standard` |
+| `orientation` | `horizontal` 或最小值在底部的 `vertical` | `horizontal` |
+| `direction` | `ltr` / `rtl`；控制横向滑块的增加方向 | `ltr` |
+| `length` | 主轴长度，单位 px | 横向填满容器，纵向 240px |
+| `icon` | 标准轨道的内嵌图标，仅 `m` / `l` / `xl` 显示 | 无 |
+| `disabled` | 禁止交互并使用禁用配色 | `false` |
+| `show-value` | 拖动时显示浮动数值 | `true` |
+| `value-text` | 自定义浮动提示和无障碍数值文本，如 `40%` | 当前值，最多两位小数 |
+| `aria-label` | 读屏名称，建议按任务设置 | 滑块 |
+
+`update:modelValue` 和 `change` 在交互中的数值变化时触发；`change-end` 在松手且最终值与按下时不同时触发一次。事件参数均为数字。外部属性更新不触发这些事件。取消触摸、页面隐藏、禁用或卸载会结束当前手势，不发出完成事件。
+
+步进采用参考项目的规则：`round((max - min) / step)` 等分范围，至少存在一个内部停靠点时启用吸附；不能整除范围时使用最接近的均匀间距，正好处于两个停靠点中间时选择较小值。数值始终限制在有效范围内，`NaN` 视为最小值。密集刻度会减少绘制点数，实际吸附精度不变。
+
+轨道厚度为 16 / 24 / 40 / 56 / 96px，手柄长度为 44 / 44 / 44 / 68 / 108px；按住时手柄由 4px 变为 2px。轨道与手柄保留 6px 间隙，数值气泡位于手柄外侧 12px。组件提供 `slider` 角色、范围、当前值和方向等无障碍属性。表单值由页面中的 `v-model` 管理。
+
+可在祖先容器设置 `--md3e-slider-length`、`--md3e-slider-active-color`、`--md3e-slider-inactive-color` 和 `--md3e-slider-handle-color` 覆盖长度及配色；`length` 属性优先于继承的长度变量。
+
 ## md3e LoadingIndicator
 
 从 `src/md3e` 导入 `Md3eLoadingIndicator`。默认以七种形状循环变换，`contained` 添加圆形主题容器。首页的 LoadingIndicator 页面提供进度滑块、模式切换、尺寸、配色和深色主题示例。

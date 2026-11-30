@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'wevu'
-import { Md3eLoadingIndicator, Md3eSwitch } from '../../md3e'
+import { Md3eLoadingIndicator, Md3eSlider, Md3eSwitch } from '../../md3e'
 
 definePageJson({ navigationBarTitleText: 'LoadingIndicator' })
 
@@ -9,10 +9,6 @@ const determinate = ref(false)
 const reducedMotion = ref(false)
 const sizes = [32, 48, 64, 96]
 const milestones = [0, 25, 50, 75, 100]
-
-function onProgress(event: WechatMiniprogram.CustomEvent<{ value: number }>) {
-  progress.value = event.detail.value
-}
 </script>
 
 <template>
@@ -43,9 +39,11 @@ function onProgress(event: WechatMiniprogram.CustomEvent<{ value: number }>) {
       <view class="loading-demo__row">
         <Md3eLoadingIndicator :progress="progress / 100" aria-label="文件上传进度" />
         <Md3eLoadingIndicator contained :progress="progress / 100" aria-label="文件上传进度" />
-        <text class="loading-demo__percentage">{{ progress }}%</text>
+        <text class="loading-demo__percentage">{{ Math.round(progress) }}%</text>
       </view>
-      <slider :value="progress" :min="0" :max="100" :step="1" show-value @changing="onProgress" @change="onProgress" />
+      <view class="loading-demo__slider">
+        <Md3eSlider v-model="progress" :min="0" :max="100" :step="1" :value-text="`${Math.round(progress)}%`" aria-label="文件上传进度" />
+      </view>
       <view class="loading-demo__milestones">
         <view v-for="value in milestones" :key="value" class="loading-demo__example">
           <Md3eLoadingIndicator :progress="value / 100" :aria-label="`进度 ${value}%`" />
@@ -64,7 +62,7 @@ function onProgress(event: WechatMiniprogram.CustomEvent<{ value: number }>) {
           :reduced-motion="reducedMotion"
           :aria-label="determinate ? '文件上传进度' : '正在准备上传'"
         />
-        <text class="component-demo__note">{{ determinate ? `上传 ${progress}%` : '正在准备上传…' }}</text>
+        <text class="component-demo__note">{{ determinate ? `上传 ${Math.round(progress)}%` : '正在准备上传…' }}</text>
       </view>
       <text class="component-demo__note">省略 progress 或传入 null 时循环加载；传入 0 时显示零进度。</text>
     </view>
@@ -121,6 +119,10 @@ function onProgress(event: WechatMiniprogram.CustomEvent<{ value: number }>) {
 .loading-demo__percentage {
   font-size: 20px;
   font-weight: 500;
+}
+
+.loading-demo__slider {
+  padding: 36px 8px 12px;
 }
 
 .loading-demo__milestones {

@@ -246,6 +246,38 @@ InputChip 也可以独立使用：`v-model` 绑定布尔值，`default-selected`
 - `dismiss-on-scrim` 默认开启，可设为 `false` 禁止点击遮罩关闭。`@opened`、`@closed` 在原生进出动画完成时触发。`aria-label` 可以覆盖标题提供的读屏名称，`z-index` 默认 1000。
 - 沿用项目现有 `page-container` 弹层方式及原生动画，系统返回关闭弹层。每页使用一个此类原生弹层实例；需要多种提示时复用同一实例并切换内容。全屏范围是小程序页面内容区，保留宿主导航栏；浅色及 `md3e-theme--dark` 主题均可用。
 
+## md3e Fab / ExtendedFab
+
+从 `src/md3e` 导入 `Md3eFab` 和 `Md3eExtendedFab`。首页的 Fab / ExtendedFab 页面包含尺寸、六种配色、按压反馈、展开收起、滚动联动和深色主题示例。
+
+```vue
+<Md3eFab icon="add" aria-label="新建文件" @tap="createFile" />
+
+<Md3eExtendedFab
+  icon="edit"
+  label="撰写消息"
+  color="tertiary-container"
+  :is-expanded="expanded"
+  @tap="composeMessage"
+/>
+
+<Md3eExtendedFab label="保存草稿" @tap="saveDraft" />
+```
+
+| 接口 | Fab | ExtendedFab |
+| --- | --- | --- |
+| `size` | `baseline`（默认，56px）、`medium`（80px）、`large`（96px）、`small`（40px 兼容尺寸） | `small`（默认，56px）、`medium`（80px）、`large`（96px） |
+| `color` | 两者均支持 `primary-container`（默认）、`secondary-container`、`tertiary-container`、`primary`、`secondary`、`tertiary` | 同左 |
+| `icon` | Material Symbols 名称，默认 `add` | 可选前缀图标，省略时显示纯文字 |
+| `label` | | 必填操作文案，收起后仍作为读屏名称 |
+| `aria-label` | 必填操作名称 | 可覆盖 `label` 的读屏名称 |
+| `is-expanded` | | 默认 `true`，设置 `false` 时收起文字；纯文字按钮保持展开 |
+| `@tap` | 两者均传出微信触摸事件 | 同左 |
+
+图标尺寸随按钮为 24px、28px 和 36px；40px 的兼容 Fab 仍使用至少 48px 的触控区域。默认阴影对应参考版三级高度，按压时叠加内容色状态层。展开收起使用 250ms 布局过渡及 150ms 文字淡入淡出，连续切换会从当前过渡状态继续。
+
+布局和悬浮定位由页面控制，例如在定位容器内用 `position: absolute; inset-inline-end: 16px; bottom: 16px` 放置按钮。将 `scroll-view` 的 `@scroll` 或页面滚动位置映射到 `is-expanded` 即可实现滚动收起，示例页展示了向下收起、向上展开的做法。
+
 ## md3e Divider
 
 从 `src/md3e` 导入 `Md3eDivider`。默认显示横向分隔线，厚度为 1px，颜色跟随主题的 `outline-variant`。首页的 Divider 页面包含通栏、单侧与双侧缩进、纵向、自定义样式和深色主题示例。

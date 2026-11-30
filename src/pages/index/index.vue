@@ -12,6 +12,7 @@ const components = [
   { name: 'IconButton', description: '图标操作、尺寸、宽度和切换状态', url: '/pages/icon-button/index' },
   { name: 'BadgedBox', description: '圆点、计数和短文本徽标', url: '/pages/badged-box/index' },
   { name: 'Modal Bottom Sheet', description: '半屏、展开和拖动关闭', url: '/pages/modal-bottom-sheet/index' },
+  { name: 'SideSheet', description: '同行详情、模态筛选和悬浮样式', url: '/pages/side-sheet/index' },
   { name: 'Card', description: '填充、阴影、描边和卡片操作', url: '/pages/card/index' },
   { name: 'Carousel', description: '横向浏览、主视觉和全屏翻页', url: '/pages/carousel/index' },
   { name: 'Checkbox', description: '选中、半选、全选联动和错误提示', url: '/pages/checkbox/index' },

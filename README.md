@@ -192,6 +192,24 @@ const saved = ref(false)
 - 点击遮罩、下拖或按系统返回键可关闭。`@dismiss` 接收 `scrim`、`swipe`、`back` 或 `handle`。直接修改 `v-model` 也可关闭。
 - `:gestures-enabled="false"` 可禁用把手交互。`@opened` 和 `@closed` 在进入和退出动画结束时触发。
 
+## md3e SideSheet
+
+从 `src/md3e` 导入 `Md3eSideSheet`，用 `v-model` 绑定显隐，或用 `default-open` 设置初始状态。默认插槽放正文，`#actions` 放底部操作。
+
+```vue
+<Md3eSideSheet v-model="filtersOpen" variant="modal" headline="筛选" divider>
+  <Md3eCheckbox v-model="inStock" label="有现货" />
+  <template #actions>
+    <Md3eButton @tap="filtersOpen = false">应用</Md3eButton>
+  </template>
+</Md3eSideSheet>
+```
+
+- 标准式 `standard` 是默认样式。将它放在有高度的横向 flex 容器末端，对面的主体区域可用 `flex: 1` 和 `min-width: 0` 随侧栏伸缩。
+- 模态式 `modal` 从右侧滑出并显示遮罩。`dismiss-on-scrim` 控制点按遮罩关闭，默认开启。模态式与其他 `page-container` 弹层依次显示。
+- `width` 以像素为单位，默认 256，最大 400。`detached` 添加 16px 外边距和全圆角。`divider` 在标准式的左缘或模态式操作区上方加分隔线。
+- `@dismiss` 接收 `close-button`、`scrim`、`back` 或 `hide`。`aria-label` 和 `close-label` 可自定义读屏名称。
+
 ## md3e Card
 
 从 `src/md3e` 导入 `Md3eCard`。`variant` 支持 `filled`（默认）、`elevated` 和 `outlined`。默认插槽放正文、图片或自定义布局，内容间距由插槽里的布局设置。

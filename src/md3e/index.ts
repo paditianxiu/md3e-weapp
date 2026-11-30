@@ -52,6 +52,8 @@ export { default as Md3eSegmentedButton } from './segmented-button/SegmentedButt
 export { default as Md3eSingleChoiceSegmentedButtonRow } from './segmented-button/SingleChoiceSegmentedButtonRow.vue'
 export type { SegmentedButtonDirection, SegmentedButtonValue } from './segmented-button/types'
 export { default as Md3eShortNavigationBar } from './short-navigation-bar/ShortNavigationBar.vue'
+export { default as Md3eSideSheet } from './side-sheet/SideSheet.vue'
+export type { SideSheetDismissReason, SideSheetVariant } from './side-sheet/types'
 export { default as Md3eSlider } from './slider/Slider.vue'
 export type { SliderDirection, SliderOrientation, SliderSize, SliderVariant } from './slider/types'
 export { default as Md3eSnackbar } from './snackbar/Snackbar.vue'

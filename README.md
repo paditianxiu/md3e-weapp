@@ -471,6 +471,69 @@ InputChip 也可以独立使用：`v-model` 绑定布尔值，`default-selected`
 
 矢量字体及动画数据可用 `node scripts/generate-loading-indicator.mjs ../m3exp-web [python路径]` 重新生成；仅该维护脚本需要 Python 的 `fonttools` 和 `brotli`，小程序运行与常规构建不需要它们。来源及许可见 `src/md3e/loading-indicator/NOTICE` 和 `LICENSE`。
 
+## md3e Menu / MenuItem / MenuSection / MenuTrigger
+
+从 `src/md3e` 导入 `Md3eMenu`、`Md3eMenuItem`、`Md3eMenuSection`、`Md3eMenuTrigger`。首页 Menu 页面展示弹出菜单、三种外观、分组、选择、禁用、长列表、RTL 和深色主题。
+
+```vue
+<Md3eMenuTrigger v-model="menuOpen" aria-label="文件操作">
+  <template #trigger>
+    <Md3eButton>文件操作</Md3eButton>
+  </template>
+  <Md3eMenu aria-label="文件操作" @action="onAction">
+    <Md3eMenuSection title="文件" divider>
+      <Md3eMenuItem value="edit" icon="edit" label="编辑" />
+      <Md3eMenuItem value="share" icon="share" label="分享" supporting-text="发送给其他人" />
+      <Md3eMenuItem value="delete" icon="delete" label="删除" disabled />
+    </Md3eMenuSection>
+  </Md3eMenu>
+</Md3eMenuTrigger>
+
+<!-- Menu 单独使用时就地展示；选中值统一使用 string | number 数组。 -->
+<Md3eMenu v-model="sortKeys" selection-mode="single" disallow-empty-selection>
+  <Md3eMenuItem value="recent" label="最近修改" checked-icon="check" />
+  <Md3eMenuItem value="name" label="名称" checked-icon="check" />
+</Md3eMenu>
+```
+
+| Menu 属性 | 用途 | 默认值 |
+| --- | --- | --- |
+| `variant` | `standard`、`vibrant` 或 `baseline` | `standard` |
+| `selection-mode` | `none` 操作菜单、`single` 单选、`multiple` 多选 | `none` |
+| `v-model` | 受控的选中值数组，单选最多使用第一项 | `null`，由组件管理 |
+| `default-value` | 非受控模式的初始选中值数组 | `[]` |
+| `disabled-values` | 禁用指定值的条目 | `[]` |
+| `disallow-empty-selection` | 已有选择时，不允许取消最后一项 | `false` |
+| `disabled` | 禁用所有条目 | `false` |
+| `close-on-select` | 激活条目后关闭弹出菜单 | 操作 / 单选为 `true`，多选为 `false` |
+| `direction` | `ltr` / `rtl`，省略时继承触发器 | `ltr` |
+| `width` | 就地菜单宽度，单位 px；最大为父容器宽度 | 240；弹出时适应触发器宽度 |
+| `aria-label` | 菜单读屏名称 | 菜单 |
+
+`Menu` 的 `@action` 收到条目值；选择发生变化时依次触发 `update:modelValue` 和 `selection-change`，后者参数为 `{ value, selected, values }`。父级属性更新不会主动发出选择事件。`default-value` 只在挂载时读取，传入 `v-model` 后由父级决定选中状态。`disallow-empty-selection` 不会自动选择第一项。
+
+`MenuItem` 必须提供唯一的 `value`，支持 `label` 或默认插槽作为标签，以及 `icon`、`checked-icon`、`supporting-text`、`trailing-icon`、`trailing-text`、`disabled`、`aria-label`。选中时 `checked-icon` 替换前导图标；没有常驻图标时，选中图标区域随选择展开或收起。尾部文字优先于尾部图标。`close-on-select` 可覆盖所属菜单的关闭策略。`@action` 收到当前值，`@tap` 收到原生触摸事件；禁用时均不触发。操作菜单、单选、多选条目分别提供 `menuitem`、`menuitemradio`、`menuitemcheckbox` 角色及对应无障碍状态。
+
+`MenuSection` 接受 `title`、`divider`、`aria-label`，默认插槽放置条目。`divider` 在标题下方显示分隔线。Expressive 外观使用相隔 2px 的独立分组容器，首尾分组和条目有对应圆角；`baseline` 使用连续的菜单表面。
+
+| MenuTrigger 属性 | 用途 | 默认值 |
+| --- | --- | --- |
+| `v-model` | 菜单开关，关闭时同步原生弹层状态 | `null` |
+| `default-open` | 初始展开 | `false` |
+| `position` | `below`、`above`、`start`、`end`、`left`、`right` | `below` |
+| `offset` | `{ x, y }` 像素偏移，RTL 下镜像 x | `{ x: 0, y: 0 }` |
+| `direction` | 锚点布局方向 `ltr` / `rtl` | `ltr` |
+| `width` | 弹出菜单宽度，单位 px，受视口限制 | 240 |
+| `disabled` | 禁止打开，禁用时关闭已打开的菜单 | `false` |
+| `z-index` | 原生 page-container 层级 | 1100 |
+| `aria-label` | 触发器名称及默认按钮文字 | 打开菜单 |
+
+`#trigger` 放置按钮或自定义触发内容，省略时显示内置按钮；默认插槽放置一个 `Menu`。触发器在点击释放时切换，支持会阻止冒泡的 `Md3eButton` / `Md3eIconButton`。使用自定义按钮时，将同一禁用状态传给触发器和按钮。提供 `aria-haspopup` / `aria-expanded` 状态。
+
+`@open-change` 和 `update:modelValue` 收到布尔值；`@dismiss` 收到关闭原因 `outside`、`back`、`select`、`trigger`、`disabled` 或 `hide`。`@opened` 在原生弹层进入且定位完成后触发，`@closed` 在离开后触发，页面隐藏时直接释放弹层并触发。外部修改开关只改变显示，不额外触发 `open-change` / `dismiss`。原生 `page-container` 仅在展开时挂载，关闭完成或页面隐藏时释放，避免多个触发器常驻容器导致后面的菜单无法打开。微信同页最多一个 `page-container`，调用方应避免同时以程序方式展开多个菜单或其他使用该容器的弹层。关闭后弹出内容卸载；需跨次打开保留的选择请使用 `v-model`。
+
+菜单通过原生布局查询测量锚点、内容和视口，按参考项目候选位置依次翻转，并限制在屏幕内；长内容使用明确高度的原生纵向滚动区域。弹出表面的阴影和描边放在滚动区域外，配合浅色遮罩区分页面与弹层。页面隐藏和卸载会使未完成的查询失效。样式与定位改编自 `m3exp-web` 的 Menu 系列组件、CSS tokens 和 `packages/m3e-motion/src/menu-position.ts`（Kyra Labs / AndroidX Compose Material3，Apache-2.0）。
+
 ## 文档地址
 
 0. `weapp-vite`: https://vite.weapp.dev/

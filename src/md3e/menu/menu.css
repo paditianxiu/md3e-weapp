@@ -1,0 +1,58 @@
+.md3e-menu {
+  --md3e-menu-container: var(--md3e-color-surface-container-low);
+  --md3e-menu-content: var(--md3e-color-on-surface);
+  --md3e-menu-icon: var(--md3e-color-on-surface-variant);
+  --md3e-menu-selected-container: var(--md3e-color-tertiary-container);
+  --md3e-menu-selected-content: var(--md3e-color-on-tertiary-container);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: var(--md3e-menu-width, 240px);
+  max-width: 100%;
+  padding: 2px 0;
+  color: var(--md3e-menu-content);
+  background: var(--md3e-menu-container);
+  border-radius: 16px;
+  box-shadow:
+    0 2px 6px rgb(0 0 0 / 16%),
+    0 1px 2px rgb(0 0 0 / 12%);
+}
+
+.md3e-menu--popup.md3e-menu--standard {
+  --md3e-menu-container: var(--md3e-color-surface-container);
+}
+
+.md3e-menu--vibrant {
+  --md3e-menu-container: var(--md3e-color-tertiary-container);
+  --md3e-menu-content: var(--md3e-color-on-tertiary-container);
+  --md3e-menu-icon: var(--md3e-color-on-tertiary-container);
+  --md3e-menu-selected-container: var(--md3e-color-tertiary);
+  --md3e-menu-selected-content: var(--md3e-color-on-tertiary);
+}
+
+.md3e-menu--segmented {
+  gap: 2px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.md3e-menu--baseline {
+  --md3e-menu-container: var(--md3e-color-surface-container);
+  --md3e-menu-selected-container: transparent;
+  --md3e-menu-selected-content: var(--md3e-color-on-surface);
+
+  gap: 0;
+  padding: 8px 0;
+  background: var(--md3e-menu-container);
+  border-radius: 4px;
+  box-shadow:
+    0 2px 6px rgb(0 0 0 / 16%),
+    0 1px 2px rgb(0 0 0 / 12%);
+}
+
+.md3e-menu--rtl {
+  direction: rtl;
+}

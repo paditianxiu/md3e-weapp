@@ -22,6 +22,7 @@ const components = [
   { name: 'LoadingIndicator', description: '形状变换、加载进度和容器样式', url: '/pages/loading-indicator/index' },
   { name: 'LinearProgress / CircularProgress', description: '确定进度、循环加载和波浪样式', url: '/pages/progress/index' },
   { name: 'Slider', description: '连续、步进、居中和纵向数值调整', url: '/pages/slider/index' },
+  { name: 'Menu', description: '弹出菜单、分组、单选和多选', url: '/pages/menu/index' },
   { name: 'Switch', description: '开关状态、图标和标签', url: '/pages/switch/index' },
   { name: 'TextField', description: '填充、描边和多行文本输入', url: '/pages/text-field/index' },
 ]

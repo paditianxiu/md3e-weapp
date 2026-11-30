@@ -7,6 +7,7 @@ const components = [
   { name: 'Button', description: '外观、尺寸和按压反馈', url: '/pages/button/index' },
   { name: 'Button Group', description: '标准式、连接式和选择状态', url: '/pages/button-group/index' },
   { name: 'SegmentedButton', description: '连接描边、互斥单选和多选切换', url: '/pages/segmented-button/index' },
+  { name: 'SplitButton', description: '主操作与下拉菜单', url: '/pages/split-button/index' },
   { name: 'Icon', description: '默认、实心和 700 字重', url: '/pages/icon/index' },
   { name: 'IconButton', description: '图标操作、尺寸、宽度和切换状态', url: '/pages/icon-button/index' },
   { name: 'BadgedBox', description: '圆点、计数和短文本徽标', url: '/pages/badged-box/index' },

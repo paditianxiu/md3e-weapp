@@ -62,6 +62,25 @@ const saved = ref(false)
 | `#icon` | 前缀图标，可用 `--md3e-button-icon-size` 跟随尺寸 | |
 
 
+## md3e SplitButton
+
+从 `src/md3e` 导入 `Md3eSplitButton`。`@tap` 监听主按钮，`#menu` 放置 `Md3eMenu`，并由菜单发出各选项的 `@action`。
+
+```vue
+<Md3eSplitButton v-model="menuOpen" label="发送" icon="send" menu-label="更多发送选项" @tap="send">
+  <template #menu>
+    <Md3eMenu @action="handleSendOption">
+      <Md3eMenuItem value="schedule" label="定时发送" icon="schedule" />
+      <Md3eMenuItem value="draft" label="保存草稿" icon="draft" />
+    </Md3eMenu>
+  </template>
+</Md3eSplitButton>
+```
+
+- `variant` 支持 `filled`（默认）、`tonal`、`elevated` 和 `outlined`。`size` 支持 `xs` 到 `xl`，默认为 `s`。`disabled` 禁用两段按钮。
+- `label` 设置主按钮文字，也可以用默认插槽提供内容。`icon` 和 `trailing-icon` 接受 Material Symbols 名称，`menu-label` 设置菜单按钮的读屏名称。
+- `v-model` 控制菜单显隐，省略时可通过 `default-open` 设初始状态。菜单默认从箭头下方展开，可用 `menu-position` 和 `menu-width` 调整。`@open-change` 和 `@dismiss` 沿用 `Md3eMenuTrigger` 的事件。
+
 ## md3e Button Group
 
 从 `src/md3e` 导入 `Md3eButtonGroup` 和 `Md3eButtonGroupItem`。每个 `Item` 使用组内唯一的字符串或数字 `value`，默认插槽放文案，`#icon` 放前缀图标。

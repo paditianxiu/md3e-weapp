@@ -12,12 +12,12 @@
   --md3e-button-internal-line-height: 20px;
   --md3e-button-internal-font-weight: 500;
   --md3e-button-internal-motion-duration: 200ms;
-  --md3e-button-internal-state-opacity: 0;
+  --md3e-button-internal-state-opacity: var(--md3e-button-state-opacity, 0);
   --md3e-button-internal-tracking: 0.1px;
 
   /* Animate from the visible pill radius without a long clamped segment. */
   --md3e-button-internal-round-radius: calc(var(--md3e-button-internal-height) / 2);
-  --md3e-button-internal-radius: var(--md3e-button-internal-round-radius);
+  --md3e-button-internal-radius: var(--md3e-button-radius, var(--md3e-button-internal-round-radius));
   --md3e-button-internal-container: var(--md3e-color-primary);
   --md3e-button-internal-content: var(--md3e-color-on-primary);
   --md3e-button-internal-container-opacity: 1;
@@ -179,7 +179,7 @@
 
 .md3e-button--touching:not(.md3e-button--disabled),
 .md3e-button--pressed:not(.md3e-button--disabled) {
-  --md3e-button-internal-radius: var(--md3e-button-internal-pressed-radius);
+  --md3e-button-internal-radius: var(--md3e-button-pressed-radius, var(--md3e-button-internal-pressed-radius));
   --md3e-button-internal-motion-duration: 95ms;
   --md3e-button-internal-state-opacity: 0.1;
 }
@@ -212,10 +212,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 58px;
+  min-width: var(--md3e-button-surface-min-width, 58px);
   max-width: 100%;
   min-height: var(--md3e-button-internal-height);
-  padding: var(--md3e-button-internal-padding-y) var(--md3e-button-internal-padding-x);
+  padding: var(--md3e-button-surface-padding, var(--md3e-button-internal-padding-y) var(--md3e-button-internal-padding-x));
   overflow: hidden;
   border-radius: var(--md3e-button-internal-radius);
   box-shadow: var(--md3e-button-internal-shadow);

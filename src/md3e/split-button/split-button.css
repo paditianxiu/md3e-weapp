@@ -1,0 +1,100 @@
+.md3e-split-button {
+  --md3e-split-outer: 20px;
+  --md3e-split-inner: 4px;
+  --md3e-split-pressed: 12px;
+  --md3e-split-primary-start: 16px;
+  --md3e-split-primary-end: 12px;
+  --md3e-split-trailing-padding: 13px;
+
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.md3e-split-button--size-xs {
+  --md3e-split-outer: 16px;
+  --md3e-split-pressed: 8px;
+  --md3e-split-primary-start: 12px;
+  --md3e-split-primary-end: 10px;
+}
+
+.md3e-split-button--size-m {
+  --md3e-split-outer: 28px;
+  --md3e-split-primary-start: 24px;
+  --md3e-split-primary-end: 24px;
+  --md3e-split-trailing-padding: 15px;
+}
+
+.md3e-split-button--size-l {
+  --md3e-split-outer: 48px;
+  --md3e-split-inner: 8px;
+  --md3e-split-pressed: 20px;
+  --md3e-split-primary-start: 48px;
+  --md3e-split-primary-end: 48px;
+  --md3e-split-trailing-padding: 29px;
+}
+
+.md3e-split-button--size-xl {
+  --md3e-split-outer: 68px;
+  --md3e-split-inner: 12px;
+  --md3e-split-pressed: 20px;
+  --md3e-split-primary-start: 64px;
+  --md3e-split-primary-end: 64px;
+  --md3e-split-trailing-padding: 43px;
+}
+
+.md3e-split-button__primary,
+.md3e-split-button__trailing {
+  --md3e-button-surface-min-width: 48px;
+}
+
+.md3e-split-button__primary {
+  --md3e-button-radius: var(--md3e-split-outer) var(--md3e-split-inner) var(--md3e-split-inner) var(--md3e-split-outer);
+  --md3e-button-pressed-radius: var(--md3e-split-outer) var(--md3e-split-pressed) var(--md3e-split-pressed) var(--md3e-split-outer);
+  --md3e-button-surface-padding: 0 var(--md3e-split-primary-end) 0 var(--md3e-split-primary-start);
+
+  min-width: 48px;
+}
+
+.md3e-split-button__menu {
+  flex: none;
+}
+
+.md3e-split-button__trailing {
+  --md3e-split-trailing-inner: var(--md3e-split-inner);
+  --md3e-button-radius: var(--md3e-split-trailing-inner) var(--md3e-split-outer) var(--md3e-split-outer) var(--md3e-split-trailing-inner);
+  --md3e-button-pressed-radius: var(--md3e-split-pressed) var(--md3e-split-outer) var(--md3e-split-outer) var(--md3e-split-pressed);
+  --md3e-button-surface-padding: 0 var(--md3e-split-trailing-padding);
+}
+
+.md3e-split-button__trailing--expanded {
+  --md3e-split-trailing-inner: var(--md3e-split-outer);
+  --md3e-button-state-opacity: 0.1;
+}
+
+.md3e-split-button__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(1px) rotate(0deg);
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.md3e-split-button__trailing--expanded .md3e-split-button__arrow {
+  transform: translateX(0) rotate(180deg);
+}
+
+@media (max-width: 420px) {
+  .md3e-split-button--size-xl {
+    --md3e-split-primary-start: 24px;
+    --md3e-split-primary-end: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md3e-split-button__arrow {
+    transition: none;
+  }
+}

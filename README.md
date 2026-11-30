@@ -104,6 +104,45 @@ const saved = ref(false)
 
 全量名称和字体由 `scripts/generate-icon-font.py` 从参考项目的 `packages/m3e-tokens/fonts` 目录生成。需要为更多名称开放其余三个轴时，可以把它们添加到脚本的 `VARIABLE_NAMES` 后重新生成。
 
+## md3e IconButton
+
+从 `src/md3e` 导入 `Md3eIconButton`。通过 `icon` 指定 Material Symbols 名称，并提供 `aria-label` 作为操作名称。首页的 IconButton 页面包含外观、尺寸、宽度、形状、切换、禁用和深色主题示例。
+
+```vue
+<Md3eIconButton icon="settings" aria-label="打开设置" @tap="openSettings" />
+<Md3eIconButton
+  v-model:selected="saved"
+  icon="bookmark"
+  variant="tonal"
+  aria-label="收藏"
+/>
+<Md3eIconButton :default-selected="false" icon="favorite" aria-label="喜欢" />
+```
+
+| 接口 | 用途 | 默认值 |
+| --- | --- | --- |
+| `variant` | `standard`、`filled`、`tonal`、`outlined` | `standard` |
+| `size` | `xs`、`s`、`m`、`l`、`xl`，可见高度分别为 32、40、56、96、136px | `s` |
+| `width` | `narrow`、`default`、`wide`，由图标及两侧留白组成 | `default` |
+| `shape` | `round`、`square` | `round` |
+| `vibrant` | 让 standard / outlined 使用主题颜色，默认继承周围内容颜色 | `false` |
+| `disabled` | 禁止点按与切换，并显示禁用样式 | `false` |
+| `v-model:selected` | 布尔选中值，提供此属性即成为切换按钮 | 普通操作按钮 |
+| `default-selected` | 设置独立切换按钮的初始状态，显式 `false` 也启用切换 | 普通操作按钮 |
+| `selected-icon` | 选中时替换图标，默认填充原图标 | |
+| `@change` | 接收用户切换后的布尔值 | |
+| `@tap` | 接收微信触摸事件 | |
+
+切换时先发出 `update:selected`，再发出 `change` 和 `tap`；受控状态以父组件传入的 `selected` 为准。圆形按钮选中后变为方形，方形按钮选中后变为圆形，按压时使用更小的圆角。尺寸和形状参考 `m3exp-web`，小程序使用 CSS 过渡呈现变化，两个方向的触控区域均至少为 48px。
+
+默认插槽可替换内置图标，接收 `{ selected, size }`（size 为图标像素尺寸）。自定义图标可据此同步填充和尺寸。按钮统一通过 `aria-label` 提供读屏名称，切换模式还会提供 `aria-pressed`。
+
+```vue
+<Md3eIconButton v-slot="{ selected, size }" :default-selected="false" aria-label="星标">
+  <Md3eIcon name="star" :fill="selected" :size="size" :weight="700" />
+</Md3eIconButton>
+```
+
 ## md3e BadgedBox
 
 从 `src/md3e` 导入 `Md3eBadgedBox` 和 `Md3eBadge`。默认插槽放图标或按钮，`#badge` 放徽标。徽标显示在锚点右上角，RTL 布局中显示在左上角。

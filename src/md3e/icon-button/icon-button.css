@@ -1,0 +1,238 @@
+.md3e-icon-button {
+  --md3e-button-icon-size: 24px;
+  --md3e-icon-button-internal-height: 40px;
+  --md3e-icon-button-internal-space-narrow: 4px;
+  --md3e-icon-button-internal-space-default: 8px;
+  --md3e-icon-button-internal-space-wide: 14px;
+  --md3e-icon-button-internal-space: var(--md3e-icon-button-internal-space-default);
+  --md3e-icon-button-internal-width: calc(var(--md3e-button-icon-size) + var(--md3e-icon-button-internal-space) * 2);
+  --md3e-icon-button-internal-round: calc(
+    min(var(--md3e-icon-button-internal-width), var(--md3e-icon-button-internal-height)) / 2
+  );
+  --md3e-icon-button-internal-square: 12px;
+  --md3e-icon-button-internal-pressed-radius: 8px;
+  --md3e-icon-button-internal-radius: var(--md3e-icon-button-internal-round);
+  --md3e-icon-button-internal-container: transparent;
+  --md3e-icon-button-internal-content: currentcolor;
+  --md3e-icon-button-internal-outline-width: 1px;
+  --md3e-icon-button-internal-outline-color: currentcolor;
+  --md3e-icon-button-internal-outline: none;
+  --md3e-icon-button-internal-container-opacity: 1;
+  --md3e-icon-button-internal-content-opacity: 1;
+  --md3e-icon-button-internal-outline-opacity: 1;
+  --md3e-icon-button-internal-state-opacity: 0;
+}
+
+/* Keep the visible surface centred inside a native target of at least 48px per axis. */
+.md3e-icon-button.md3e-icon-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  line-height: 1;
+  vertical-align: middle;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.md3e-icon-button::after {
+  border: 0;
+}
+
+.md3e-icon-button--size-xs {
+  --md3e-button-icon-size: 20px;
+  --md3e-icon-button-internal-height: 32px;
+  --md3e-icon-button-internal-space-default: 6px;
+  --md3e-icon-button-internal-space-wide: 10px;
+}
+
+.md3e-icon-button--size-m {
+  --md3e-icon-button-internal-height: 56px;
+  --md3e-icon-button-internal-space-narrow: 12px;
+  --md3e-icon-button-internal-space-default: 16px;
+  --md3e-icon-button-internal-space-wide: 24px;
+  --md3e-icon-button-internal-square: 16px;
+  --md3e-icon-button-internal-pressed-radius: 12px;
+}
+
+.md3e-icon-button--size-l {
+  --md3e-button-icon-size: 32px;
+  --md3e-icon-button-internal-height: 96px;
+  --md3e-icon-button-internal-space-narrow: 16px;
+  --md3e-icon-button-internal-space-default: 32px;
+  --md3e-icon-button-internal-space-wide: 48px;
+  --md3e-icon-button-internal-square: 28px;
+  --md3e-icon-button-internal-pressed-radius: 16px;
+  --md3e-icon-button-internal-outline-width: 2px;
+}
+
+.md3e-icon-button--size-xl {
+  --md3e-button-icon-size: 40px;
+  --md3e-icon-button-internal-height: 136px;
+  --md3e-icon-button-internal-space-narrow: 32px;
+  --md3e-icon-button-internal-space-default: 48px;
+  --md3e-icon-button-internal-space-wide: 72px;
+  --md3e-icon-button-internal-square: 28px;
+  --md3e-icon-button-internal-pressed-radius: 16px;
+  --md3e-icon-button-internal-outline-width: 3px;
+}
+
+.md3e-icon-button--width-narrow {
+  --md3e-icon-button-internal-space: var(--md3e-icon-button-internal-space-narrow);
+}
+
+.md3e-icon-button--width-wide {
+  --md3e-icon-button-internal-space: var(--md3e-icon-button-internal-space-wide);
+}
+
+.md3e-icon-button--square,
+.md3e-icon-button--selected {
+  --md3e-icon-button-internal-radius: var(--md3e-icon-button-internal-square);
+}
+
+.md3e-icon-button--square.md3e-icon-button--selected {
+  --md3e-icon-button-internal-radius: var(--md3e-icon-button-internal-round);
+}
+
+.md3e-icon-button--vibrant {
+  --md3e-icon-button-internal-content: var(--md3e-color-on-surface-variant);
+}
+
+.md3e-icon-button--filled {
+  --md3e-icon-button-internal-container: var(--md3e-color-primary);
+  --md3e-icon-button-internal-content: var(--md3e-color-on-primary);
+}
+
+.md3e-icon-button--tonal {
+  --md3e-icon-button-internal-container: var(--md3e-color-secondary-container);
+  --md3e-icon-button-internal-content: var(--md3e-color-on-secondary-container);
+}
+
+.md3e-icon-button--outlined {
+  --md3e-icon-button-internal-outline: inset 0 0 0 var(--md3e-icon-button-internal-outline-width)
+    var(--md3e-icon-button-internal-outline-color);
+}
+
+.md3e-icon-button--outlined.md3e-icon-button--vibrant {
+  --md3e-icon-button-internal-outline-color: var(--md3e-color-outline-variant);
+}
+
+.md3e-icon-button--standard.md3e-icon-button--selected {
+  --md3e-icon-button-internal-content: var(--md3e-color-primary);
+}
+
+.md3e-icon-button--filled.md3e-icon-button--toggle {
+  --md3e-icon-button-internal-container: var(--md3e-color-surface-container);
+  --md3e-icon-button-internal-content: var(--md3e-color-on-surface-variant);
+}
+
+.md3e-icon-button--filled.md3e-icon-button--selected {
+  --md3e-icon-button-internal-container: var(--md3e-color-primary);
+  --md3e-icon-button-internal-content: var(--md3e-color-on-primary);
+}
+
+.md3e-icon-button--tonal.md3e-icon-button--selected {
+  --md3e-icon-button-internal-container: var(--md3e-color-secondary);
+  --md3e-icon-button-internal-content: var(--md3e-color-on-secondary);
+}
+
+.md3e-icon-button--outlined.md3e-icon-button--selected {
+  --md3e-icon-button-internal-container: var(--md3e-color-inverse-surface);
+  --md3e-icon-button-internal-content: var(--md3e-color-inverse-on-surface);
+  --md3e-icon-button-internal-outline: none;
+}
+
+.md3e-icon-button--pressed:not(.md3e-icon-button--disabled),
+.md3e-icon-button--touching:not(.md3e-icon-button--disabled) {
+  --md3e-icon-button-internal-radius: var(--md3e-icon-button-internal-pressed-radius);
+  --md3e-icon-button-internal-state-opacity: 0.1;
+}
+
+.md3e-icon-button.md3e-icon-button--disabled {
+  --md3e-icon-button-internal-content: currentcolor;
+  --md3e-icon-button-internal-content-opacity: 0.38;
+  --md3e-icon-button-internal-outline-opacity: 0.38;
+}
+
+.md3e-icon-button--filled.md3e-icon-button--disabled,
+.md3e-icon-button--tonal.md3e-icon-button--disabled,
+.md3e-icon-button--outlined.md3e-icon-button--selected.md3e-icon-button--disabled {
+  --md3e-icon-button-internal-container: var(--md3e-color-on-surface);
+  --md3e-icon-button-internal-container-opacity: 0.1;
+}
+
+.md3e-icon-button--vibrant.md3e-icon-button--disabled,
+.md3e-icon-button--filled.md3e-icon-button--disabled,
+.md3e-icon-button--tonal.md3e-icon-button--disabled,
+.md3e-icon-button--outlined.md3e-icon-button--selected.md3e-icon-button--disabled {
+  --md3e-icon-button-internal-content: var(--md3e-color-on-surface);
+}
+
+/* Override the native disabled button background without fading the entire touch target. */
+.md3e-icon-button.md3e-icon-button.md3e-icon-button--disabled {
+  background: transparent;
+  opacity: 1;
+}
+
+.md3e-icon-button__surface {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--md3e-icon-button-internal-width);
+  height: var(--md3e-icon-button-internal-height);
+  overflow: hidden;
+  color: var(--md3e-icon-button-internal-content);
+  border-radius: var(--md3e-icon-button-internal-radius);
+  transition:
+    border-radius 200ms cubic-bezier(0.2, 0, 0, 1),
+    color 150ms ease;
+}
+
+.md3e-icon-button__surface::before,
+.md3e-icon-button__surface::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  border-radius: inherit;
+}
+
+.md3e-icon-button__surface::before {
+  background: var(--md3e-icon-button-internal-container);
+  opacity: var(--md3e-icon-button-internal-container-opacity);
+  transition: background-color 150ms ease;
+}
+
+.md3e-icon-button__surface::after {
+  box-shadow: var(--md3e-icon-button-internal-outline);
+  opacity: var(--md3e-icon-button-internal-outline-opacity);
+}
+
+.md3e-icon-button__state {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: currentcolor;
+  opacity: var(--md3e-icon-button-internal-state-opacity);
+  transition: opacity 105ms ease-out;
+}
+
+.md3e-icon-button__icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: var(--md3e-icon-button-internal-content-opacity);
+}

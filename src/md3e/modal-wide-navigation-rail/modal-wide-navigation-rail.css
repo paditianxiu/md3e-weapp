@@ -1,0 +1,36 @@
+.md3e-modal-wide-navigation-rail {
+  flex: none;
+  height: 100%;
+}
+
+.md3e-modal-wide-navigation-rail__placeholder {
+  width: 96px;
+  height: 100%;
+  background: var(--md3e-color-surface);
+}
+
+.md3e-modal-wide-navigation-rail__window {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100vh;
+}
+
+.md3e-modal-wide-navigation-rail__window--rtl {
+  flex-direction: row-reverse;
+}
+
+.md3e-modal-wide-navigation-rail__scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.md3e-modal-wide-navigation-rail__scroll {
+  position: relative;
+  flex: none;
+  width: var(--md3e-modal-rail-width, 220px);
+  max-width: calc(100vw - 56px);
+  height: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+}

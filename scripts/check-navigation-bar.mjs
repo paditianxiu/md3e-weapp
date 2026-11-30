@@ -40,7 +40,11 @@ const paths = {
   Base: 'md3e/navigation/NavigationBarBase',
   Short: 'md3e/short-navigation-bar/ShortNavigationBar',
   Legacy: 'md3e/navigation-bar/NavigationBar',
+  WideRail: 'md3e/wide-navigation-rail/WideNavigationRail',
+  LegacyRail: 'md3e/navigation-rail/NavigationRail',
+  ModalRail: 'md3e/modal-wide-navigation-rail/ModalWideNavigationRail',
   Demo: 'pages/navigation-bar/index',
+  RailDemo: 'pages/navigation-rail/index',
 }
 const definitions = {}
 const templates = {}
@@ -287,9 +291,9 @@ assert.match(templates.Legacy, /variant="legacy"/)
   bar.detach()
 }
 
-for (const name of ['Short', 'Legacy']) {
+for (const [name, variant] of Object.entries({ Short: 'short', Legacy: 'legacy', WideRail: 'wide-rail', LegacyRail: 'rail' })) {
   const wrapper = mount(name, { items, modelValue: 'home', safeArea: false })
-  const bar = mount('Base', { ...wrapper.instance.properties, variant: name === 'Legacy' ? 'legacy' : 'short' }, (type, detail) => dispatch(wrapper, name, type, detail))
+  const bar = mount('Base', { ...wrapper.instance.properties, variant }, (type, detail) => dispatch(wrapper, name, type, detail))
   bar.touch('tap', 1)
   assert.deepEqual(wrapper.events, [['update-modelvalue', 'mail'], ['selection-change', 'mail'], ['action', 'mail']], `${name} forwards scalar event detail from actual native names`)
   bar.set('modelValue', 'mail')
@@ -319,10 +323,161 @@ for (const name of ['Short', 'Legacy']) {
   page.detach()
 }
 
+{
+  for (const name of ['WideRail', 'LegacyRail', 'ModalRail']) {
+    assert.equal(definitions[name].options.multipleSlots, true)
+    assert.match(templates[name], /<slot name="header"/, `${name} forwards the named header slot`)
+    assert.match(templates[name], /header-visible=/, `${name} preserves the caller's header presence`)
+  }
+  assert.match(templates.WideRail, /variant="wide-rail"/)
+  assert.match(templates.LegacyRail, /variant="rail"/)
+  const rail = mount('Base', { items, variant: 'wide-rail', expanded: true, headerVisible: true, direction: 'rtl' })
+  assert.equal(rail.state.rail, true)
+  assert.equal(rail.state.rootClass, 'md3e-wide-navigation-rail')
+  assert.equal(rail.state.horizontal, false)
+  for (const [value, expected] of [[100, '220px'], [280, '280px'], [800, '360px'], [Number.NaN, '220px'], [Infinity, '220px']]) {
+    rail.set('expandedWidth', value)
+    assert.equal(rail.state.style['--md3e-rail-expanded-width'], expected)
+  }
+  rail.touch('tap', 1)
+  assert.deepEqual(selected(rail), ['mail'])
+  rail.set('expanded', false)
+  assert.deepEqual(selected(rail), ['mail'], 'collapsing does not clear the destination')
+  rail.touch('touchstart', 0)
+  rail.touch('touchend', 0)
+  rail.set('disabled', true)
+  assert.equal(rail.state.pressedKey, null)
+  assert.equal(timers.size, 0)
+  rail.set('variant', 'rail')
+  assert.equal(rail.state.rootClass, 'md3e-navigation-rail')
+  rail.detach()
+}
+
+assert.match(templates.ModalRail, /<block wx:if="\{\{mounted\}\}">\s*<page-container/, 'collapsed instances do not occupy the native page-container host')
+assert.match(templates.ModalRail, /<scroll-view[^>]*scroll-y/, 'long modal rails use a native scrolling area')
+assert.match(templates.ModalRail, /aria-role="dialog"/)
+assert.match(templates.ModalRail, /aria-modal="true"/)
+
+{
+  const modal = mount('ModalRail', { items, defaultValue: 'home', defaultExpanded: true })
+  assert.equal(modal.state.visible, true)
+  assert.equal(modal.state.mounted, true)
+  modal.set('defaultExpanded', false)
+  assert.equal(modal.state.visible, true, 'default expanded state is initial-only')
+  dispatch(modal, 'ModalRail', 'afterenter')
+  dispatch(modal, 'ModalRail', 'afterenter')
+  assert.deepEqual(modal.events, [['opened', undefined]], 'native entry emits once')
+  const base = mount('Base', { items, modelValue: modal.state.selectedKey, variant: 'wide-rail', expanded: true }, (type, detail) => {
+    if (type !== 'selection-change') {
+      dispatch(modal, 'ModalRail', type, detail, {}, 1)
+    }
+  })
+  base.touch('tap', 1)
+  assert.equal(modal.state.selectedKey, 'mail')
+  assert.equal(modal.state.visible, true, 'selection keeps a modal open by default')
+  assert.deepEqual(modal.events.slice(1), [['update-modelvalue', 'mail'], ['selection-change', 'mail'], ['action', 'mail']])
+  base.set('modelValue', 'mail')
+  base.touch('tap', 1)
+  assert.deepEqual(modal.events.at(-1), ['action', 'mail'])
+  modal.set('dismissOnScrim', false)
+  dispatch(modal, 'ModalRail', 'tap')
+  assert.equal(modal.state.visible, true)
+  modal.set('dismissOnScrim', true)
+  dispatch(modal, 'ModalRail', 'tap')
+  assert.equal(modal.state.visible, false)
+  assert.equal(modal.state.mounted, true, 'the native host remains through its leave animation')
+  assert.deepEqual(modal.events.slice(-3), [['update-expanded', false], ['expanded-change', false], ['dismiss', 'scrim']])
+  dispatch(modal, 'ModalRail', 'beforeleave')
+  dispatch(modal, 'ModalRail', 'afterleave')
+  dispatch(modal, 'ModalRail', 'afterleave')
+  assert.equal(modal.state.mounted, false)
+  assert.deepEqual(modal.events.at(-1), ['closed', undefined])
+  assert.equal(modal.events.filter(([type]) => type === 'dismiss').length, 1, 'programmatic leave is not reported as system Back')
+  assert.equal(modal.events.filter(([type]) => type === 'closed').length, 1)
+  assert.equal(modal.state.selectedKey, 'mail', 'the collapsed rail preserves modal selection')
+  base.detach()
+  modal.detach()
+}
+
+{
+  const modal = mount('ModalRail', { items, expanded: true, modelValue: 'home', closeOnSelect: true, hideOnCollapse: true, direction: 'rtl', expandedWidth: 500 })
+  assert.equal(modal.state.widthStyle['--md3e-modal-rail-width'], '360px')
+  dispatch(modal, 'ModalRail', 'update-modelvalue', 'mail', {}, 1)
+  assert.equal(modal.state.selectedKey, 'home', 'controlled selection waits for parent feedback')
+  modal.set('modelValue', 'mail')
+  dispatch(modal, 'ModalRail', 'action', 'mail', {}, 1)
+  assert.equal(modal.state.visible, true, 'controlled dismissal waits for parent feedback')
+  assert.deepEqual(modal.events.slice(-3), [['update-expanded', false], ['expanded-change', false], ['dismiss', 'selection']])
+  modal.set('expanded', false)
+  assert.equal(modal.state.visible, false)
+  modal.set('expanded', true)
+  dispatch(modal, 'ModalRail', 'afterleave')
+  assert.equal(modal.state.mounted, true, 'a stale leave cannot unmount a reopened modal')
+  const before = modal.events.length
+  dispatch(modal, 'ModalRail', 'update-modelvalue', 'locked')
+  dispatch(modal, 'ModalRail', 'action', 'locked')
+  dispatch(modal, 'ModalRail', 'action', 'missing')
+  assert.equal(modal.events.length, before, 'invalid and disabled destination requests are rejected')
+  dispatch(modal, 'ModalRail', 'beforeleave')
+  assert.equal(modal.state.visible, false, 'system Back releases a controlled native host')
+  assert.deepEqual(modal.events.at(-1), ['dismiss', 'back'])
+  dispatch(modal, 'ModalRail', 'afterleave')
+  assert.equal(modal.state.mounted, false)
+  modal.detach()
+}
+
+{
+  const modal = mount('ModalRail', { items, expanded: true })
+  modal.set('disabled', true)
+  assert.equal(modal.state.visible, false)
+  assert.deepEqual(modal.events.at(-1), ['dismiss', 'disabled'])
+  dispatch(modal, 'ModalRail', 'afterleave')
+  modal.set('disabled', false)
+  modal.set('expanded', false)
+  modal.set('expanded', true)
+  assert.equal(modal.state.visible, true)
+  modal.hide()
+  assert.equal(modal.state.visible, false)
+  assert.equal(modal.state.mounted, false, 'page hide immediately releases the host')
+  assert.deepEqual(modal.events.slice(-2), [['dismiss', 'hide'], ['closed', undefined]])
+  modal.detach()
+}
+
+{
+  const page = mount('RailDemo')
+  dispatch(page, 'RailDemo', 'tap')
+  assert.equal(page.state.expanded, true, 'the header menu button toggles the wide rail')
+  dispatch(page, 'RailDemo', 'tap', {}, {}, 1)
+  assert.equal(page.state.modalExpanded, true, 'the modal header requests expansion')
+  const modal = mount('ModalRail', { items: page.state.items, modelValue: page.state.selected, expanded: true }, (type, detail) => {
+    if (type === 'update-expanded' || type === 'dismiss') {
+      dispatch(page, 'RailDemo', type, detail)
+    }
+  })
+  dispatch(modal, 'ModalRail', 'beforeleave')
+  assert.equal(page.state.modalExpanded, false, 'expanded model events forward their boolean detail')
+  assert.equal(page.state.lastDismiss, 'back')
+  const wrapper = mount('WideRail', { items: page.state.items, modelValue: page.state.selected }, (type, detail) => {
+    // The first two model handlers belong to the expanded/disabled switches.
+    dispatch(page, 'RailDemo', type, detail, {}, type === 'update-modelvalue' ? 2 : 0)
+  })
+  const base = mount('Base', { ...wrapper.instance.properties, variant: 'wide-rail' }, (type, detail) => dispatch(wrapper, 'WideRail', type, detail))
+  base.touch('tap', 1)
+  assert.equal(page.state.selected, 'mail')
+  assert.equal(page.state.current, '收件箱')
+  assert.equal(page.state.changes, 1)
+  assert.equal(page.state.actions, 1)
+  base.detach()
+  wrapper.detach()
+  modal.detach()
+  page.detach()
+}
+
 await flush()
 assert.equal(timers.size, 0, 'all timers are released')
 assert.deepEqual(diagnostics, [], 'normal usage emits no runtime diagnostics')
 assert.ok(JSON.parse(readFileSync(resolve(output, 'app.json'), 'utf8')).pages.includes('pages/navigation-bar/index'))
+assert.ok(JSON.parse(readFileSync(resolve(output, 'app.json'), 'utf8')).pages.includes('pages/navigation-rail/index'))
 for (const path of Object.values(paths)) {
   const file = resolve(output, `${path}.json`)
   for (const component of Object.values(JSON.parse(readFileSync(file, 'utf8')).usingComponents)) {
@@ -332,4 +487,4 @@ for (const path of Object.values(paths)) {
     }
   }
 }
-console.log('PASS ShortNavigationBar / NavigationBar: compiled loop events, controlled/default selection, disabled guards, press lifecycle, badges, layout, wrapper forwarding, demo v-model and component references')
+console.log('PASS Navigation bars and rails: native loop events, selection, disabled guards, press lifecycle, badges, rail layout, modal controlled/default state, dismissal, native host cleanup, wrapper/header bindings, demo models and component references')

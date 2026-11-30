@@ -15,6 +15,7 @@ const components = [
   { name: 'Checkbox', description: '选中、半选、全选联动和错误提示', url: '/pages/checkbox/index' },
   { name: 'Radio / RadioGroup', description: '互斥单选、横向排列和禁用状态', url: '/pages/radio/index' },
   { name: 'Navigation Bar', description: '短导航栏、标准导航栏和徽标', url: '/pages/navigation-bar/index' },
+  { name: 'Navigation Rail', description: '可展开侧栏、模态导航和标准轨道', url: '/pages/navigation-rail/index' },
   { name: 'AssistChip', description: '快捷操作、图标和阴影', url: '/pages/assist-chip/index' },
   { name: 'Chips', description: 'ChipSet、建议、筛选和可移除输入项', url: '/pages/chips/index' },
   { name: 'AlertDialog', description: '提示、确认和长正文滚动', url: '/pages/alert-dialog/index' },

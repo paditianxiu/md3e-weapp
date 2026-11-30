@@ -2,6 +2,8 @@ import type { IconName } from '../icon/glyphs'
 
 export type NavigationKey = string | number
 export type NavigationBarLayout = 'vertical' | 'horizontal'
+export type NavigationRailDirection = 'ltr' | 'rtl'
+export type NavigationRailDismissReason = 'scrim' | 'back' | 'selection' | 'disabled' | 'hide'
 export type NavigationBadgeValue = boolean | number | string | null
 
 export interface NavigationDestination {

@@ -1,19 +1,24 @@
 <script setup lang="ts">
-import type { NavigationBarLayout, NavigationDestination, NavigationKey } from './types'
+import type { NavigationBarLayout, NavigationDestination, NavigationKey, NavigationRailDirection } from './types'
 import { computed, onDetached, onHide, ref, watch } from 'wevu'
 import Md3eBadge from '../badge/Badge.vue'
 import Md3eBadgedBox from '../badge/BadgedBox.vue'
 import Md3eIcon from '../icon/Icon.vue'
 import { navigationBadge, navigationCenteredStyle } from './navigation'
 
-defineOptions({ name: 'Md3eNavigationBarBase', options: { virtualHost: true } })
+defineOptions({ name: 'Md3eNavigationBarBase', options: { virtualHost: true, multipleSlots: true } })
 
 const props = withDefaults(defineProps<{
   items: NavigationDestination[]
   modelValue?: NavigationKey | null
   defaultValue?: NavigationKey | null
-  variant?: 'short' | 'legacy'
+  variant?: 'short' | 'legacy' | 'rail' | 'wide-rail'
   layout?: NavigationBarLayout
+  expanded?: boolean
+  expandedWidth?: number
+  headerVisible?: boolean
+  modalSurface?: boolean
+  direction?: NavigationRailDirection
   disabled?: boolean
   safeArea?: boolean
   ariaLabel?: string
@@ -22,6 +27,8 @@ const props = withDefaults(defineProps<{
   defaultValue: null,
   variant: 'short',
   layout: 'vertical',
+  expandedWidth: 220,
+  direction: 'ltr',
   safeArea: true,
   ariaLabel: '主导航',
 })
@@ -36,9 +43,18 @@ defineComponentJson({ component: true })
 
 const localValue = ref(props.defaultValue)
 const selectedKey = computed(() => props.modelValue ?? localValue.value)
+const rail = computed(() => props.variant === 'rail' || props.variant === 'wide-rail')
+const rootClass = computed(() => ({
+  'short': 'md3e-short-navigation-bar',
+  'legacy': 'md3e-navigation-bar',
+  'rail': 'md3e-navigation-rail',
+  'wide-rail': 'md3e-wide-navigation-rail',
+})[props.variant])
 const horizontal = computed(() => props.variant === 'short' && props.layout === 'horizontal')
 const centered = computed(() => horizontal.value && props.items.length > 0 && props.items.length <= 6)
-const style = computed(() => centered.value ? navigationCenteredStyle(props.items.length) : {})
+const style = computed(() => rail.value
+  ? { '--md3e-rail-expanded-width': `${Math.max(220, Math.min(360, props.expandedWidth >= 0 && props.expandedWidth < Infinity ? props.expandedWidth : 220))}px` }
+  : centered.value ? navigationCenteredStyle(props.items.length) : {})
 const destinations = computed(() => props.items.map((item) => {
   const selected = item.key === selectedKey.value
   const badge = navigationBadge(item.badge, item.badgeLabel)
@@ -107,12 +123,17 @@ onDetached(cancelPress)
   <view
     class="md3e-navigation"
     :class="[
-      variant === 'short' ? 'md3e-short-navigation-bar' : 'md3e-navigation-bar',
+      rootClass,
       {
         'md3e-navigation--legacy': variant === 'legacy',
         'md3e-navigation--horizontal': horizontal,
         'md3e-navigation--centered': centered,
         'md3e-navigation--safe-area': safeArea,
+        'md3e-navigation--rail': rail,
+        'md3e-navigation--wide-rail': variant === 'wide-rail',
+        'md3e-navigation--rail-expanded': variant === 'wide-rail' && expanded,
+        'md3e-navigation--rail-rtl': rail && direction === 'rtl',
+        'md3e-navigation--modal-rail': modalSurface,
       },
     ]"
     :style="style"
@@ -120,6 +141,7 @@ onDetached(cancelPress)
     :aria-label="ariaLabel"
     :aria-disabled="disabled ? 'true' : undefined"
   >
+    <view v-if="rail && headerVisible" class="md3e-navigation-rail__header"><slot name="header" /></view>
     <button
       v-for="item in destinations"
       :key="item.key"
@@ -162,3 +184,5 @@ onDetached(cancelPress)
 </template>
 
 <style src="./navigation-bar.css"></style>
+
+<style src="./navigation-rail.css"></style>

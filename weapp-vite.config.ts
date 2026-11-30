@@ -1,6 +1,12 @@
 import { defineConfig } from 'weapp-vite'
 
 export default defineConfig(() => ({
+  // Keep the component showcase below WeChat's main-package size limit.
+  build: {
+    minify: true,
+    // CSS minification lowers logical properties to selectors WXSS cannot compile.
+    cssMinify: false,
+  },
   weapp: {
     srcRoot: 'src',
     autoRoutes: true,

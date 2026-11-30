@@ -620,6 +620,72 @@ const destinations: NavigationDestination[] = [
 
 尺寸与配色改编自 `m3exp-web` 的 `ShortNavigationBar.tsx`、`NavigationBar.tsx`、`NavigationItem.tsx` 及 CSS tokens：56×32px 纵向选中胶囊、40px 高横向胶囊、24px 图标、12/16px 标签，以及 `surface-container` / `secondary-container` 色板。动画使用 CSS 缩放与弹性缓动近似参考效果，支持减少动态效果的系统偏好。
 
+## md3e WideNavigationRail / ModalWideNavigationRail / NavigationRail
+
+从 `src/md3e` 导入 `Md3eWideNavigationRail`、`Md3eModalWideNavigationRail`、`Md3eNavigationRail`。首页 Navigation Rail 页面包含展开切换、模态覆盖、长列表、右侧展开、禁用、顶部按钮/FAB、徽标和深色主题示例。
+
+三者复用导航栏的 `NavigationDestination[]`、单值 `v-model`、`default-value` 和 `update:modelValue` / `selection-change` / `action` 事件。新选项触发三个事件，重复点击当前项只触发 `action`；数字和字符串键严格区分。`null` 表示非受控模式，没有默认值时不自动选中第一项。条目禁用、选中图标、隐藏标签、徽标及无障碍名称与导航栏相同。
+
+```vue
+<script setup lang="ts">
+import type { NavigationDestination, NavigationKey } from '../../md3e'
+import { ref } from 'wevu'
+import { Md3eIconButton, Md3eModalWideNavigationRail, Md3eWideNavigationRail } from '../../md3e'
+
+const destination = ref<NavigationKey>('home')
+const expanded = ref(false)
+const modalExpanded = ref(false)
+const destinations: NavigationDestination[] = [
+  { key: 'home', icon: 'home', label: '首页' },
+  { key: 'mail', icon: 'mail', label: '邮件', badge: 12 },
+]
+</script>
+
+<template>
+  <Md3eWideNavigationRail v-model="destination" :items="destinations" :expanded="expanded">
+    <template #header>
+      <Md3eIconButton icon="menu" aria-label="切换导航展开状态" @tap="expanded = !expanded" />
+    </template>
+  </Md3eWideNavigationRail>
+  <Md3eModalWideNavigationRail v-model="destination" v-model:expanded="modalExpanded" :items="destinations" close-on-select>
+    <template #header>
+      <Md3eIconButton icon="menu" aria-label="切换导航菜单" @tap="modalExpanded = !modalExpanded" />
+    </template>
+  </Md3eModalWideNavigationRail>
+</template>
+```
+
+| 属性 | 用途 | 默认值 |
+| --- | --- | --- |
+| `items` / `v-model` / `default-value` | 导航条目与当前目的地 | 同导航栏 |
+| `disabled` | 禁用所有目的地；模态组件同时关闭弹层 | `false` |
+| `safe-area` | 为顶部、底部及起始侧安全区预留空间 | `true` |
+| `direction` | `ltr` / `rtl`，模态从左侧/右侧出现 | `ltr` |
+| `aria-label` | 导航区域读屏名称 | `主导航` |
+| `expanded` | WideNavigationRail 的展开状态；模态可用 `v-model:expanded` | 普通 `false`；模态 `null`，由组件管理 |
+| `expanded-width` | 两种宽轨道展开时的宽度，限制在 220–360px | `220` |
+
+`#header` 插槽放置顶部菜单按钮、FAB 等内容；没有插槽时不保留标题区间距。`NavigationRail` 始终为 80px 宽，图标在标签上方；`WideNavigationRail` 收起为 96px，顶部留白 44px，条目间隔 4px；展开后图标位于标签前方，胶囊高 56px、间隔为 0。为适配小程序布局，展开宽度由 `expanded-width` 明确控制，过长标签省略；可以自行设置该属性响应窗口大小。普通轨道按文档流布局，业务决定高度、固定位置及内容滚动方式。
+
+模态组件额外支持：
+
+| 属性 | 用途 | 默认值 |
+| --- | --- | --- |
+| `default-expanded` | 非受控模式的初始展开状态，只在挂载时读取 | `false` |
+| `hide-on-collapse` | 收起时隐藏侧栏且不占宽度 | `false` |
+| `dismiss-on-scrim` | 允许点击遮罩关闭 | `true` |
+| `close-on-select` | 点按任意可用目的地后请求关闭，包含重复点按 | `false` |
+| `z-index` | 原生弹层层级 | `1000` |
+| `dialog-label` | 模态窗口读屏名称 | `导航菜单` |
+
+模态展开使用条件挂载的原生 `page-container`、0.32 透明度遮罩和全高滚动区域；收起时释放原生弹层宿主，多个收起的实例不会抢占该宿主。默认保留收起侧栏的位置，`hide-on-collapse` 则完全隐藏。顶部插槽随当前侧栏渲染，选中状态在收起与模态之间保留。
+
+关闭请求依次发出 `update:expanded(false)`、`expanded-change(false)` 和 `dismiss(reason)`；原因包含 `scrim`、`back`、`selection`、`disabled`、`hide`。非受控模式自行关闭，受控模式的遮罩/选择关闭等待父级回写；系统返回、整组禁用和页面隐藏会立即关闭原生宿主并通知父级。外部直接修改 `expanded` 不发出请求事件。`opened` / `closed` 对应原生进入/离开完成；页面隐藏立即释放宿主。`hide-on-collapse` 且没有顶部侧栏时，应由页面上的外部按钮控制 `expanded`。
+
+布局、尺寸、配色参考 `m3exp-web` 的 WideNavigationRail / ModalWideNavigationRail / NavigationRail、`wide-navigation-rail.css`、`navigation-rail.css` 及生成 tokens（Kyra Labs / AndroidX Compose Material3，Apache-2.0）。使用 `surface` 侧栏、`surface-container` 模态表面、16px 模态圆角和 56×32px 纵向胶囊；仅图标条目使用 56px 圆形指示器。展开宽度使用 CSS 弹性缓动，模态使用原生滑入/滑出；动画不依赖 Web 的逐帧布局、DOM 焦点或 Popover API。
+
+生产构建启用 JavaScript 压缩，以将持续增加的组件展示页控制在微信主包体积限制内。显式设置 `build.cssMinify: false`，避免 CSS 压缩将逻辑定位属性转换为微信 WXSS 无法编译的 `:lang()` / `:is()` 选择器。
+
 ## 文档地址
 
 0. `weapp-vite`: https://vite.weapp.dev/

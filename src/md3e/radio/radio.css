@@ -1,0 +1,142 @@
+/* m3exp-web RadioButton tokens: 20px ring, 2px stroke, 48px touch target. */
+.md3e-radio.md3e-radio {
+  --md3e-radio-color: var(--md3e-color-on-surface-variant);
+  --md3e-radio-spatial-easing: cubic-bezier(0.18, 0.9, 0.3, 1.14);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  width: auto;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  vertical-align: middle;
+  color: var(--md3e-color-on-surface);
+  text-align: start;
+  letter-spacing: 0.5px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.md3e-radio::after {
+  border: 0;
+}
+
+.md3e-radio.md3e-radio--vertical {
+  width: 100%;
+  min-height: 56px;
+}
+
+.md3e-radio.md3e-radio--selected {
+  --md3e-radio-color: var(--md3e-color-primary);
+}
+
+.md3e-radio.md3e-radio--invalid {
+  --md3e-radio-color: var(--md3e-color-error);
+}
+
+/* Outrank native style v2 disabled colors without painting a white surface. */
+.md3e-radio.md3e-radio.md3e-radio--disabled {
+  --md3e-radio-color: var(--md3e-color-on-surface);
+
+  color: var(--md3e-color-on-surface);
+  background-color: transparent;
+  opacity: 1;
+}
+
+.md3e-radio__target {
+  position: relative;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  pointer-events: none;
+}
+
+.md3e-radio__ring {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  color: var(--md3e-radio-color);
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+  transition: color 200ms ease-out;
+}
+
+/* Compose draws the selected dot at radius 12 / 2 - 2 / 2 = 5px. */
+.md3e-radio__ring::before {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 10px;
+  height: 10px;
+  content: '';
+  background: currentcolor;
+  border-radius: 50%;
+  transform: scale(0);
+  transition: transform 300ms var(--md3e-radio-spatial-easing);
+}
+
+.md3e-radio--selected .md3e-radio__ring::before {
+  transform: scale(1);
+}
+
+.md3e-radio__state {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 40px;
+  height: 40px;
+  background: currentcolor;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity 160ms ease-out,
+    transform 200ms ease-out;
+}
+
+.md3e-radio--touching .md3e-radio__state,
+.md3e-radio--pressed .md3e-radio__state {
+  opacity: 0.1;
+  transform: scale(1);
+  transition-duration: 45ms, 160ms;
+}
+
+.md3e-radio--disabled .md3e-radio__ring {
+  opacity: 0.38;
+  transition: none;
+}
+
+.md3e-radio--disabled .md3e-radio__state {
+  opacity: 0;
+}
+
+.md3e-radio__label {
+  min-width: 0;
+  margin-inline-start: 4px;
+  overflow-wrap: break-word;
+}
+
+.md3e-radio__label--start {
+  order: -1;
+  margin-inline: 0 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md3e-radio .md3e-radio__ring,
+  .md3e-radio .md3e-radio__ring::before,
+  .md3e-radio .md3e-radio__state {
+    transition: none;
+  }
+}

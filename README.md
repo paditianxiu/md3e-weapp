@@ -534,6 +534,47 @@ InputChip 也可以独立使用：`v-model` 绑定布尔值，`default-selected`
 
 菜单通过原生布局查询测量锚点、内容和视口，按参考项目候选位置依次翻转，并限制在屏幕内；长内容使用明确高度的原生纵向滚动区域。弹出表面的阴影和描边放在滚动区域外，配合浅色遮罩区分页面与弹层。页面隐藏和卸载会使未完成的查询失效。样式与定位改编自 `m3exp-web` 的 Menu 系列组件、CSS tokens 和 `packages/m3e-motion/src/menu-position.ts`（Kyra Labs / AndroidX Compose Material3，Apache-2.0）。
 
+## md3e Radio / RadioGroup
+
+从 `src/md3e` 导入 `Md3eRadio`、`Md3eRadioGroup`、`RadioValue` 和 `RadioOrientation`。首页 Radio / RadioGroup 页面提供互斥选择、默认值、横向排列、禁用、只读、必选错误、标签插槽和深色主题示例。
+
+```vue
+<script setup lang="ts">
+import type { RadioValue } from '../../md3e'
+import { ref } from 'wevu'
+import { Md3eRadio, Md3eRadioGroup } from '../../md3e'
+
+const channel = ref<RadioValue>('email')
+</script>
+
+<template>
+  <Md3eRadioGroup v-model="channel" aria-label="联系渠道">
+    <Md3eRadio value="email" label="电子邮件" />
+    <Md3eRadio value="sms">短信</Md3eRadio>
+    <Md3eRadio value="phone" label="电话（暂不可用）" disabled />
+  </Md3eRadioGroup>
+</template>
+```
+
+| RadioGroup 属性 | 用途 | 默认值 |
+| --- | --- | --- |
+| `v-model` | 受控的单个 `string \| number` 值 | `null`，由组件管理 |
+| `default-value` | 非受控模式的初始值，只在挂载时读取 | `null`，无选择 |
+| `orientation` | `vertical` 纵向整行、`horizontal` 横向换行 | `vertical` |
+| `disabled` | 禁用整组，保留当前选择 | `false` |
+| `read-only` | 禁止用户修改选择 | `false` |
+| `required` | 标记必选，不会自动选择第一项 | `false` |
+| `invalid` | 错误颜色及无障碍状态 | `false` |
+| `aria-label` | 分组的读屏名称 | 无 |
+
+`RadioGroup` 的 `v-model` 使用单值，不使用数组；数字 `0` 和字符串 `'0'` 是不同值。与现有组件一致，`null` 表示非受控模式；受控时可传入不匹配任何选项的值（例如所有选项均非空时传入 `''`）清空选择。用户选择新项时依次触发 `update:modelValue` 和 `change`，参数均为新值；受控显示等待父级回写。再次点击已选项不会取消选择或重复触发 `change`。外部修改值不触发选择事件，不同组各自独立。
+
+`Radio` 必须放在 `RadioGroup` 内，`value` 必填且组内唯一。支持 `label`、`label-position="start | end"`、`disabled`、`aria-label`，默认插槽可覆盖标签内容；没有可见标签时应提供 `aria-label`。整个按钮和标签区域都能选择，单项禁用与整组禁用同时生效。`@change` 在该项引起选择变化时收到条目值，`@tap` 在可交互项点按时收到原生触摸事件；禁用或只读时均不触发。嵌套分组中的条目使用最近一层分组。
+
+提供 `radiogroup` / `radio` 角色以及选中、禁用、只读、必选和错误状态。`required` / `invalid` 是状态和外观标记，业务方负责校验。交互适配微信原生按钮点按，不包含参考 Web 实现的 DOM 键盘导航与 HTML 表单提交。
+
+尺寸和配色参考 `m3exp-web` 的 `RadioButton.tsx`、`radio-button.css` 及生成 tokens：20px 圆环、2px 描边、10px 可见选中圆点、40px 按压层、48px 点击区域、纵向 56px 选项行。圆点使用 CSS 缩放与弹性缓动，禁用时圆环及圆点透明度为 0.38，按钮背景保持透明；不依赖 Web 的 `@property` 或 `color-mix()`。
+
 ## 文档地址
 
 0. `weapp-vite`: https://vite.weapp.dev/

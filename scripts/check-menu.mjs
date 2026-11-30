@@ -31,9 +31,22 @@ function load(file) {
 }
 const output = resolve(argv[2] ?? 'dist')
 const definitions = {}
+const templates = {}
 for (const name of ['MenuTrigger', 'Menu', 'MenuSection', 'MenuItem']) {
   load(resolve(output, `md3e/menu/${name}.js`))
   definitions[name] = native
+  templates[name] = readFileSync(resolve(output, `md3e/menu/${name}.wxml`), 'utf8')
+}
+const wxml = templates.MenuTrigger
+assert.match(wxml, /<block wx:if="\{\{mounted\}\}">\s*<page-container\b/, 'the native container itself must be conditional; hidden containers still occupy the single page host')
+assert.match(wxml, /capture-bind:tap=/, 'stopped button taps are received at capture phase')
+assert.match(wxml, /scroll-view[^>]*style=/, 'native scroll height is bound in the emitted template')
+assert.match(wxml, /name="trigger"/, 'custom trigger content remains a named native slot')
+function dispatchNative(wrapper, name, type, index = 0) {
+  const bindings = [...templates[name].matchAll(new RegExp(`data-wi-${type}="([^"]+)"`, 'g'))]
+  assert.ok(bindings[index], `${name} has a compiled ${type} handler`)
+  const dataset = { [`wi${type[0].toUpperCase()}${type.slice(1)}`]: bindings[index][1] }
+  wrapper.dispatch({ type, currentTarget: { dataset }, target: { dataset }, detail: {} })
 }
 const copy = value => JSON.parse(JSON.stringify(value))
 async function flush() {
@@ -247,7 +260,8 @@ function mount(name, overrides = {}, parent) {
   trigger.set('disabled', false)
   trigger.state.onTriggerTap()
   trigger.hide()
-  assert.equal(trigger.events.at(-1)[1], 'hide')
+  assert.deepEqual(trigger.events.slice(-2), [['dismiss', 'hide'], ['closed', null]])
+  assert.equal(trigger.state.mounted, false, 'page hide releases the native container without waiting for afterleave')
   trigger.state.onTriggerTap()
   assert.equal(trigger.state.visible, false)
   trigger.show()
@@ -257,6 +271,74 @@ function mount(name, overrides = {}, parent) {
   trigger.detach()
   item.detach()
   menu.detach()
+}
+
+// Reproduce the demo page: all six triggers exist, but only the opened one may
+// mount a page-container. Drive the handlers selected by real WXML datasets.
+{
+  const triggers = [
+    {},
+    { width: 208 },
+    {},
+    {},
+    { position: 'above' },
+    { direction: 'rtl', position: 'start', width: 200 },
+  ].map(props => mount('MenuTrigger', props))
+  const containerCount = () => triggers.filter(trigger => trigger.state.mounted).length
+  assert.equal(containerCount(), 0, 'closed triggers do not occupy a native host')
+  for (const [index, trigger] of triggers.entries()) {
+    dispatchNative(trigger, 'MenuTrigger', 'tap')
+    assert.equal(trigger.state.visible, true, `trigger ${index + 1} opens through its compiled handler`)
+    assert.equal(containerCount(), 1)
+    const selectionMode = index === 2 ? 'single' : index === 3 ? 'multiple' : 'none'
+    const menu = mount('Menu', {
+      variant: index === 1 ? 'vibrant' : index === 4 ? 'baseline' : 'standard',
+      selectionMode,
+      ...(index === 2 ? { modelValue: ['recent'] } : index === 3 ? { modelValue: ['photos'] } : {}),
+    }, trigger)
+    const value = index === 2 ? 'name' : index === 3 ? 'videos' : `action-${index}`
+    const item = mount('MenuItem', { value }, menu)
+    const disabledItem = mount('MenuItem', { value: 'disabled', disabled: true }, menu)
+    dispatchNative(trigger, 'MenuTrigger', 'afterenter')
+    await trigger.measure()
+    assert.equal(trigger.state.positioned, true)
+    assert.equal(item.state.rtl, index === 5)
+    dispatchNative(disabledItem, 'MenuItem', 'tap')
+    assert.equal(menu.events.length, 0, 'disabled taps do not select, activate or close')
+    assert.equal(disabledItem.events.length, 0)
+    dispatchNative(item, 'MenuItem', 'tap')
+    assert.ok(menu.events.some(([name, detail]) => name === 'action' && detail === value))
+    assert.ok(item.events.some(([name, detail]) => name === 'action' && detail === value))
+    if (selectionMode !== 'none') {
+      const values = selectionMode === 'single' ? ['name'] : ['photos', 'videos']
+      assert.deepEqual(menu.events.find(([name]) => name === 'update-modelvalue'), ['update-modelvalue', values])
+      menu.set('modelValue', values)
+      assert.deepEqual(Array.from(menu.state.selectedValues), values)
+    }
+    if (selectionMode === 'multiple') {
+      assert.equal(trigger.state.visible, true, 'filter selection keeps its menu open')
+      dispatchNative(trigger, 'MenuTrigger', 'clickoverlay')
+    }
+    assert.equal(trigger.state.visible, false)
+    dispatchNative(trigger, 'MenuTrigger', 'afterleave')
+    assert.equal(containerCount(), 0, 'closing releases the host before another trigger opens')
+    disabledItem.detach()
+    item.detach()
+    menu.detach()
+  }
+  const first = triggers[0]
+  dispatchNative(first, 'MenuTrigger', 'tap')
+  assert.equal(containerCount(), 1, 'an earlier trigger can open again after later triggers')
+  first.set('modelValue', true)
+  const before = first.events.length
+  first.set('modelValue', false)
+  assert.equal(first.state.visible, false)
+  assert.equal(first.events.length, before, 'external close does not emit action or dismissal')
+  dispatchNative(first, 'MenuTrigger', 'afterleave')
+  assert.equal(containerCount(), 0)
+  for (const trigger of triggers) {
+    trigger.detach()
+  }
 }
 
 {
@@ -336,10 +418,6 @@ const { menuPosition } = positionModule.exports
   }
 }
 
-const wxml = readFileSync(resolve(output, 'md3e/menu/MenuTrigger.wxml'), 'utf8')
-assert.match(wxml, /capture-bind:tap=/, 'stopped button taps are received at capture phase')
-assert.match(wxml, /scroll-view[^>]*style=/, 'native scroll height is bound in the emitted template')
-assert.match(wxml, /name="trigger"/, 'custom trigger content remains a named native slot')
 function checkComponents(directory) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const path = resolve(directory, entry.name)
@@ -359,4 +437,4 @@ function checkComponents(directory) {
   }
 }
 checkComponents(output)
-console.log('PASS Menu: native slot context, selection, disabled items, trigger lifecycle, stale measurements, placement matrix and generated component references')
+console.log('PASS Menu: conditional native container, six triggers via compiled event dispatch, slot context, selection, disabled items, lifecycle, stale measurements, placement matrix and generated component references')

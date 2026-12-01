@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { NavigationDestination, NavigationKey } from '../md3e/navigation/types'
 import { ref } from 'wevu'
-import Md3eButton from '../md3e/button/Button.vue'
 import Md3eNavigationBar from '../md3e/navigation-bar/NavigationBar.vue'
 import ComponentGallery from '../pages/components/gallery/ComponentGallery.vue'
 
@@ -39,6 +38,7 @@ const examples = [
   { names: ['AssistChip'], description: '快捷操作、图标和阴影', url: '/pages/assist-chip/index' },
   { names: ['ChipSet', 'SuggestionChip', 'FilterChip', 'InputChip', 'InputChipGroup'], description: '建议、筛选和可移除输入项', url: '/pages/chips/index' },
   { names: ['AlertDialog'], description: '提示、确认和长正文滚动', url: '/pages/alert-dialog/index' },
+  { names: ['DatePicker', 'DatePickerDialog'], description: '日历、手动输入和日期确认', url: '/pages/date-picker/index' },
   { names: ['FullScreenDialog'], description: '全屏编辑、顶部操作和滚动标题栏', url: '/pages/full-screen-dialog/index' },
   { names: ['Divider'], description: '横向、纵向、缩进和主题分隔线', url: '/pages/divider/index' },
   { names: ['Fab', 'ExtendedFab'], description: '悬浮操作、尺寸、配色和展开收起', url: '/pages/fab/index' },

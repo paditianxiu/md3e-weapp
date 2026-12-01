@@ -15,6 +15,8 @@ import {
   Md3eCheckbox,
   Md3eChipSet,
   Md3eCircularProgress,
+  Md3eDatePicker,
+  Md3eDatePickerDialog,
   Md3eDivider,
   Md3eExtendedFab,
   Md3eFab,
@@ -76,9 +78,11 @@ const activeDestination = ref<NavigationKey>('inbox')
 const expandedRail = ref(false)
 const modalRail = ref(false)
 // Keep only one of the always-rendered native page containers mounted.
-type Dialog = 'alert' | 'full-screen' | 'bottom-sheet'
+type Dialog = 'alert' | 'full-screen' | 'bottom-sheet' | 'date-picker'
 const activeDialog = ref<Dialog | null>(null)
 const dialogOpen = ref(false)
+const inlineDate = ref('')
+const confirmedDate = ref('')
 const sideSheetOpen = ref(false)
 const snackbarOpen = ref(false)
 const snackbarMessage = ref('')
@@ -183,6 +187,15 @@ function showSnackbar(message: string) {
         <Md3eRadio value="all" label="全部动态" />
         <Md3eRadio value="mentions" label="仅提及我" />
       </Md3eRadioGroup>
+    </view>
+
+    <view class="component-gallery__section">
+      <text class="component-gallery__heading">日期选择</text>
+      <Md3eDatePicker v-model="inlineDate" />
+      <view class="component-gallery__row">
+        <Md3eButton variant="tonal" @tap="openDialog('date-picker')">{{ confirmedDate || '打开日期弹窗' }}</Md3eButton>
+      </view>
+      <Md3eDatePickerDialog v-if="activeDialog === 'date-picker'" v-model="dialogOpen" v-model:date="confirmedDate" @closed="onDialogClosed" />
     </view>
 
     <view class="component-gallery__section">

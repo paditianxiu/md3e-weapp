@@ -862,3 +862,16 @@ const destinations: NavigationDestination[] = [
 - `v-model` 控制显隐，也可以用 `default-open` 指定初始状态。点击关闭按钮、菜单外部或可用选项都会收起菜单。`select` 接收完整的选项对象，`dismiss` 接收关闭原因。
 - `size` 支持 `baseline`、`medium` 和 `large`，对应关闭前的 FAB 尺寸。`color` 支持 `primary`、`secondary` 和 `tertiary`。`align` 支持 `start`、`center` 和 `end`，默认为 `end`。
 - 默认随布局放置，添加 `fixed` 后固定在页面底部，并可用 `bottom-offset` 调整距离。`scrim` 默认显示半透明遮罩，设为 `false` 时仍可点外部收起。
+
+
+## md3e DatePicker / DatePickerDialog
+
+从 `src/md3e` 导入 `Md3eDatePicker` 和 `Md3eDatePickerDialog`。日期使用 `YYYY-MM-DD` 字符串，空字符串表示未选择。
+
+```vue
+<Md3eDatePicker v-model="date" min-date="2026-01-01" max-date="2027-12-31" />
+<Md3eDatePickerDialog v-model="open" v-model:date="confirmedDate" @confirm="onConfirm" />
+```
+
+- `DatePicker` 支持按月浏览、快速选年和手动输入。`default-mode="input"` 以输入模式打开，`disabled-dates` 接受禁用日期数组。可通过 `first-day-of-week` 指定每周起始日（`0` 为周日，默认 `1` 为周一）。
+- `DatePickerDialog` 用 `v-model` 控制显隐，用 `v-model:date` 绑定已确认的日期。选中日期后，点击「确定」会写入日期并触发 `confirm`。取消、点击遮罩或系统返回会丢弃本次修改，并通过 `dismiss` 返回关闭原因。

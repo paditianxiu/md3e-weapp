@@ -17,6 +17,8 @@ export type { MenuDirection, MenuDismissReason, MenuOffset, MenuPosition, MenuSe
 export { default as Md3eModalWideNavigationRail } from '../pages/components/modal-wide-navigation-rail/ModalWideNavigationRail.vue'
 export { default as Md3eNavigationRail } from '../pages/components/navigation-rail/NavigationRail.vue'
 export type { ProgressDirection, ProgressShape, ProgressThickness } from '../pages/components/progress/types'
+export { default as Md3ePullToRefresh } from '../pages/components/pull-to-refresh/PullToRefresh.vue'
+export type { PullToRefreshIndicator } from '../pages/components/pull-to-refresh/types'
 export { default as Md3eShortNavigationBar } from '../pages/components/short-navigation-bar/ShortNavigationBar.vue'
 export { default as Md3eSlider } from '../pages/components/slider/Slider.vue'
 export type { SliderDirection, SliderOrientation, SliderSize, SliderVariant } from '../pages/components/slider/types'

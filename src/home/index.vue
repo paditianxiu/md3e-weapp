@@ -44,6 +44,7 @@ const examples = [
   { names: ['Divider'], description: '横向、纵向、缩进和主题分隔线', url: '/pages/divider/index' },
   { names: ['Fab', 'ExtendedFab'], description: '悬浮操作、尺寸、配色和展开收起', url: '/pages/fab/index' },
   { names: ['FabMenu'], description: '悬浮菜单、逐项展开和关闭动画', url: '/pages/fab-menu/index' },
+  { names: ['PullToRefresh'], description: '下拉刷新、回弹和加载指示器', url: '/pages/pull-to-refresh/index' },
   { names: ['LoadingIndicator'], description: '形状变换、加载进度和容器样式', url: '/pages/loading-indicator/index' },
   { names: ['LinearProgress', 'CircularProgress'], description: '确定进度、循环加载和波浪样式', url: '/pages/progress/index' },
   { names: ['Slider'], description: '连续、步进、居中和纵向数值调整', url: '/pages/slider/index' },

@@ -890,3 +890,18 @@ const destinations: NavigationDestination[] = [
 - `TimePicker` 支持点选和拖动，选完小时后默认切到分钟。点选分钟按 5 分钟刻度吸附，拖动可精确到 1 分钟。
 - `TimeInput` 在小时和分钟都有效时更新绑定值，并通过 `validity-change` 通知输入有效性。
 - `TimePickerDialog` 用 `v-model` 绑定显隐，用 `v-model:time` 绑定已确认时间。支持 `default-mode="input"`。点击「确定」会提交时间，取消、点击遮罩和系统返回会丢弃修改。
+
+
+## md3e PullToRefresh
+
+从 `src/md3e` 导入 `Md3ePullToRefresh`。将列表放进默认插槽，用 `v-model` 绑定刷新状态。用户触发刷新时组件会将状态设为 `true` 并发出 `refresh` 事件。请求结束后在 `finally` 里将状态设为 `false`，让指示器收起。
+
+```vue
+<Md3ePullToRefresh v-model="refreshing" :height="320" @refresh="reload">
+  <view v-for="item in items" :key="item.id">{{ item.title }}</view>
+</Md3ePullToRefresh>
+```
+
+- `height` 接受像素数值或 CSS 高度字符串，默认 `320px`。`threshold` 用于调整触发距离，默认为 `80px`。
+- `indicator="loading-indicator"` 使用形变指示器，`disabled` 禁用下拉手势。
+- 通过按钮刷新时，可调用同一个请求函数，并自行设置 `refreshing` 来显示和关闭指示器。

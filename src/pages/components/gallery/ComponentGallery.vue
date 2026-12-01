@@ -62,6 +62,7 @@ import {
   Md3eTopAppBar,
   Md3eWideNavigationRail,
 } from '../../../md3e'
+import PullToRefreshDemo from '../pull-to-refresh/PullToRefreshDemo.vue'
 
 defineComponentJson({ component: true })
 
@@ -242,6 +243,11 @@ function showSnackbar(message: string) {
         <Md3eLoadingIndicator :progress="progress / 100" aria-label="加载指示" />
         <text>{{ progress }}%</text>
       </view>
+    </view>
+
+    <view class="component-gallery__section">
+      <text class="component-gallery__heading">下拉刷新</text>
+      <PullToRefreshDemo />
     </view>
 
     <view class="component-gallery__section">

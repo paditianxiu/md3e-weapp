@@ -2,7 +2,6 @@
 import type { NavigationBarLayout, NavigationDestination, NavigationKey, NavigationRailDirection } from './types'
 import { computed, onDetached, onHide, ref, watch } from 'wevu'
 import Md3eBadge from '../badge/Badge.vue'
-import Md3eBadgedBox from '../badge/BadgedBox.vue'
 import Md3eIcon from '../icon/Icon.vue'
 import { navigationBadge, navigationCenteredStyle } from './navigation'
 
@@ -171,11 +170,15 @@ onDetached(cancelPress)
         <view class="md3e-navigation-item__indicator" />
         <view class="md3e-navigation-item__state" />
         <view class="md3e-navigation-item__icon-area">
-          <Md3eBadgedBox v-if="item.badge">
-            <view class="md3e-navigation-item__icon"><Md3eIcon :name="item.resolvedIcon" :size="24" :fill="item.selected" /></view>
-            <template #badge><Md3eBadge :text="item.badge.text" label="" /></template>
-          </Md3eBadgedBox>
-          <view v-else class="md3e-navigation-item__icon"><Md3eIcon :name="item.resolvedIcon" :size="24" :fill="item.selected" /></view>
+          <view class="md3e-navigation-item__icon"><Md3eIcon :name="item.resolvedIcon" :size="24" :fill="item.selected" /></view>
+          <view
+            v-if="item.badge"
+            class="md3e-navigation-item__badge"
+            :class="{ 'md3e-navigation-item__badge--dot': !item.badge.text }"
+          >
+            <view class="md3e-navigation-item__badge-spacer" />
+            <Md3eBadge :text="item.badge.text" label="" />
+          </view>
         </view>
         <text v-if="!item.labelHidden" class="md3e-navigation-item__label">{{ item.label }}</text>
       </view>

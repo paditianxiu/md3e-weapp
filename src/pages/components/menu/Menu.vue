@@ -67,7 +67,11 @@ function registerSection(id: symbol) {
 }
 function activate(value: MenuValue, closeOnSelect?: boolean | null) {
   if (props.disabled || props.disabledValues.includes(value)) {
-    return
+    return false
+  }
+  const dismissOnSelect = closeOnSelect ?? props.closeOnSelect ?? (props.selectionMode !== 'multiple')
+  if (popup && !popup.beginSelection(dismissOnSelect)) {
+    return false
   }
   if (props.selectionMode !== 'none') {
     const current = selectedValues.value
@@ -84,9 +88,7 @@ function activate(value: MenuValue, closeOnSelect?: boolean | null) {
     }
   }
   emit('action', value)
-  if (closeOnSelect ?? props.closeOnSelect ?? (props.selectionMode !== 'multiple')) {
-    popup?.close('select')
-  }
+  return true
 }
 
 provide<MenuContext>(menuContextKey, {

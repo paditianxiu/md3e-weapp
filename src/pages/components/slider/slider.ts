@@ -115,12 +115,11 @@ export function sliderLayout(length: number, fraction: number, divisions: number
   add('active', activeStart, activeEnd, centered ? 2 : corner, 2, threshold ? (centered ? 2 : corner) : 0)
 
   const ticks: { position: Point, active: boolean }[] = []
-  // Keep dense step scales cheap without changing their snapping. Every drawn
-  // dot is still a real stop; limit the visual density and draw at most 101.
-  const drawnDivisions = Math.min(divisions, Math.max(1, Math.floor((length - 2 * corner) / 8)), 100)
-  const tickCount = divisions > 0 ? drawnDivisions + 1 : 0
-  for (let index = 0; index < tickCount; index++) {
-    const stop = Math.round(index * divisions / drawnDivisions)
+  // Only show intermediate ticks when every step fits with enough spacing.
+  // Subsampling the steps can make the visible gaps unequal.
+  const showTicks = divisions > 0 && divisions <= 100 && length - 2 * corner >= divisions * 8
+  const tickCount = showTicks ? divisions + 1 : 0
+  for (let stop = 0; stop < tickCount; stop++) {
     if (!withIcon && (stop === divisions || (centered && stop === 0))) {
       continue
     }

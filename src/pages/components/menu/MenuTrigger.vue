@@ -46,15 +46,15 @@ let detached = false
 let hidden = false
 let entered = false
 let openedEmitted = false
+let selectionTimer: ReturnType<typeof setTimeout> | undefined
 const panelStyle = computed(() => ({
-  left: `${layout.value.x}px`,
-  top: `${layout.value.y}px`,
-  width: `${props.width > 0 && props.width < Infinity ? props.width : 240}px`,
+  'left': `${layout.value.x}px`,
+  'top': `${layout.value.y}px`,
+  'width': `${props.width > 0 && props.width < Infinity ? props.width : 240}px`,
+  '--md3e-menu-enter-x': `${(layout.value.originX - 0.5) * 12}px`,
+  '--md3e-menu-enter-y': `${(layout.value.originY - 0.5) * 12}px`,
 }))
 const scrollStyle = computed(() => ({ height: scrollHeight.value == null ? undefined : `${scrollHeight.value}px` }))
-const motionStyle = computed(() => ({
-  'transform-origin': `${layout.value.originX * 100}% ${layout.value.originY * (scrollHeight.value ?? 0)}px`,
-}))
 
 function publish(open: boolean) {
   emit('update:modelValue', open)
@@ -64,12 +64,28 @@ function close(reason: MenuDismissReason) {
   if (!visible.value) {
     return
   }
-  version++
-  positioned.value = false
-  entered = false
   visible.value = false
   publish(false)
   emit('dismiss', reason)
+}
+function cancelSelectionClose() {
+  if (selectionTimer !== undefined) {
+    clearTimeout(selectionTimer)
+    selectionTimer = undefined
+  }
+}
+function beginSelection(closeOnSelect: boolean) {
+  if (!visible.value || !positioned.value || selectionTimer !== undefined) {
+    return false
+  }
+  if (closeOnSelect) {
+    // Keep the panel mounted for the expanding part of the item's ripple.
+    selectionTimer = setTimeout(() => {
+      selectionTimer = undefined
+      close('select')
+    }, 180)
+  }
+  return true
 }
 function onTriggerTap() {
   if (props.disabled || detached || hidden) {
@@ -90,7 +106,7 @@ function emitOpened() {
   }
 }
 async function measure() {
-  if (!visible.value || detached || hidden) {
+  if (!visible.value || !entered || detached || hidden) {
     return
   }
   const current = ++version
@@ -99,8 +115,8 @@ async function measure() {
     return
   }
   try {
-    // Measure the native full-screen view instead of assuming a browser window
-    // or introducing an additional host API for viewport dimensions.
+    // The native host has settled. Only the panel moves during the CSS reveal,
+    // so remeasuring its content still yields the same width and height.
     const [anchor, content, viewport] = await Promise.all([
       queryRect('.md3e-menu-trigger__anchor'),
       queryRect('.md3e-menu-trigger__content'),
@@ -120,7 +136,7 @@ async function measure() {
   }
   catch {
     // A detached or not-yet-rendered native view cannot supply valid bounds.
-    // afterenter / resize will retry; never reveal an unpositioned panel.
+    // Content changes and resize can retry while the host is open.
   }
 }
 function reposition() {
@@ -149,6 +165,7 @@ watch(() => props.modelValue, (open) => {
   }
 }, { flush: 'sync' })
 watch(visible, (open) => {
+  cancelSelectionClose()
   version++
   positioned.value = false
   entered = false
@@ -156,7 +173,6 @@ watch(visible, (open) => {
   if (open) {
     mounted.value = true
     scrollHeight.value = null
-    reposition()
   }
 }, { flush: 'sync' })
 watch(() => props.disabled, (disabled) => {
@@ -165,7 +181,7 @@ watch(() => props.disabled, (disabled) => {
   }
 }, { flush: 'sync' })
 watch([() => props.position, () => props.direction, () => props.offset.x, () => props.offset.y, () => props.width, menuVariant], reposition)
-provide<MenuTriggerContext>(menuTriggerContextKey, { direction: computed(() => props.direction), variant: menuVariant, close, reposition })
+provide<MenuTriggerContext>(menuTriggerContextKey, { visible, direction: computed(() => props.direction), variant: menuVariant, beginSelection, reposition })
 onReady(reposition)
 onResize(reposition)
 onHide(() => {
@@ -178,6 +194,7 @@ onShow(() => {
   hidden = false
 })
 onDetached(() => {
+  cancelSelectionClose()
   detached = true
   version++
 })
@@ -202,16 +219,19 @@ onDetached(() => {
       :show="visible"
       :z-index="zIndex"
       :duration="0"
+      :overlay="false"
       position="center"
       custom-style="width: 100%; height: 100%; background: transparent;"
-      overlay-style="background-color: rgba(0, 0, 0, 0.08);"
-      @clickoverlay="close('outside')"
       @beforeleave="onBeforeLeave"
       @afterenter="onAfterEnter"
       @afterleave="onAfterLeave"
     >
       <view class="md3e-menu-trigger__window">
-        <view class="md3e-menu-trigger__outside" @tap="close('outside')" />
+        <view
+          class="md3e-menu-trigger__outside"
+          :class="{ 'md3e-menu-trigger__outside--visible': positioned && visible }"
+          @tap="close('outside')"
+        />
         <view
           class="md3e-menu-trigger__panel"
           :class="[
@@ -222,10 +242,7 @@ onDetached(() => {
         >
           <scroll-view class="md3e-menu-trigger__scroll" :style="scrollStyle" scroll-y :show-scrollbar="false">
             <view class="md3e-menu-trigger__content">
-              <!-- Animate a child so native queries always measure unscaled bounds. -->
-              <view class="md3e-menu-trigger__motion" :class="{ 'md3e-menu-trigger__motion--visible': positioned && visible }" :style="motionStyle">
-                <slot />
-              </view>
+              <slot />
             </view>
           </scroll-view>
         </view>

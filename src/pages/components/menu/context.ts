@@ -1,5 +1,5 @@
 import type { ComputedRef, Ref } from 'wevu'
-import type { MenuDirection, MenuDismissReason, MenuSelectionMode, MenuValue, MenuVariant } from './types'
+import type { MenuDirection, MenuSelectionMode, MenuValue, MenuVariant } from './types'
 
 export const menuContextKey = Symbol('md3e-menu')
 export const menuSectionContextKey = Symbol('md3e-menu-section')
@@ -20,12 +20,13 @@ export interface MenuContext extends MenuItemOrder {
   sections: Ref<symbol[]>
   registerSection: (id: symbol) => () => void
   reposition: () => void
-  activate: (value: MenuValue, closeOnSelect?: boolean | null) => void
+  activate: (value: MenuValue, closeOnSelect?: boolean | null) => boolean
 }
 
 export interface MenuTriggerContext {
+  visible: Readonly<Ref<boolean>>
   direction: ComputedRef<MenuDirection>
   variant: Ref<MenuVariant>
-  close: (reason: MenuDismissReason) => void
+  beginSelection: (closeOnSelect: boolean) => boolean
   reposition: () => void
 }

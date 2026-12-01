@@ -67,7 +67,63 @@
 }
 
 .md3e-menu-item--pressed::after {
-  opacity: 0.1;
+  opacity: 0.08;
+}
+
+.md3e-menu-item__ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  height: 150%;
+  pointer-events: none;
+  background: currentcolor;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.md3e-menu-item--rippling .md3e-menu-item__ripple {
+  animation: md3e-menu-item-ripple 280ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes md3e-menu-item-ripple {
+  0% {
+    opacity: 0.2;
+    transform: translate(-50%, -50%) scale(0.04);
+  }
+
+  60% {
+    opacity: 0.12;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes md3e-menu-item-ripple-fade {
+  from {
+    opacity: 0.12;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md3e-menu-item--rippling .md3e-menu-item__ripple {
+    transform: translate(-50%, -50%);
+    animation: md3e-menu-item-ripple-fade 140ms ease-out both;
+  }
+}
+
+.md3e-menu-item__leading,
+.md3e-menu-item__text,
+.md3e-menu-item__trailing {
+  position: relative;
 }
 
 .md3e-menu-item__leading,

@@ -875,3 +875,18 @@ const destinations: NavigationDestination[] = [
 
 - `DatePicker` 支持按月浏览、快速选年和手动输入。`default-mode="input"` 以输入模式打开，`disabled-dates` 接受禁用日期数组。可通过 `first-day-of-week` 指定每周起始日（`0` 为周日，默认 `1` 为周一）。
 - `DatePickerDialog` 用 `v-model` 控制显隐，用 `v-model:date` 绑定已确认的日期。选中日期后，点击「确定」会写入日期并触发 `confirm`。取消、点击遮罩或系统返回会丢弃本次修改，并通过 `dismiss` 返回关闭原因。
+
+
+## md3e TimePicker / TimeInput / TimePickerDialog
+
+从 `src/md3e` 导入 `Md3eTimePicker`、`Md3eTimeInput` 和 `Md3eTimePickerDialog`。绑定值统一使用 24 小时制 `HH:mm` 字符串。默认显示 24 小时制，设置 `:is24-hour="false"` 可显示 12 小时制和上午/下午。
+
+```vue
+<Md3eTimePicker v-model="time" />
+<Md3eTimeInput v-model="time" :is24-hour="false" />
+<Md3eTimePickerDialog v-model="open" v-model:time="confirmedTime" @confirm="onConfirm" />
+```
+
+- `TimePicker` 支持点选和拖动，选完小时后默认切到分钟。点选分钟按 5 分钟刻度吸附，拖动可精确到 1 分钟。
+- `TimeInput` 在小时和分钟都有效时更新绑定值，并通过 `validity-change` 通知输入有效性。
+- `TimePickerDialog` 用 `v-model` 绑定显隐，用 `v-model:time` 绑定已确认时间。支持 `default-mode="input"`。点击「确定」会提交时间，取消、点击遮罩和系统返回会丢弃修改。

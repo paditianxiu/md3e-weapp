@@ -55,6 +55,9 @@ import {
   Md3eTabPanel,
   Md3eTabs,
   Md3eTextField,
+  Md3eTimeInput,
+  Md3eTimePicker,
+  Md3eTimePickerDialog,
   Md3eTooltipTrigger,
   Md3eTopAppBar,
   Md3eWideNavigationRail,
@@ -78,11 +81,13 @@ const activeDestination = ref<NavigationKey>('inbox')
 const expandedRail = ref(false)
 const modalRail = ref(false)
 // Keep only one of the always-rendered native page containers mounted.
-type Dialog = 'alert' | 'full-screen' | 'bottom-sheet' | 'date-picker'
+type Dialog = 'alert' | 'full-screen' | 'bottom-sheet' | 'date-picker' | 'time-picker'
 const activeDialog = ref<Dialog | null>(null)
 const dialogOpen = ref(false)
 const inlineDate = ref('')
 const confirmedDate = ref('')
+const inlineTime = ref('14:35')
+const confirmedTime = ref('08:30')
 const sideSheetOpen = ref(false)
 const snackbarOpen = ref(false)
 const snackbarMessage = ref('')
@@ -196,6 +201,16 @@ function showSnackbar(message: string) {
         <Md3eButton variant="tonal" @tap="openDialog('date-picker')">{{ confirmedDate || '打开日期弹窗' }}</Md3eButton>
       </view>
       <Md3eDatePickerDialog v-if="activeDialog === 'date-picker'" v-model="dialogOpen" v-model:date="confirmedDate" @closed="onDialogClosed" />
+    </view>
+
+    <view class="component-gallery__section">
+      <text class="component-gallery__heading">时间选择</text>
+      <Md3eTimePicker v-model="inlineTime" />
+      <Md3eTimeInput v-model="inlineTime" />
+      <view class="component-gallery__row">
+        <Md3eButton variant="tonal" @tap="openDialog('time-picker')">修改提醒时间 {{ confirmedTime }}</Md3eButton>
+      </view>
+      <Md3eTimePickerDialog v-if="activeDialog === 'time-picker'" v-model="dialogOpen" v-model:time="confirmedTime" @closed="onDialogClosed" />
     </view>
 
     <view class="component-gallery__section">

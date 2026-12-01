@@ -1,0 +1,106 @@
+.md3e-time-picker__selector {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.md3e-time-picker__selector--active {
+  color: var(--md3e-color-on-primary-container);
+  background: var(--md3e-color-primary-container);
+}
+
+.md3e-time-picker__face {
+  position: relative;
+  width: 100%;
+  max-width: 256px;
+  margin: 20px auto 0;
+}
+
+.md3e-time-picker__face::before {
+  display: block;
+  padding-top: 100%;
+  content: '';
+}
+
+.md3e-time-picker__dial {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  background: var(--md3e-color-surface-container-highest);
+  border-radius: 50%;
+}
+
+.md3e-time-picker__hand {
+  position: absolute;
+  bottom: 50%;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: var(--md3e-color-primary);
+  transform-origin: center bottom;
+  transition:
+    height 160ms ease-out,
+    transform 160ms ease-out;
+}
+
+.md3e-time-picker__dial--dragging .md3e-time-picker__hand {
+  transition: none;
+}
+
+.md3e-time-picker__handle,
+.md3e-time-picker__pivot {
+  position: absolute;
+  background: var(--md3e-color-primary);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.md3e-time-picker__handle {
+  top: 0;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.md3e-time-picker__mark {
+  width: 6px;
+  height: 6px;
+  background: var(--md3e-color-on-primary);
+  border-radius: 50%;
+}
+
+.md3e-time-picker__pivot {
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+}
+
+.md3e-time-picker__label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 13%;
+  height: 12%;
+  font-size: 16px;
+  color: var(--md3e-color-on-surface);
+  transform: translate(-50%, -50%);
+}
+
+.md3e-time-picker__label--inner {
+  font-size: 13px;
+  color: var(--md3e-color-on-surface-variant);
+}
+
+.md3e-time-picker__label--selected {
+  color: var(--md3e-color-on-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md3e-time-picker__hand {
+    transition: none;
+  }
+}

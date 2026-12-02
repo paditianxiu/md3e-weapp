@@ -1,3 +1,5 @@
+简体中文 | [English](README.en.md)
+
 <div align="center">
 
 <h1>
@@ -837,7 +839,8 @@ md3e-weapp/
 | [`docs/ai/components/`](docs/ai/components/) | 每个组件族的完整 API、行为约束与来自示例页的代码 |
 | [`docs/ai/CONVENTIONS.md`](docs/ai/CONVENTIONS.md) | 目录结构、组件编写规范、验证方式、已知陷阱 |
 | [`docs/ai/web-runtime.md`](docs/ai/web-runtime.md) | Web 运行时已知问题 |
-| [`docs/legacy/README.md`](docs/legacy/README.md) | 改版前的 README（历史参考） |
+| [`README.en.md`](README.en.md) | 英文版 README（顶部可切换语言） |
+| [`docs/legacy/README.md`](docs/legacy/README.md) | 改版前的 README（历史参考） ||
 | [`AGENTS.md`](AGENTS.md) | AI 工作流契约 |
 
 ## <img src="docs/images/icons/shape-PuffyDiamond.svg" height="22" alt=""> 相关链接

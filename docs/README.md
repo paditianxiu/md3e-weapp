@@ -9,6 +9,7 @@
 | [`ai/web-runtime.md`](ai/web-runtime.md) | 贡献者          | Web 运行时在本仓库上的已知问题与排查方法               |
 | [`ai/_TEMPLATE.md`](ai/_TEMPLATE.md)     | 贡献者、AI 代理 | 组件文档的模板、写作规则与维护流程                     |
 | [`images/`](images/)                     | —               | README 使用的截图                                      |
+| [`../README.en.md`](../README.en.md)     | 所有人          | 英文版 README，顶部可切换语言                          |
 | [`legacy/README.md`](legacy/README.md)   | 历史参考        | 改版前的 README，保留原始内容，不再更新                |
 
 工作流契约见仓库根目录的 [`AGENTS.md`](../AGENTS.md)。

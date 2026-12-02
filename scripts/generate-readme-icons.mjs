@@ -40,9 +40,15 @@ export const SECTION_ICONS = {
 const HEADER_SHAPE = 'Cookie7Sided'
 const HEADER_INNER_SHAPE = 'Cookie12Sided'
 const BUTTONS = [
-  { key: 'quick-start', label: '快速开始', icon: 'Arrow', kind: 'primary' },
-  { key: 'docs', label: '组件文档', icon: 'Gem', kind: 'tonal' },
+  { key: 'quick-start', label: '快速开始', labelEn: 'Quick Start', icon: 'Arrow', kind: 'primary' },
+  { key: 'docs', label: '组件文档', labelEn: 'Component Docs', icon: 'Gem', kind: 'tonal' },
 ]
+
+/** 头图文案：中文为默认变体（header-*.svg），英文为 header-en-*.svg。 */
+const HEADERS = {
+  zh: { subtitle: '面向微信小程序的 Material 3 Expressive 组件库', width: 760, subtitleSize: 20 },
+  en: { subtitle: 'Material 3 Expressive components for WeChat mini-programs', width: 860, subtitleSize: 18 },
+}
 
 function readTheme() {
   const css = readFileSync(join(root, 'src/md3e/theme.css'), 'utf8')
@@ -94,22 +100,25 @@ function svg(width, height, body, label) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width.toFixed(0)}" height="${height.toFixed(0)}" viewBox="0 0 ${width.toFixed(0)} ${height.toFixed(0)}" role="img" aria-label="${label}">\n<title>${label}</title>\n${body}\n</svg>\n`
 }
 
-function header(colors, mode) {
-  const width = 760
+function header(colors, mode, lang = 'zh') {
+  const { subtitle, width, subtitleSize } = HEADERS[lang]
   const height = 196
+  // 装饰形状贴右侧；英文头图更宽，随宽度右移
+  const decoX = width - 120
+  const deco2X = width - 88
   const body = [
     `<defs><clipPath id="frame"><rect width="${width}" height="${height}" rx="40"/></clipPath></defs>`,
     `<g clip-path="url(#frame)">`,
     `<rect width="${width}" height="${height}" fill="${colors.surfaceContainer}"/>`,
-    shape('SoftBurst', 640, 150, 150, colors.primaryContainer),
-    shape('Cookie12Sided', 672, -24, 72, colors.primaryContainer),
+    shape('SoftBurst', decoX, 150, 150, colors.primaryContainer),
+    shape('Cookie12Sided', deco2X, -24, 72, colors.primaryContainer),
     `</g>`,
     shape(HEADER_SHAPE, 48, 42, 112, colors.primary),
     shape(HEADER_INNER_SHAPE, 84, 78, 40, colors.onPrimary),
     text(200, 92, 'md3e-weapp', 52, colors.onSurface, 700),
-    text(202, 134, '面向微信小程序的 Material 3 Expressive 组件库', 20, colors.onSurfaceVariant),
+    text(202, 134, subtitle, subtitleSize, colors.onSurfaceVariant),
   ].join('\n')
-  return svg(width, height, body, 'md3e-weapp')
+  return svg(width, height, body, lang === 'en' ? 'md3e-weapp: Material 3 Expressive components for WeChat mini-programs' : 'md3e-weapp')
 }
 
 function button(colors, { label, icon, kind }) {
@@ -150,7 +159,11 @@ function main() {
   for (const mode of ['light', 'dark']) {
     const colors = palette(theme[mode])
     files[`header-${mode}.svg`] = header(colors, mode)
-    for (const spec of BUTTONS) files[`button-${spec.key}-${mode}.svg`] = button(colors, spec)
+    files[`header-en-${mode}.svg`] = header(colors, mode, 'en')
+    for (const spec of BUTTONS) {
+      files[`button-${spec.key}-${mode}.svg`] = button(colors, spec)
+      files[`button-${spec.key}-en-${mode}.svg`] = button(colors, { ...spec, label: spec.labelEn })
+    }
   }
   for (const name of new Set(Object.values(SECTION_ICONS))) files[`shape-${name}.svg`] = shapeIcon(name, iconFill)
 

@@ -197,6 +197,8 @@ import { Md3eButton, Md3eIcon } from '../md3e'
 
 #### Button
 
+<img src="docs/images/components/button.png" width="400" alt="Button 控件特写" />
+
 五种外观、五档尺寸、圆形 / 方形；提供 `v-model:selected` 即成为切换按钮。按压时使用状态层反馈，两个方向的触控区域均不小于 48px。
 
 ```vue
@@ -226,6 +228,8 @@ const saved = ref(false)
 
 #### IconButton
 
+<img src="docs/images/components/icon-button.png" width="400" alt="IconButton 控件特写" />
+
 通过 `icon` 指定 Material Symbols 名称，并提供 `aria-label` 作为操作名称。
 
 ```vue
@@ -236,6 +240,8 @@ const saved = ref(false)
 `variant` 支持 `standard`、`filled`、`tonal`、`outlined`；`size` 为 `xs`–`xl`；选中时圆形与方形互换。→ [`docs/ai/components/icon-button.md`](docs/ai/components/icon-button.md)
 
 #### ButtonGroup
+
+<img src="docs/images/components/button-group.png" width="400" alt="ButtonGroup 控件特写" />
 
 每个 `Md3eButtonGroupItem` 使用组内唯一的 `value`。
 
@@ -257,6 +263,8 @@ const saved = ref(false)
 
 #### SplitButton
 
+<img src="docs/images/components/split-button.png" width="400" alt="SplitButton 控件特写" />
+
 `@tap` 监听主按钮，`#menu` 放置 `Md3eMenu`。
 
 ```vue
@@ -274,6 +282,8 @@ const saved = ref(false)
 
 #### SegmentedButton
 
+<img src="docs/images/components/segmented-button.png" width="400" alt="SegmentedButton 控件特写" />
+
 按钮必须置于单选行或多选行内。
 
 ```vue
@@ -288,6 +298,8 @@ const saved = ref(false)
 
 #### Fab / ExtendedFab
 
+<img src="docs/images/components/fab.png" width="400" alt="Fab  /  ExtendedFab 控件特写" />
+
 ```vue
 <Md3eFab icon="add" aria-label="新建文件" @tap="createFile" />
 <Md3eExtendedFab icon="edit" label="撰写消息" color="tertiary-container" :is-expanded="expanded" @tap="composeMessage" />
@@ -296,6 +308,8 @@ const saved = ref(false)
 `size` 支持 `baseline`、`medium`、`large`；`color` 支持 `primary-container`、`secondary-container`、`tertiary-container`、`primary`、`secondary`、`tertiary`。布局与悬浮定位由页面控制。→ [`docs/ai/components/fab.md`](docs/ai/components/fab.md)
 
 #### FabMenu
+
+<img src="docs/images/components/fab-menu.png" width="400" alt="FabMenu 控件特写" />
 
 ```vue
 <Md3eFabMenu v-model="open" :items="actions" aria-label="新建" fixed @select="handleAction" />
@@ -307,6 +321,8 @@ const saved = ref(false)
 
 #### Icon
 
+<img src="docs/images/components/icon.png" width="400" alt="Icon 控件特写" />
+
 内置 Material Symbols Rounded 2.975 的全部 4,301 个名称，离线可用。
 
 ```vue
@@ -316,6 +332,8 @@ const saved = ref(false)
 在按钮的 `#icon` 插槽中，图标默认继承按钮的图标尺寸与颜色。→ [`docs/ai/components/icon.md`](docs/ai/components/icon.md)
 
 #### Badge / BadgedBox
+
+<img src="docs/images/components/badged-box.png" width="400" alt="Badge  /  BadgedBox 控件特写" />
 
 ```vue
 <Md3eBadgedBox>
@@ -332,6 +350,8 @@ const saved = ref(false)
 
 #### Card
 
+<img src="docs/images/components/card.png" width="400" alt="Card 控件特写" />
+
 ```vue
 <Md3eCard variant="outlined" interactive aria-label="打开旅行计划" @action="openPlan">
   <view>旅行计划</view>
@@ -345,6 +365,8 @@ const saved = ref(false)
 
 #### Divider
 
+<img src="docs/images/components/divider.png" width="400" alt="Divider 控件特写" />
+
 ```vue
 <Md3eDivider />
 <view style="display: flex; align-items: center; gap: 16px; height: 48px;">
@@ -357,6 +379,8 @@ const saved = ref(false)
 容器上的 `--md3e-divider-thickness` 与 `--md3e-divider-color` 可覆盖厚度与颜色。→ [`docs/ai/components/divider.md`](docs/ai/components/divider.md)
 
 #### Carousel
+
+<img src="docs/images/components/carousel.png" width="400" alt="Carousel 控件特写" />
 
 ```vue
 <Md3eCarousel v-model="current" :items="destinations" layout="hero" aria-label="旅行目的地">
@@ -372,6 +396,8 @@ const saved = ref(false)
 
 #### ModalBottomSheet
 
+<img src="docs/images/components/modal-bottom-sheet.png" width="400" alt="ModalBottomSheet 控件特写" />
+
 ```vue
 <Md3eButton @tap="open = true">打开弹层</Md3eButton>
 <Md3eModalBottomSheet v-model="open" aria-label="分享文件">
@@ -382,6 +408,8 @@ const saved = ref(false)
 点击遮罩、下拖或系统返回可关闭；`@dismiss` 接收 `scrim`、`swipe`、`back`、`handle`。→ [`docs/ai/components/modal-bottom-sheet.md`](docs/ai/components/modal-bottom-sheet.md)
 
 #### SideSheet
+
+<img src="docs/images/components/side-sheet.png" width="400" alt="SideSheet 控件特写" />
 
 ```vue
 <Md3eSideSheet v-model="filtersOpen" variant="modal" headline="筛选" divider>
@@ -398,6 +426,8 @@ const saved = ref(false)
 
 #### Checkbox
 
+<img src="docs/images/components/checkbox.png" width="400" alt="Checkbox 控件特写" />
+
 ```vue
 <Md3eCheckbox v-model="accepted" label="同意条款" :invalid="!accepted" required />
 <Md3eCheckbox :model-value="all" :indeterminate="some" label="全选" @change="toggleAll" />
@@ -406,6 +436,8 @@ const saved = ref(false)
 → [`docs/ai/components/checkbox.md`](docs/ai/components/checkbox.md)
 
 #### Radio / RadioGroup
+
+<img src="docs/images/components/radio.png" width="400" alt="Radio  /  RadioGroup 控件特写" />
 
 ```vue
 <script setup lang="ts">
@@ -429,6 +461,8 @@ const channel = ref<RadioValue>('email')
 
 #### Switch
 
+<img src="docs/images/components/switch.png" width="400" alt="Switch 控件特写" />
+
 ```vue
 <Md3eSwitch
   v-model="notifications"
@@ -442,6 +476,8 @@ const channel = ref<RadioValue>('email')
 → [`docs/ai/components/switch.md`](docs/ai/components/switch.md)
 
 #### Slider
+
+<img src="docs/images/components/slider.png" width="400" alt="Slider 控件特写" />
 
 ```vue
 <Md3eSlider v-model="volume" aria-label="音量" />
@@ -461,6 +497,8 @@ const channel = ref<RadioValue>('email')
 
 #### TextField
 
+<img src="docs/images/components/text-field.png" width="400" alt="TextField 控件特写" />
+
 ```vue
 <Md3eTextField
   v-model="bio"
@@ -476,6 +514,8 @@ const channel = ref<RadioValue>('email')
 
 #### DatePicker
 
+<img src="docs/images/components/date-picker.png" width="400" alt="DatePicker 控件特写" />
+
 日期使用 `YYYY-MM-DD` 字符串。
 
 ```vue
@@ -486,6 +526,8 @@ const channel = ref<RadioValue>('email')
 → [`docs/ai/components/date-picker.md`](docs/ai/components/date-picker.md)
 
 #### TimePicker
+
+<img src="docs/images/components/time-picker.png" width="400" alt="TimePicker 控件特写" />
 
 时间使用 24 小时制 `HH:mm` 字符串。
 
@@ -498,6 +540,8 @@ const channel = ref<RadioValue>('email')
 → [`docs/ai/components/time-picker.md`](docs/ai/components/time-picker.md)
 
 #### Chips
+
+<img src="docs/images/components/chips.png" width="400" alt="Chips 控件特写" />
 
 四种 Chip 的可见表面高 32px，触控区域高 48px。
 
@@ -522,6 +566,8 @@ const channel = ref<RadioValue>('email')
 
 #### Menu
 
+<img src="docs/images/components/menu.png" width="400" alt="Menu 控件特写" />
+
 ```vue
 <Md3eMenuTrigger v-model="menuOpen" aria-label="文件操作">
   <template #trigger>
@@ -542,6 +588,8 @@ const channel = ref<RadioValue>('email')
 
 #### AlertDialog
 
+<img src="docs/images/components/alert-dialog.png" width="400" alt="AlertDialog 控件特写" />
+
 ```vue
 <Md3eAlertDialog v-model="confirmOpen" headline="删除草稿？" icon="delete">
   删除后无法恢复。
@@ -558,6 +606,8 @@ const channel = ref<RadioValue>('email')
 
 #### FullScreenDialog
 
+<img src="docs/images/components/full-screen-dialog.png" width="400" alt="FullScreenDialog 控件特写" />
+
 ```vue
 <Md3eFullScreenDialog v-model="editorOpen" headline="新建活动">
   <Md3eTextField v-model="eventTitle" label="活动名称" />
@@ -573,6 +623,8 @@ const channel = ref<RadioValue>('email')
 
 #### Snackbar
 
+<img src="docs/images/components/snackbar.png" width="400" alt="Snackbar 控件特写" />
+
 ```vue
 <Md3eSnackbar v-model="showFeedback" message="邮件已归档" action-label="撤销" @action="undoArchive" />
 ```
@@ -580,6 +632,8 @@ const channel = ref<RadioValue>('email')
 `duration` 支持 `short`（4 秒）、`long`（10 秒）、`indefinite`。→ [`docs/ai/components/snackbar.md`](docs/ai/components/snackbar.md)
 
 #### Tooltip
+
+<img src="docs/images/components/tooltip.png" width="400" alt="Tooltip 控件特写" />
 
 ```vue
 <Md3eTooltipTrigger trigger="tap" position="below">
@@ -594,6 +648,8 @@ const channel = ref<RadioValue>('email')
 
 #### LinearProgress / CircularProgress
 
+<img src="docs/images/components/progress.png" width="400" alt="LinearProgress  /  CircularProgress 控件特写" />
+
 `value` 为 0–1 的确定进度，省略或 `null` 时循环加载。
 
 ```vue
@@ -605,6 +661,8 @@ const channel = ref<RadioValue>('email')
 
 #### LoadingIndicator
 
+<img src="docs/images/components/loading-indicator.png" width="400" alt="LoadingIndicator 控件特写" />
+
 ```vue
 <Md3eLoadingIndicator aria-label="正在加载内容" />
 <Md3eLoadingIndicator contained :progress="0.4" aria-label="文件上传进度" />
@@ -613,6 +671,8 @@ const channel = ref<RadioValue>('email')
 → [`docs/ai/components/loading-indicator.md`](docs/ai/components/loading-indicator.md)
 
 #### PullToRefresh
+
+<img src="docs/images/components/pull-to-refresh.png" width="400" alt="PullToRefresh 控件特写" />
 
 将列表放进默认插槽，请求结束后在 `finally` 里把状态设回 `false`。
 
@@ -627,6 +687,8 @@ const channel = ref<RadioValue>('email')
 ### <img src="docs/images/icons/shape-Pentagon.svg" height="18" alt=""> 导航
 
 #### Tabs
+
+<img src="docs/images/components/tabs.png" width="400" alt="Tabs 控件特写" />
 
 ```vue
 <Md3eTabs v-model="currentTab" aria-label="旅行">
@@ -643,6 +705,8 @@ const channel = ref<RadioValue>('email')
 
 #### TopAppBar
 
+<img src="docs/images/components/top-app-bar.png" width="400" alt="TopAppBar 控件特写" />
+
 ```vue
 <Md3eTopAppBar variant="large-flexible" title="收件箱" subtitle="8 条消息"
   scroll-behavior="exit-until-collapsed" :scroll-top="scrollTop">
@@ -654,6 +718,8 @@ const channel = ref<RadioValue>('email')
 → [`docs/ai/components/top-app-bar.md`](docs/ai/components/top-app-bar.md)
 
 #### NavigationBar / ShortNavigationBar
+
+<img src="docs/images/components/navigation-bar.png" width="400" alt="NavigationBar  /  ShortNavigationBar 控件特写" />
 
 ```vue
 <script setup lang="ts">
@@ -678,6 +744,8 @@ const destinations: NavigationDestination[] = [
 → [`docs/ai/components/navigation-bar.md`](docs/ai/components/navigation-bar.md)
 
 #### NavigationRail / WideNavigationRail / ModalWideNavigationRail
+
+<img src="docs/images/components/navigation-rail.png" width="400" alt="NavigationRail  /  WideNavigationRail  /  ModalWideNavigationRail 控件特写" />
 
 三者复用导航栏的 `NavigationDestination[]` 与单值 `v-model`。
 

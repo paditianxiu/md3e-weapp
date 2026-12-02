@@ -4,7 +4,8 @@ import { miniProgramRuntimeRecommended } from 'weapp-vite/eslint'
 export default icebreaker({
   miniProgram: true,
   vue: true,
-  ignores: ['CHANGELOG.md', 'README.md', '.turbo/**', 'dist/**', '.weapp-vite/**'],
+  // docs/legacy 是改版前 README 的逐字节备份，不做格式化。
+  ignores: ['CHANGELOG.md', 'README.md', 'docs/legacy/**', '.turbo/**', 'dist/**', '.weapp-vite/**'],
 }, {
   ...miniProgramRuntimeRecommended,
   name: 'md3e/mini-program-runtime',

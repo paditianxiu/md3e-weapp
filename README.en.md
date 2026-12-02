@@ -17,9 +17,9 @@ Built on [weapp-vite](https://vite.weapp.dev/) and [wevu](https://vite.weapp.dev
   <a href="docs/ai/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/button-docs-en-dark.svg"><img height="52" src="docs/images/icons/button-docs-en-light.svg" alt="Component Docs"></picture></a>
 </p>
 
+<p align="center">
 <img src="docs/images/showcase.png" width="100%" alt="Component showcase: navigation bar, button group, side sheet and carousel" />
-<img src="docs/images/components/button.png" width="260" alt="Button demo page" />
-<img src="docs/images/components/menu.png" width="260" alt="Menu demo page" />
+</p>
 
 </div>
 
@@ -44,158 +44,228 @@ Every component family ships with a demo page. The screenshots below come from r
 
 ### Actions
 
+<p align="center">
 <img src="docs/images/components/button.png" width="63%" alt="" />
+</p>
 
 **Button** `Md3eButton` — Five variants, five sizes, round / square, togglable
 
+<p align="center">
 <img src="docs/images/components/icon-button.png" width="54%" alt="" />
+</p>
 
 **IconButton** `Md3eIconButton` — Icon action button with four widths and toggle state
 
+<p align="center">
 <img src="docs/images/components/button-group.png" width="83%" alt="" />
+</p>
 
 **ButtonGroup** `Md3eButtonGroup` · `Md3eButtonGroupItem` — Standard and connected groups, single / multiple selection
 
+<p align="center">
 <img src="docs/images/components/split-button.png" width="83%" alt="" />
+</p>
 
 **SplitButton** `Md3eSplitButton` — Primary action with a dropdown menu
 
+<p align="center">
 <img src="docs/images/components/segmented-button.png" width="60%" alt="" />
+</p>
 
 **SegmentedButton** `Md3eSegmentedButton` + single / multi rows — Connected outline segments
 
+<p align="center">
 <img src="docs/images/components/fab.png" width="57%" alt="" />
+</p>
 
 **Fab / ExtendedFab** `Md3eFab` · `Md3eExtendedFab` — Floating action buttons and an expandable extended FAB
 
+<p align="center">
 <img src="docs/images/components/fab-menu.png" width="88%" alt="" />
+</p>
 
 **FabMenu** `Md3eFabMenu` — FAB-triggered menu that reveals items one by one
 
 
 ### Icons and badges
 
+<p align="center">
 <img src="docs/images/components/icon.png" width="90%" alt="" />
+</p>
 
 **Icon** `Md3eIcon` — Complete Material Symbols catalog
 
+<p align="center">
 <img src="docs/images/components/badged-box.png" width="20%" alt="" />
+</p>
 
 **Badge / BadgedBox** `Md3eBadge` · `Md3eBadgedBox` — Dots, counts and short text badges
 
 
 ### Containers and layout
 
+<p align="center">
 <img src="docs/images/components/card.png" width="86%" alt="" />
+</p>
 
 **Card** `Md3eCard` — Filled, elevated and outlined cards
 
+<p align="center">
 <img src="docs/images/components/divider.png" width="83%" alt="" />
+</p>
 
 **Divider** `Md3eDivider` — Horizontal and vertical separators
 
+<p align="center">
 <img src="docs/images/components/carousel.png" width="90%" alt="" />
+</p>
 
 **Carousel** `Md3eCarousel` · `Md3eCarouselItem` — Multi-browse, hero, free-scroll and full-screen layouts
 
+<p align="center">
 <img src="docs/images/components/modal-bottom-sheet.png" width="49%" alt="" />
+</p>
 
 **ModalBottomSheet** `Md3eModalBottomSheet` — Draggable, expandable modal bottom sheet
 
+<p align="center">
 <img src="docs/images/components/side-sheet.png" width="83%" alt="" />
+</p>
 
 **SideSheet** `Md3eSideSheet` — Standard and modal side panels
 
 
 ### Selection and input
 
+<p align="center">
 <img src="docs/images/components/checkbox.png" width="90%" alt="" />
+</p>
 
 **Checkbox** `Md3eCheckbox` — Checked, indeterminate and select-all linking
 
+<p align="center">
 <img src="docs/images/components/radio.png" width="58%" alt="" />
+</p>
 
 **Radio / RadioGroup** `Md3eRadio` · `Md3eRadioGroup` — Exclusive selection, vertical / horizontal layout
 
+<p align="center">
 <img src="docs/images/components/switch.png" width="72%" alt="" />
+</p>
 
 **Switch** `Md3eSwitch` — Switch with icons and a label
 
+<p align="center">
 <img src="docs/images/components/slider.png" width="79%" alt="" />
+</p>
 
 **Slider** `Md3eSlider` — Continuous / stepped, centered track, vertical sliders
 
+<p align="center">
 <img src="docs/images/components/text-field.png" width="83%" alt="" />
+</p>
 
 **TextField** `Md3eTextField` — Filled and outlined text input
 
+<p align="center">
 <img src="docs/images/components/date-picker.png" width="84%" alt="" />
+</p>
 
 **DatePicker** `Md3eDatePicker` · `Md3eDatePickerDialog` — Calendar picker, manual input and dialog
 
+<p align="center">
 <img src="docs/images/components/time-picker.png" width="83%" alt="" />
+</p>
 
 **TimePicker** `Md3eTimePicker` · `Md3eTimeInput` · `Md3eTimePickerDialog` — Clock dial, text input and dialog
 
+<p align="center">
 <img src="docs/images/components/assist-chip.png" width="62%" alt="" />
+</p>
 
 **AssistChip** `Md3eAssistChip` — Chip for quick auxiliary actions
 
+<p align="center">
 <img src="docs/images/components/chips.png" width="66%" alt="" />
+</p>
 
 **Chips** `Md3eChipSet` · `Md3eSuggestionChip` · `Md3eFilterChip` · `Md3eInputChip` · `Md3eInputChipGroup` — Suggestion, filter and removable input chips
 
+<p align="center">
 <img src="docs/images/components/menu.png" width="64%" alt="" />
+</p>
 
 **Menu** `Md3eMenu` · `Md3eMenuItem` · `Md3eMenuSection` · `Md3eMenuTrigger` — Dropdown menus with groups and selection
 
 
 ### Feedback
 
+<p align="center">
 <img src="docs/images/components/alert-dialog.png" width="65%" alt="" />
+</p>
 
 **AlertDialog** `Md3eAlertDialog` — Prompt and confirmation dialog
 
+<p align="center">
 <img src="docs/images/components/full-screen-dialog.png" width="59%" alt="" />
+</p>
 
 **FullScreenDialog** `Md3eFullScreenDialog` — Full-screen editing dialog
 
+<p align="center">
 <img src="docs/images/components/snackbar.png" width="82%" alt="" />
+</p>
 
 **Snackbar** `Md3eSnackbar` — Bottom toast with an optional action
 
+<p align="center">
 <img src="docs/images/components/tooltip.png" width="26%" alt="" />
+</p>
 
 **Tooltip** `Md3eTooltipTrigger` · `Md3ePlainTooltip` · `Md3eRichTooltip` — Long-press / tap tooltips, plain and rich
 
+<p align="center">
 <img src="docs/images/components/progress.png" width="80%" alt="" />
+</p>
 
 **Progress** `Md3eLinearProgress` · `Md3eCircularProgress` — Determinate / indeterminate progress, flat and wavy
 
+<p align="center">
 <img src="docs/images/components/loading-indicator.png" width="81%" alt="" />
+</p>
 
 **LoadingIndicator** `Md3eLoadingIndicator` — Shape-morphing loading indicator
 
+<p align="center">
 <img src="docs/images/components/pull-to-refresh.png" width="83%" alt="" />
+</p>
 
 **PullToRefresh** `Md3ePullToRefresh` — Pull-to-refresh container
 
 
 ### Navigation
 
+<p align="center">
 <img src="docs/images/components/tabs.png" width="83%" alt="" />
+</p>
 
 **Tabs** `Md3eTabs` · `Md3eTab` · `Md3eTabPanel` — Primary and secondary tabs with linked panels
 
+<p align="center">
 <img src="docs/images/components/top-app-bar.png" width="80%" alt="" />
+</p>
 
 **TopAppBar** `Md3eTopAppBar` — App bars in five variants with scroll behavior
 
+<p align="center">
 <img src="docs/images/components/navigation-bar.png" width="88%" alt="" />
+</p>
 
 **NavigationBar** `Md3eNavigationBar` · `Md3eShortNavigationBar` — Bottom navigation bars with badges
 
+<p align="center">
 <img src="docs/images/components/navigation-rail.png" width="88%" alt="" />
+</p>
 
 **NavigationRail** `Md3eNavigationRail` · `Md3eWideNavigationRail` · `Md3eModalWideNavigationRail` — Navigation rails, expandable and modal
 
@@ -283,7 +353,9 @@ The examples below are taken from the demo pages; the full API (props, events, s
 
 #### Button
 
+<p align="center">
 <img src="docs/images/components/button.png" width="400" alt="Button close-up" />
+</p>
 
 Five variants, five sizes, round / square; passing `v-model:selected` turns it into a toggle button. Pressed feedback uses a state layer and the touch target is at least 48px in both dimensions.
 
@@ -314,7 +386,9 @@ The `#icon` slot takes a leading icon; the default slot takes the label. → [`d
 
 #### IconButton
 
+<p align="center">
 <img src="docs/images/components/icon-button.png" width="400" alt="IconButton close-up" />
+</p>
 
 Set `icon` to a Material Symbols name and provide `aria-label` as the action name.
 
@@ -327,7 +401,9 @@ Set `icon` to a Material Symbols name and provide `aria-label` as the action nam
 
 #### ButtonGroup
 
+<p align="center">
 <img src="docs/images/components/button-group.png" width="400" alt="ButtonGroup close-up" />
+</p>
 
 Every `Md3eButtonGroupItem` uses a unique `value`.
 
@@ -349,7 +425,9 @@ Every `Md3eButtonGroupItem` uses a unique `value`.
 
 #### SplitButton
 
+<p align="center">
 <img src="docs/images/components/split-button.png" width="400" alt="SplitButton close-up" />
+</p>
 
 `@tap` watches the primary button; `#menu` hosts an `Md3eMenu`.
 
@@ -368,7 +446,9 @@ Every `Md3eButtonGroupItem` uses a unique `value`.
 
 #### SegmentedButton
 
+<p align="center">
 <img src="docs/images/components/segmented-button.png" width="400" alt="SegmentedButton close-up" />
+</p>
 
 Buttons must be placed inside a single-choice or multi-choice row.
 
@@ -384,7 +464,9 @@ Buttons must be placed inside a single-choice or multi-choice row.
 
 #### Fab / ExtendedFab
 
+<p align="center">
 <img src="docs/images/components/fab.png" width="400" alt="Fab close-up" />
+</p>
 
 ```vue
 <Md3eFab icon="add" aria-label="Create file" @tap="createFile" />
@@ -395,7 +477,9 @@ Buttons must be placed inside a single-choice or multi-choice row.
 
 #### FabMenu
 
+<p align="center">
 <img src="docs/images/components/fab-menu.png" width="400" alt="FabMenu close-up" />
+</p>
 
 ```vue
 <Md3eFabMenu v-model="open" :items="actions" aria-label="Create" fixed @select="handleAction" />
@@ -407,7 +491,9 @@ Each item in `items` carries a unique `key`, a `label`, and optionally `icon` an
 
 #### Icon
 
+<p align="center">
 <img src="docs/images/components/icon.png" width="400" alt="Icon close-up" />
+</p>
 
 Ships with all 4,301 Material Symbols Rounded 2.975 names, available offline.
 
@@ -419,7 +505,9 @@ Inside a button's `#icon` slot, the icon inherits the button's icon size and col
 
 #### Badge / BadgedBox
 
+<p align="center">
 <img src="docs/images/components/badged-box.png" width="400" alt="BadgedBox close-up" />
+</p>
 
 ```vue
 <Md3eBadgedBox>
@@ -436,7 +524,9 @@ Inside a button's `#icon` slot, the icon inherits the button's icon size and col
 
 #### Card
 
+<p align="center">
 <img src="docs/images/components/card.png" width="400" alt="Card close-up" />
+</p>
 
 ```vue
 <Md3eCard variant="outlined" interactive aria-label="Open travel plan" @action="openPlan">
@@ -451,7 +541,9 @@ Inside a button's `#icon` slot, the icon inherits the button's icon size and col
 
 #### Divider
 
+<p align="center">
 <img src="docs/images/components/divider.png" width="400" alt="Divider close-up" />
+</p>
 
 ```vue
 <Md3eDivider />
@@ -466,7 +558,9 @@ Inside a button's `#icon` slot, the icon inherits the button's icon size and col
 
 #### Carousel
 
+<p align="center">
 <img src="docs/images/components/carousel.png" width="400" alt="Carousel close-up" />
+</p>
 
 ```vue
 <Md3eCarousel v-model="current" :items="destinations" layout="hero" aria-label="Destinations">
@@ -482,7 +576,9 @@ Inside a button's `#icon` slot, the icon inherits the button's icon size and col
 
 #### ModalBottomSheet
 
+<p align="center">
 <img src="docs/images/components/modal-bottom-sheet.png" width="400" alt="ModalBottomSheet close-up" />
+</p>
 
 ```vue
 <Md3eButton @tap="open = true">Open sheet</Md3eButton>
@@ -495,7 +591,9 @@ Close via scrim, drag down or system back; `@dismiss` receives `scrim`, `swipe`,
 
 #### SideSheet
 
+<p align="center">
 <img src="docs/images/components/side-sheet.png" width="400" alt="SideSheet close-up" />
+</p>
 
 ```vue
 <Md3eSideSheet v-model="filtersOpen" variant="modal" headline="Filters" divider>
@@ -512,7 +610,9 @@ Close via scrim, drag down or system back; `@dismiss` receives `scrim`, `swipe`,
 
 #### Checkbox
 
+<p align="center">
 <img src="docs/images/components/checkbox.png" width="400" alt="Checkbox close-up" />
+</p>
 
 ```vue
 <Md3eCheckbox v-model="accepted" label="Accept terms" :invalid="!accepted" required />
@@ -523,7 +623,9 @@ Close via scrim, drag down or system back; `@dismiss` receives `scrim`, `swipe`,
 
 #### Radio / RadioGroup
 
+<p align="center">
 <img src="docs/images/components/radio.png" width="400" alt="Radio close-up" />
+</p>
 
 ```vue
 <script setup lang="ts">
@@ -547,7 +649,9 @@ const channel = ref<RadioValue>('email')
 
 #### Switch
 
+<p align="center">
 <img src="docs/images/components/switch.png" width="400" alt="Switch close-up" />
+</p>
 
 ```vue
 <Md3eSwitch
@@ -563,7 +667,9 @@ const channel = ref<RadioValue>('email')
 
 #### Slider
 
+<p align="center">
 <img src="docs/images/components/slider.png" width="400" alt="Slider close-up" />
+</p>
 
 ```vue
 <Md3eSlider v-model="volume" aria-label="Volume" />
@@ -583,7 +689,9 @@ const channel = ref<RadioValue>('email')
 
 #### TextField
 
+<p align="center">
 <img src="docs/images/components/text-field.png" width="400" alt="TextField close-up" />
+</p>
 
 ```vue
 <Md3eTextField
@@ -646,7 +754,9 @@ All four chips expose a 32px visible surface with a 48px touch target.
 
 #### Menu
 
+<p align="center">
 <img src="docs/images/components/menu.png" width="400" alt="Menu close-up" />
+</p>
 
 ```vue
 <Md3eMenuTrigger v-model="menuOpen" aria-label="File actions">
@@ -668,7 +778,9 @@ All four chips expose a 32px visible surface with a 48px touch target.
 
 #### AlertDialog
 
+<p align="center">
 <img src="docs/images/components/alert-dialog.png" width="400" alt="AlertDialog close-up" />
+</p>
 
 ```vue
 <Md3eAlertDialog v-model="confirmOpen" headline="Delete draft?" icon="delete">
@@ -686,7 +798,9 @@ Button slots are handled by the page and do not close automatically; `@dismiss` 
 
 #### FullScreenDialog
 
+<p align="center">
 <img src="docs/images/components/full-screen-dialog.png" width="400" alt="FullScreenDialog close-up" />
+</p>
 
 ```vue
 <Md3eFullScreenDialog v-model="editorOpen" headline="New event">
@@ -703,7 +817,9 @@ Narrow screens use a 56px title bar; set the close button's label via `close-lab
 
 #### Snackbar
 
+<p align="center">
 <img src="docs/images/components/snackbar.png" width="400" alt="Snackbar close-up" />
+</p>
 
 ```vue
 <Md3eSnackbar v-model="showFeedback" message="Email archived" action-label="Undo" @action="undoArchive" />
@@ -713,7 +829,9 @@ Narrow screens use a 56px title bar; set the close button's label via `close-lab
 
 #### Tooltip
 
+<p align="center">
 <img src="docs/images/components/tooltip.png" width="400" alt="Tooltip close-up" />
+</p>
 
 ```vue
 <Md3eTooltipTrigger trigger="tap" position="below">
@@ -728,7 +846,9 @@ Long-press shows by default; `position` supports `above`, `below`, `left`, `righ
 
 #### LinearProgress / CircularProgress
 
+<p align="center">
 <img src="docs/images/components/progress.png" width="400" alt="Progress close-up" />
+</p>
 
 `value` is a determinate 0–1 progress; omit it or pass `null` for indeterminate mode.
 
@@ -741,7 +861,9 @@ Long-press shows by default; `position` supports `above`, `below`, `left`, `righ
 
 #### LoadingIndicator
 
+<p align="center">
 <img src="docs/images/components/loading-indicator.png" width="400" alt="LoadingIndicator close-up" />
+</p>
 
 ```vue
 <Md3eLoadingIndicator aria-label="Loading" />
@@ -752,7 +874,9 @@ Long-press shows by default; `position` supports `above`, `below`, `left`, `righ
 
 #### PullToRefresh
 
+<p align="center">
 <img src="docs/images/components/pull-to-refresh.png" width="400" alt="PullToRefresh close-up" />
+</p>
 
 Put the list in the default slot; reset the state in `finally` when the request finishes.
 
@@ -768,7 +892,9 @@ Put the list in the default slot; reset the state in `finally` when the request 
 
 #### Tabs
 
+<p align="center">
 <img src="docs/images/components/tabs.png" width="400" alt="Tabs close-up" />
+</p>
 
 ```vue
 <Md3eTabs v-model="currentTab" aria-label="Travel">
@@ -785,7 +911,9 @@ Put the list in the default slot; reset the state in `finally` when the request 
 
 #### TopAppBar
 
+<p align="center">
 <img src="docs/images/components/top-app-bar.png" width="400" alt="TopAppBar close-up" />
+</p>
 
 ```vue
 <Md3eTopAppBar variant="large-flexible" title="Inbox" subtitle="8 messages"
@@ -799,7 +927,9 @@ Put the list in the default slot; reset the state in `finally` when the request 
 
 #### NavigationBar / ShortNavigationBar
 
+<p align="center">
 <img src="docs/images/components/navigation-bar.png" width="400" alt="NavigationBar close-up" />
+</p>
 
 ```vue
 <script setup lang="ts">
@@ -825,7 +955,9 @@ const destinations: NavigationDestination[] = [
 
 #### NavigationRail / WideNavigationRail / ModalWideNavigationRail
 
+<p align="center">
 <img src="docs/images/components/navigation-rail.png" width="400" alt="NavigationRail close-up" />
+</p>
 
 All three reuse the navigation bar's `NavigationDestination[]` and single-value `v-model`.
 

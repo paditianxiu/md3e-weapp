@@ -17,9 +17,9 @@
   <a href="docs/ai/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/button-docs-dark.svg"><img height="52" src="docs/images/icons/button-docs-light.svg" alt="组件文档"></picture></a>
 </p>
 
+<p align="center">
 <img src="docs/images/showcase.png" width="100%" alt="组件特写集锦：导航栏、按钮组、侧边面板与轮播" />
-<img src="docs/images/components/button.png" width="260" alt="Button 示例页" />
-<img src="docs/images/components/menu.png" width="260" alt="Menu 示例页" />
+</p>
 
 </div>
 
@@ -53,158 +53,228 @@ md3e-weapp 将 Material 3 Expressive 的视觉语言带到微信小程序：完�
 
 ### <img src="docs/images/icons/shape-Clover4Leaf.svg" height="18" alt=""> 操作
 
+<p align="center">
 <img src="docs/images/components/button.png" width="63%" alt="" />
+</p>
 
 **Button** `Md3eButton` — 五种外观、五档尺寸、圆形 / 方形，支持切换按钮
 
+<p align="center">
 <img src="docs/images/components/icon-button.png" width="54%" alt="" />
+</p>
 
 **IconButton** `Md3eIconButton` — 图标操作按钮，四档宽度、切换状态
 
+<p align="center">
 <img src="docs/images/components/button-group.png" width="83%" alt="" />
+</p>
 
 **ButtonGroup** `Md3eButtonGroup` · `Md3eButtonGroupItem` — 标准式与连接式按钮组，单选 / 多选
 
+<p align="center">
 <img src="docs/images/components/split-button.png" width="83%" alt="" />
+</p>
 
 **SplitButton** `Md3eSplitButton` — 主操作加下拉菜单
 
+<p align="center">
 <img src="docs/images/components/segmented-button.png" width="60%" alt="" />
+</p>
 
 **SegmentedButton** `Md3eSegmentedButton` + 单选 / 多选行 — 连接描边的分段按钮
 
+<p align="center">
 <img src="docs/images/components/fab.png" width="57%" alt="" />
+</p>
 
 **Fab / ExtendedFab** `Md3eFab` · `Md3eExtendedFab` — 悬浮操作按钮与可展开的扩展 FAB
 
+<p align="center">
 <img src="docs/images/components/fab-menu.png" width="88%" alt="" />
+</p>
 
 **FabMenu** `Md3eFabMenu` — 由 FAB 触发的逐项展开菜单
 
 
 ### <img src="docs/images/icons/shape-Sunny.svg" height="18" alt=""> 图标与标识
 
+<p align="center">
 <img src="docs/images/components/icon.png" width="90%" alt="" />
+</p>
 
 **Icon** `Md3eIcon` — 完整 Material Symbols 图标目录
 
+<p align="center">
 <img src="docs/images/components/badged-box.png" width="20%" alt="" />
+</p>
 
 **Badge / BadgedBox** `Md3eBadge` · `Md3eBadgedBox` — 圆点、计数与短文本徽标
 
 
 ### <img src="docs/images/icons/shape-Cookie4Sided.svg" height="18" alt=""> 容器与布局
 
+<p align="center">
 <img src="docs/images/components/card.png" width="86%" alt="" />
+</p>
 
 **Card** `Md3eCard` — 填充、阴影、描边三种卡片
 
+<p align="center">
 <img src="docs/images/components/divider.png" width="83%" alt="" />
+</p>
 
 **Divider** `Md3eDivider` — 横向与纵向分隔线
 
+<p align="center">
 <img src="docs/images/components/carousel.png" width="90%" alt="" />
+</p>
 
 **Carousel** `Md3eCarousel` · `Md3eCarouselItem` — 多卡布局、主视觉、自由横滑与整页翻页
 
+<p align="center">
 <img src="docs/images/components/modal-bottom-sheet.png" width="49%" alt="" />
+</p>
 
 **ModalBottomSheet** `Md3eModalBottomSheet` — 可拖动、可展开的模态底部弹层
 
+<p align="center">
 <img src="docs/images/components/side-sheet.png" width="83%" alt="" />
+</p>
 
 **SideSheet** `Md3eSideSheet` — 标准式与模态式侧边栏
 
 
 ### <img src="docs/images/icons/shape-Flower.svg" height="18" alt=""> 选择与输入
 
+<p align="center">
 <img src="docs/images/components/checkbox.png" width="90%" alt="" />
+</p>
 
 **Checkbox** `Md3eCheckbox` — 选中、半选、全选联动
 
+<p align="center">
 <img src="docs/images/components/radio.png" width="58%" alt="" />
+</p>
 
 **Radio / RadioGroup** `Md3eRadio` · `Md3eRadioGroup` — 互斥单选，纵向 / 横向排列
 
+<p align="center">
 <img src="docs/images/components/switch.png" width="72%" alt="" />
+</p>
 
 **Switch** `Md3eSwitch` — 带图标与标签的开关
 
+<p align="center">
 <img src="docs/images/components/slider.png" width="79%" alt="" />
+</p>
 
 **Slider** `Md3eSlider` — 连续 / 步进、居中轨道、纵向滑块
 
+<p align="center">
 <img src="docs/images/components/text-field.png" width="83%" alt="" />
+</p>
 
 **TextField** `Md3eTextField` — 填充式与描边式文本输入
 
+<p align="center">
 <img src="docs/images/components/date-picker.png" width="84%" alt="" />
+</p>
 
 **DatePicker** `Md3eDatePicker` · `Md3eDatePickerDialog` — 日历选择、手动输入与对话框
 
+<p align="center">
 <img src="docs/images/components/time-picker.png" width="83%" alt="" />
+</p>
 
 **TimePicker** `Md3eTimePicker` · `Md3eTimeInput` · `Md3eTimePickerDialog` — 时钟拨盘、数字输入与对话框
 
+<p align="center">
 <img src="docs/images/components/assist-chip.png" width="62%" alt="" />
+</p>
 
 **AssistChip** `Md3eAssistChip` — 快捷操作 Chip
 
+<p align="center">
 <img src="docs/images/components/chips.png" width="66%" alt="" />
+</p>
 
 **Chips** `Md3eChipSet` · `Md3eSuggestionChip` · `Md3eFilterChip` · `Md3eInputChip` · `Md3eInputChipGroup` — 建议、筛选、可移除的输入项与分组容器
 
+<p align="center">
 <img src="docs/images/components/menu.png" width="64%" alt="" />
+</p>
 
 **Menu** `Md3eMenu` · `Md3eMenuItem` · `Md3eMenuSection` · `Md3eMenuTrigger` — 弹出菜单、分组、单选与多选
 
 
 ### <img src="docs/images/icons/shape-Burst.svg" height="18" alt=""> 反馈
 
+<p align="center">
 <img src="docs/images/components/alert-dialog.png" width="65%" alt="" />
+</p>
 
 **AlertDialog** `Md3eAlertDialog` — 提示与确认对话框
 
+<p align="center">
 <img src="docs/images/components/full-screen-dialog.png" width="59%" alt="" />
+</p>
 
 **FullScreenDialog** `Md3eFullScreenDialog` — 全屏编辑对话框
 
+<p align="center">
 <img src="docs/images/components/snackbar.png" width="82%" alt="" />
+</p>
 
 **Snackbar** `Md3eSnackbar` — 底部提示，可带撤销操作
 
+<p align="center">
 <img src="docs/images/components/tooltip.png" width="26%" alt="" />
+</p>
 
 **Tooltip** `Md3eTooltipTrigger` · `Md3ePlainTooltip` · `Md3eRichTooltip` — 长按 / 点击提示与富文本气泡
 
+<p align="center">
 <img src="docs/images/components/progress.png" width="80%" alt="" />
+</p>
 
 **Progress** `Md3eLinearProgress` · `Md3eCircularProgress` — 确定 / 不确定进度，直线与波浪形状
 
+<p align="center">
 <img src="docs/images/components/loading-indicator.png" width="81%" alt="" />
+</p>
 
 **LoadingIndicator** `Md3eLoadingIndicator` — 形状变换的加载指示器
 
+<p align="center">
 <img src="docs/images/components/pull-to-refresh.png" width="83%" alt="" />
+</p>
 
 **PullToRefresh** `Md3ePullToRefresh` — 下拉刷新容器
 
 
 ### <img src="docs/images/icons/shape-Pentagon.svg" height="18" alt=""> 导航
 
+<p align="center">
 <img src="docs/images/components/tabs.png" width="83%" alt="" />
+</p>
 
 **Tabs** `Md3eTabs` · `Md3eTab` · `Md3eTabPanel` — 主次标签页，内容联动
 
+<p align="center">
 <img src="docs/images/components/top-app-bar.png" width="80%" alt="" />
+</p>
 
 **TopAppBar** `Md3eTopAppBar` — 五种变体的应用栏，支持滚动折叠
 
+<p align="center">
 <img src="docs/images/components/navigation-bar.png" width="88%" alt="" />
+</p>
 
 **NavigationBar** `Md3eNavigationBar` · `Md3eShortNavigationBar` — 底部导航栏，支持徽标
 
+<p align="center">
 <img src="docs/images/components/navigation-rail.png" width="88%" alt="" />
+</p>
 
 **NavigationRail** `Md3eNavigationRail` · `Md3eWideNavigationRail` · `Md3eModalWideNavigationRail` — 导航轨道、可展开侧栏与模态导航
 
@@ -292,7 +362,9 @@ import { Md3eButton, Md3eIcon } from '../md3e'
 
 #### Button
 
+<p align="center">
 <img src="docs/images/components/button.png" width="400" alt="Button 控件特写" />
+</p>
 
 五种外观、五档尺寸、圆形 / 方形；提供 `v-model:selected` 即成为切换按钮。按压时使用状态层反馈，两个方向的触控区域均不小于 48px。
 
@@ -323,7 +395,9 @@ const saved = ref(false)
 
 #### IconButton
 
+<p align="center">
 <img src="docs/images/components/icon-button.png" width="400" alt="IconButton 控件特写" />
+</p>
 
 通过 `icon` 指定 Material Symbols 名称，并提供 `aria-label` 作为操作名称。
 
@@ -336,7 +410,9 @@ const saved = ref(false)
 
 #### ButtonGroup
 
+<p align="center">
 <img src="docs/images/components/button-group.png" width="400" alt="ButtonGroup 控件特写" />
+</p>
 
 每个 `Md3eButtonGroupItem` 使用组内唯一的 `value`。
 
@@ -358,7 +434,9 @@ const saved = ref(false)
 
 #### SplitButton
 
+<p align="center">
 <img src="docs/images/components/split-button.png" width="400" alt="SplitButton 控件特写" />
+</p>
 
 `@tap` 监听主按钮，`#menu` 放置 `Md3eMenu`。
 
@@ -377,7 +455,9 @@ const saved = ref(false)
 
 #### SegmentedButton
 
+<p align="center">
 <img src="docs/images/components/segmented-button.png" width="400" alt="SegmentedButton 控件特写" />
+</p>
 
 按钮必须置于单选行或多选行内。
 
@@ -393,7 +473,9 @@ const saved = ref(false)
 
 #### Fab / ExtendedFab
 
+<p align="center">
 <img src="docs/images/components/fab.png" width="400" alt="Fab  /  ExtendedFab 控件特写" />
+</p>
 
 ```vue
 <Md3eFab icon="add" aria-label="新建文件" @tap="createFile" />
@@ -404,7 +486,9 @@ const saved = ref(false)
 
 #### FabMenu
 
+<p align="center">
 <img src="docs/images/components/fab-menu.png" width="400" alt="FabMenu 控件特写" />
+</p>
 
 ```vue
 <Md3eFabMenu v-model="open" :items="actions" aria-label="新建" fixed @select="handleAction" />
@@ -416,7 +500,9 @@ const saved = ref(false)
 
 #### Icon
 
+<p align="center">
 <img src="docs/images/components/icon.png" width="400" alt="Icon 控件特写" />
+</p>
 
 内置 Material Symbols Rounded 2.975 的全部 4,301 个名称，离线可用。
 
@@ -428,7 +514,9 @@ const saved = ref(false)
 
 #### Badge / BadgedBox
 
+<p align="center">
 <img src="docs/images/components/badged-box.png" width="400" alt="Badge  /  BadgedBox 控件特写" />
+</p>
 
 ```vue
 <Md3eBadgedBox>
@@ -445,7 +533,9 @@ const saved = ref(false)
 
 #### Card
 
+<p align="center">
 <img src="docs/images/components/card.png" width="400" alt="Card 控件特写" />
+</p>
 
 ```vue
 <Md3eCard variant="outlined" interactive aria-label="打开旅行计划" @action="openPlan">
@@ -460,7 +550,9 @@ const saved = ref(false)
 
 #### Divider
 
+<p align="center">
 <img src="docs/images/components/divider.png" width="400" alt="Divider 控件特写" />
+</p>
 
 ```vue
 <Md3eDivider />
@@ -475,7 +567,9 @@ const saved = ref(false)
 
 #### Carousel
 
+<p align="center">
 <img src="docs/images/components/carousel.png" width="400" alt="Carousel 控件特写" />
+</p>
 
 ```vue
 <Md3eCarousel v-model="current" :items="destinations" layout="hero" aria-label="旅行目的地">
@@ -491,7 +585,9 @@ const saved = ref(false)
 
 #### ModalBottomSheet
 
+<p align="center">
 <img src="docs/images/components/modal-bottom-sheet.png" width="400" alt="ModalBottomSheet 控件特写" />
+</p>
 
 ```vue
 <Md3eButton @tap="open = true">打开弹层</Md3eButton>
@@ -504,7 +600,9 @@ const saved = ref(false)
 
 #### SideSheet
 
+<p align="center">
 <img src="docs/images/components/side-sheet.png" width="400" alt="SideSheet 控件特写" />
+</p>
 
 ```vue
 <Md3eSideSheet v-model="filtersOpen" variant="modal" headline="筛选" divider>
@@ -521,7 +619,9 @@ const saved = ref(false)
 
 #### Checkbox
 
+<p align="center">
 <img src="docs/images/components/checkbox.png" width="400" alt="Checkbox 控件特写" />
+</p>
 
 ```vue
 <Md3eCheckbox v-model="accepted" label="同意条款" :invalid="!accepted" required />
@@ -532,7 +632,9 @@ const saved = ref(false)
 
 #### Radio / RadioGroup
 
+<p align="center">
 <img src="docs/images/components/radio.png" width="400" alt="Radio  /  RadioGroup 控件特写" />
+</p>
 
 ```vue
 <script setup lang="ts">
@@ -556,7 +658,9 @@ const channel = ref<RadioValue>('email')
 
 #### Switch
 
+<p align="center">
 <img src="docs/images/components/switch.png" width="400" alt="Switch 控件特写" />
+</p>
 
 ```vue
 <Md3eSwitch
@@ -572,7 +676,9 @@ const channel = ref<RadioValue>('email')
 
 #### Slider
 
+<p align="center">
 <img src="docs/images/components/slider.png" width="400" alt="Slider 控件特写" />
+</p>
 
 ```vue
 <Md3eSlider v-model="volume" aria-label="音量" />
@@ -592,7 +698,9 @@ const channel = ref<RadioValue>('email')
 
 #### TextField
 
+<p align="center">
 <img src="docs/images/components/text-field.png" width="400" alt="TextField 控件特写" />
+</p>
 
 ```vue
 <Md3eTextField
@@ -609,7 +717,9 @@ const channel = ref<RadioValue>('email')
 
 #### DatePicker
 
+<p align="center">
 <img src="docs/images/components/date-picker.png" width="400" alt="DatePicker 控件特写" />
+</p>
 
 日期使用 `YYYY-MM-DD` 字符串。
 
@@ -622,7 +732,9 @@ const channel = ref<RadioValue>('email')
 
 #### TimePicker
 
+<p align="center">
 <img src="docs/images/components/time-picker.png" width="400" alt="TimePicker 控件特写" />
+</p>
 
 时间使用 24 小时制 `HH:mm` 字符串。
 
@@ -636,7 +748,9 @@ const channel = ref<RadioValue>('email')
 
 #### Chips
 
+<p align="center">
 <img src="docs/images/components/chips.png" width="400" alt="Chips 控件特写" />
+</p>
 
 四种 Chip 的可见表面高 32px，触控区域高 48px。
 
@@ -659,7 +773,9 @@ const channel = ref<RadioValue>('email')
 
 #### Menu
 
+<p align="center">
 <img src="docs/images/components/menu.png" width="400" alt="Menu 控件特写" />
+</p>
 
 ```vue
 <Md3eMenuTrigger v-model="menuOpen" aria-label="文件操作">
@@ -681,7 +797,9 @@ const channel = ref<RadioValue>('email')
 
 #### AlertDialog
 
+<p align="center">
 <img src="docs/images/components/alert-dialog.png" width="400" alt="AlertDialog 控件特写" />
+</p>
 
 ```vue
 <Md3eAlertDialog v-model="confirmOpen" headline="删除草稿？" icon="delete">
@@ -699,7 +817,9 @@ const channel = ref<RadioValue>('email')
 
 #### FullScreenDialog
 
+<p align="center">
 <img src="docs/images/components/full-screen-dialog.png" width="400" alt="FullScreenDialog 控件特写" />
+</p>
 
 ```vue
 <Md3eFullScreenDialog v-model="editorOpen" headline="新建活动">
@@ -716,7 +836,9 @@ const channel = ref<RadioValue>('email')
 
 #### Snackbar
 
+<p align="center">
 <img src="docs/images/components/snackbar.png" width="400" alt="Snackbar 控件特写" />
+</p>
 
 ```vue
 <Md3eSnackbar v-model="showFeedback" message="邮件已归档" action-label="撤销" @action="undoArchive" />
@@ -726,7 +848,9 @@ const channel = ref<RadioValue>('email')
 
 #### Tooltip
 
+<p align="center">
 <img src="docs/images/components/tooltip.png" width="400" alt="Tooltip 控件特写" />
+</p>
 
 ```vue
 <Md3eTooltipTrigger trigger="tap" position="below">
@@ -741,7 +865,9 @@ const channel = ref<RadioValue>('email')
 
 #### LinearProgress / CircularProgress
 
+<p align="center">
 <img src="docs/images/components/progress.png" width="400" alt="LinearProgress  /  CircularProgress 控件特写" />
+</p>
 
 `value` 为 0–1 的确定进度，省略或 `null` 时循环加载。
 
@@ -754,7 +880,9 @@ const channel = ref<RadioValue>('email')
 
 #### LoadingIndicator
 
+<p align="center">
 <img src="docs/images/components/loading-indicator.png" width="400" alt="LoadingIndicator 控件特写" />
+</p>
 
 ```vue
 <Md3eLoadingIndicator aria-label="正在加载内容" />
@@ -765,7 +893,9 @@ const channel = ref<RadioValue>('email')
 
 #### PullToRefresh
 
+<p align="center">
 <img src="docs/images/components/pull-to-refresh.png" width="400" alt="PullToRefresh 控件特写" />
+</p>
 
 将列表放进默认插槽，请求结束后在 `finally` 里把状态设回 `false`。
 
@@ -781,7 +911,9 @@ const channel = ref<RadioValue>('email')
 
 #### Tabs
 
+<p align="center">
 <img src="docs/images/components/tabs.png" width="400" alt="Tabs 控件特写" />
+</p>
 
 ```vue
 <Md3eTabs v-model="currentTab" aria-label="旅行">
@@ -798,7 +930,9 @@ const channel = ref<RadioValue>('email')
 
 #### TopAppBar
 
+<p align="center">
 <img src="docs/images/components/top-app-bar.png" width="400" alt="TopAppBar 控件特写" />
+</p>
 
 ```vue
 <Md3eTopAppBar variant="large-flexible" title="收件箱" subtitle="8 条消息"
@@ -812,7 +946,9 @@ const channel = ref<RadioValue>('email')
 
 #### NavigationBar / ShortNavigationBar
 
+<p align="center">
 <img src="docs/images/components/navigation-bar.png" width="400" alt="NavigationBar  /  ShortNavigationBar 控件特写" />
+</p>
 
 ```vue
 <script setup lang="ts">
@@ -838,7 +974,9 @@ const destinations: NavigationDestination[] = [
 
 #### NavigationRail / WideNavigationRail / ModalWideNavigationRail
 
+<p align="center">
 <img src="docs/images/components/navigation-rail.png" width="400" alt="NavigationRail  /  WideNavigationRail  /  ModalWideNavigationRail 控件特写" />
+</p>
 
 三者复用导航栏的 `NavigationDestination[]` 与单值 `v-model`。
 

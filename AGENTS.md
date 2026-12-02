@@ -28,7 +28,7 @@
 - `src/pages/<family>/index.vue`：示例页，由 `weapp-vite/auto-routes` 按 `pages/*/index` 登记到分包；`src/pages/components/` 存放只随示例页分包打包的组件；`src/pages/components/gallery/` 是首页画廊。
 - `src/home/index.vue`：首页（主包）。其 `examples` 数组是组件列表的数据源，新增示例页必须在此登记。
 - `src/layouts/`、`src/styles/component-demo.css`：布局示例与示例页公共样式。
-- `scripts/`：针对构建产物的校验脚本 `check-*.mjs`、文档校验 `check-docs.mjs`、截图采集 `capture-docs-screenshots.mjs`、特写裁剪 `crop-component-shots.mjs`（PNG 编解码在 `png.mjs`）、README 图标生成 `generate-readme-icons.mjs`（形状数据在 `readme-shapes.mjs`）、字体生成脚本。
+- `scripts/`：针对构建产物的校验脚本 `check-*.mjs`、文档校验 `check-docs.mjs`、截图采集 `capture-docs-screenshots.mjs`、特写裁剪 `crop-component-shots.mjs`（PNG 编解码在 `png.mjs`）、README 图标生成 `generate-readme-icons.mjs`（形状数据在 `readme-shapes.mjs`）、展示横幅合成 `compose-showcase.mjs`、字体生成脚本。
 - `docs/`：`README.md`（本目录文档索引）、`ai/`（AI 文档体系）、`images/`（首页与整页截图 `images/pages/`、README 特写图 `images/components/`、头图与形状图标 `images/icons/`）、`legacy/README.md`（改版前的 README，仅作历史参考）。
 - `weapp-vite.config.ts`：构建配置，`weapp` 相关能力的唯一事实来源。`project.config.json`：开发者工具项目配置，`miniprogramRoot` 指向 `dist/`。
 

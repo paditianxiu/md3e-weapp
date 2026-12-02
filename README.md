@@ -17,7 +17,7 @@
   <a href="docs/ai/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/button-docs-dark.svg"><img height="52" src="docs/images/icons/button-docs-light.svg" alt="组件文档"></picture></a>
 </p>
 
-<img src="docs/images/home.png" width="260" alt="md3e-weapp 首页" />
+<img src="docs/images/showcase.png" width="100%" alt="组件特写集锦：导航栏、按钮组、侧边面板与轮播" />
 <img src="docs/images/components/button.png" width="260" alt="Button 示例页" />
 <img src="docs/images/components/menu.png" width="260" alt="Menu 示例页" />
 
@@ -53,68 +53,161 @@ md3e-weapp 将 Material 3 Expressive 的视觉语言带到微信小程序：完�
 
 ### <img src="docs/images/icons/shape-Clover4Leaf.svg" height="18" alt=""> 操作
 
-| 示例 | 组件 | 说明 |
-| --- | --- | --- |
-| <img src="docs/images/components/button.png" width="200" alt="Button" /> | **Button** `Md3eButton` | 五种外观、五档尺寸、圆形 / 方形，支持切换按钮 |
-| <img src="docs/images/components/icon-button.png" width="200" alt="IconButton" /> | **IconButton** `Md3eIconButton` | 图标操作按钮，四档宽度、切换状态 |
-| <img src="docs/images/components/button-group.png" width="200" alt="ButtonGroup" /> | **ButtonGroup** `Md3eButtonGroup` · `Md3eButtonGroupItem` | 标准式与连接式按钮组，单选 / 多选 |
-| <img src="docs/images/components/split-button.png" width="200" alt="SplitButton" /> | **SplitButton** `Md3eSplitButton` | 主操作加下拉菜单 |
-| <img src="docs/images/components/segmented-button.png" width="200" alt="SegmentedButton" /> | **SegmentedButton** `Md3eSegmentedButton` + 单选 / 多选行 | 连接描边的分段按钮 |
-| <img src="docs/images/components/fab.png" width="200" alt="Fab" /> | **Fab / ExtendedFab** `Md3eFab` · `Md3eExtendedFab` | 悬浮操作按钮与可展开的扩展 FAB |
-| <img src="docs/images/components/fab-menu.png" width="200" alt="FabMenu" /> | **FabMenu** `Md3eFabMenu` | 由 FAB 触发的逐项展开菜单 |
+<img src="docs/images/components/button.png" width="63%" alt="" />
+
+**Button** `Md3eButton` — 五种外观、五档尺寸、圆形 / 方形，支持切换按钮
+
+<img src="docs/images/components/icon-button.png" width="54%" alt="" />
+
+**IconButton** `Md3eIconButton` — 图标操作按钮，四档宽度、切换状态
+
+<img src="docs/images/components/button-group.png" width="83%" alt="" />
+
+**ButtonGroup** `Md3eButtonGroup` · `Md3eButtonGroupItem` — 标准式与连接式按钮组，单选 / 多选
+
+<img src="docs/images/components/split-button.png" width="83%" alt="" />
+
+**SplitButton** `Md3eSplitButton` — 主操作加下拉菜单
+
+<img src="docs/images/components/segmented-button.png" width="60%" alt="" />
+
+**SegmentedButton** `Md3eSegmentedButton` + 单选 / 多选行 — 连接描边的分段按钮
+
+<img src="docs/images/components/fab.png" width="57%" alt="" />
+
+**Fab / ExtendedFab** `Md3eFab` · `Md3eExtendedFab` — 悬浮操作按钮与可展开的扩展 FAB
+
+<img src="docs/images/components/fab-menu.png" width="88%" alt="" />
+
+**FabMenu** `Md3eFabMenu` — 由 FAB 触发的逐项展开菜单
+
 
 ### <img src="docs/images/icons/shape-Sunny.svg" height="18" alt=""> 图标与标识
 
-| 示例 | 组件 | 说明 |
-| --- | --- | --- |
-| <img src="docs/images/components/icon.png" width="200" alt="Icon" /> | **Icon** `Md3eIcon` | 完整 Material Symbols 图标目录 |
-| <img src="docs/images/components/badged-box.png" width="200" alt="BadgedBox" /> | **Badge / BadgedBox** `Md3eBadge` · `Md3eBadgedBox` | 圆点、计数与短文本徽标 |
+<img src="docs/images/components/icon.png" width="90%" alt="" />
+
+**Icon** `Md3eIcon` — 完整 Material Symbols 图标目录
+
+<img src="docs/images/components/badged-box.png" width="20%" alt="" />
+
+**Badge / BadgedBox** `Md3eBadge` · `Md3eBadgedBox` — 圆点、计数与短文本徽标
+
 
 ### <img src="docs/images/icons/shape-Cookie4Sided.svg" height="18" alt=""> 容器与布局
 
-| 示例 | 组件 | 说明 |
-| --- | --- | --- |
-| <img src="docs/images/components/card.png" width="200" alt="Card" /> | **Card** `Md3eCard` | 填充、阴影、描边三种卡片 |
-| <img src="docs/images/components/divider.png" width="200" alt="Divider" /> | **Divider** `Md3eDivider` | 横向与纵向分隔线 |
-| <img src="docs/images/components/carousel.png" width="200" alt="Carousel" /> | **Carousel** `Md3eCarousel` · `Md3eCarouselItem` | 多卡布局、主视觉、自由横滑与整页翻页 |
-| <img src="docs/images/components/modal-bottom-sheet.png" width="200" alt="ModalBottomSheet" /> | **ModalBottomSheet** `Md3eModalBottomSheet` | 可拖动、可展开的模态底部弹层 |
-| <img src="docs/images/components/side-sheet.png" width="200" alt="SideSheet" /> | **SideSheet** `Md3eSideSheet` | 标准式与模态式侧边栏 |
+<img src="docs/images/components/card.png" width="86%" alt="" />
+
+**Card** `Md3eCard` — 填充、阴影、描边三种卡片
+
+<img src="docs/images/components/divider.png" width="83%" alt="" />
+
+**Divider** `Md3eDivider` — 横向与纵向分隔线
+
+<img src="docs/images/components/carousel.png" width="90%" alt="" />
+
+**Carousel** `Md3eCarousel` · `Md3eCarouselItem` — 多卡布局、主视觉、自由横滑与整页翻页
+
+<img src="docs/images/components/modal-bottom-sheet.png" width="49%" alt="" />
+
+**ModalBottomSheet** `Md3eModalBottomSheet` — 可拖动、可展开的模态底部弹层
+
+<img src="docs/images/components/side-sheet.png" width="83%" alt="" />
+
+**SideSheet** `Md3eSideSheet` — 标准式与模态式侧边栏
+
 
 ### <img src="docs/images/icons/shape-Flower.svg" height="18" alt=""> 选择与输入
 
-| 示例 | 组件 | 说明 |
-| --- | --- | --- |
-| <img src="docs/images/components/checkbox.png" width="200" alt="Checkbox" /> | **Checkbox** `Md3eCheckbox` | 选中、半选、全选联动 |
-| <img src="docs/images/components/radio.png" width="200" alt="Radio" /> | **Radio / RadioGroup** `Md3eRadio` · `Md3eRadioGroup` | 互斥单选，纵向 / 横向排列 |
-| <img src="docs/images/components/switch.png" width="200" alt="Switch" /> | **Switch** `Md3eSwitch` | 带图标与标签的开关 |
-| <img src="docs/images/components/slider.png" width="200" alt="Slider" /> | **Slider** `Md3eSlider` | 连续 / 步进、居中轨道、纵向滑块 |
-| <img src="docs/images/components/text-field.png" width="200" alt="TextField" /> | **TextField** `Md3eTextField` | 填充式与描边式文本输入 |
-| <img src="docs/images/components/date-picker.png" width="200" alt="DatePicker" /> | **DatePicker** `Md3eDatePicker` · `Md3eDatePickerDialog` | 日历选择、手动输入与对话框 |
-| <img src="docs/images/components/time-picker.png" width="200" alt="TimePicker" /> | **TimePicker** `Md3eTimePicker` · `Md3eTimeInput` · `Md3eTimePickerDialog` | 时钟拨盘、数字输入与对话框 |
-| <img src="docs/images/components/assist-chip.png" width="200" alt="AssistChip" /> | **AssistChip** `Md3eAssistChip` | 快捷操作 Chip |
-| <img src="docs/images/components/chips.png" width="200" alt="Chips" /> | **Chips** `Md3eChipSet` · `Md3eSuggestionChip` · `Md3eFilterChip` · `Md3eInputChip` · `Md3eInputChipGroup` | 建议、筛选、可移除的输入项与分组容器 |
-| <img src="docs/images/components/menu.png" width="200" alt="Menu" /> | **Menu** `Md3eMenu` · `Md3eMenuItem` · `Md3eMenuSection` · `Md3eMenuTrigger` | 弹出菜单、分组、单选与多选 |
+<img src="docs/images/components/checkbox.png" width="90%" alt="" />
+
+**Checkbox** `Md3eCheckbox` — 选中、半选、全选联动
+
+<img src="docs/images/components/radio.png" width="58%" alt="" />
+
+**Radio / RadioGroup** `Md3eRadio` · `Md3eRadioGroup` — 互斥单选，纵向 / 横向排列
+
+<img src="docs/images/components/switch.png" width="72%" alt="" />
+
+**Switch** `Md3eSwitch` — 带图标与标签的开关
+
+<img src="docs/images/components/slider.png" width="79%" alt="" />
+
+**Slider** `Md3eSlider` — 连续 / 步进、居中轨道、纵向滑块
+
+<img src="docs/images/components/text-field.png" width="83%" alt="" />
+
+**TextField** `Md3eTextField` — 填充式与描边式文本输入
+
+<img src="docs/images/components/date-picker.png" width="84%" alt="" />
+
+**DatePicker** `Md3eDatePicker` · `Md3eDatePickerDialog` — 日历选择、手动输入与对话框
+
+<img src="docs/images/components/time-picker.png" width="83%" alt="" />
+
+**TimePicker** `Md3eTimePicker` · `Md3eTimeInput` · `Md3eTimePickerDialog` — 时钟拨盘、数字输入与对话框
+
+<img src="docs/images/components/assist-chip.png" width="62%" alt="" />
+
+**AssistChip** `Md3eAssistChip` — 快捷操作 Chip
+
+<img src="docs/images/components/chips.png" width="66%" alt="" />
+
+**Chips** `Md3eChipSet` · `Md3eSuggestionChip` · `Md3eFilterChip` · `Md3eInputChip` · `Md3eInputChipGroup` — 建议、筛选、可移除的输入项与分组容器
+
+<img src="docs/images/components/menu.png" width="64%" alt="" />
+
+**Menu** `Md3eMenu` · `Md3eMenuItem` · `Md3eMenuSection` · `Md3eMenuTrigger` — 弹出菜单、分组、单选与多选
+
 
 ### <img src="docs/images/icons/shape-Burst.svg" height="18" alt=""> 反馈
 
-| 示例 | 组件 | 说明 |
-| --- | --- | --- |
-| <img src="docs/images/components/alert-dialog.png" width="200" alt="AlertDialog" /> | **AlertDialog** `Md3eAlertDialog` | 提示与确认对话框 |
-| <img src="docs/images/components/full-screen-dialog.png" width="200" alt="FullScreenDialog" /> | **FullScreenDialog** `Md3eFullScreenDialog` | 全屏编辑对话框 |
-| <img src="docs/images/components/snackbar.png" width="200" alt="Snackbar" /> | **Snackbar** `Md3eSnackbar` | 底部提示，可带撤销操作 |
-| <img src="docs/images/components/tooltip.png" width="200" alt="Tooltip" /> | **Tooltip** `Md3eTooltipTrigger` · `Md3ePlainTooltip` · `Md3eRichTooltip` | 长按 / 点击提示与富文本气泡 |
-| <img src="docs/images/components/progress.png" width="200" alt="Progress" /> | **Progress** `Md3eLinearProgress` · `Md3eCircularProgress` | 确定 / 不确定进度，直线与波浪形状 |
-| <img src="docs/images/components/loading-indicator.png" width="200" alt="LoadingIndicator" /> | **LoadingIndicator** `Md3eLoadingIndicator` | 形状变换的加载指示器 |
-| <img src="docs/images/components/pull-to-refresh.png" width="200" alt="PullToRefresh" /> | **PullToRefresh** `Md3ePullToRefresh` | 下拉刷新容器 |
+<img src="docs/images/components/alert-dialog.png" width="65%" alt="" />
+
+**AlertDialog** `Md3eAlertDialog` — 提示与确认对话框
+
+<img src="docs/images/components/full-screen-dialog.png" width="59%" alt="" />
+
+**FullScreenDialog** `Md3eFullScreenDialog` — 全屏编辑对话框
+
+<img src="docs/images/components/snackbar.png" width="82%" alt="" />
+
+**Snackbar** `Md3eSnackbar` — 底部提示，可带撤销操作
+
+<img src="docs/images/components/tooltip.png" width="26%" alt="" />
+
+**Tooltip** `Md3eTooltipTrigger` · `Md3ePlainTooltip` · `Md3eRichTooltip` — 长按 / 点击提示与富文本气泡
+
+<img src="docs/images/components/progress.png" width="80%" alt="" />
+
+**Progress** `Md3eLinearProgress` · `Md3eCircularProgress` — 确定 / 不确定进度，直线与波浪形状
+
+<img src="docs/images/components/loading-indicator.png" width="81%" alt="" />
+
+**LoadingIndicator** `Md3eLoadingIndicator` — 形状变换的加载指示器
+
+<img src="docs/images/components/pull-to-refresh.png" width="83%" alt="" />
+
+**PullToRefresh** `Md3ePullToRefresh` — 下拉刷新容器
+
 
 ### <img src="docs/images/icons/shape-Pentagon.svg" height="18" alt=""> 导航
 
-| 示例 | 组件 | 说明 |
-| --- | --- | --- |
-| <img src="docs/images/components/tabs.png" width="200" alt="Tabs" /> | **Tabs** `Md3eTabs` · `Md3eTab` · `Md3eTabPanel` | 主次标签页，内容联动 |
-| <img src="docs/images/components/top-app-bar.png" width="200" alt="TopAppBar" /> | **TopAppBar** `Md3eTopAppBar` | 五种变体的应用栏，支持滚动折叠 |
-| <img src="docs/images/components/navigation-bar.png" width="200" alt="NavigationBar" /> | **NavigationBar** `Md3eNavigationBar` · `Md3eShortNavigationBar` | 底部导航栏，支持徽标 |
-| <img src="docs/images/components/navigation-rail.png" width="200" alt="NavigationRail" /> | **NavigationRail** `Md3eNavigationRail` · `Md3eWideNavigationRail` · `Md3eModalWideNavigationRail` | 导航轨道、可展开侧栏与模态导航 |
+<img src="docs/images/components/tabs.png" width="83%" alt="" />
+
+**Tabs** `Md3eTabs` · `Md3eTab` · `Md3eTabPanel` — 主次标签页，内容联动
+
+<img src="docs/images/components/top-app-bar.png" width="80%" alt="" />
+
+**TopAppBar** `Md3eTopAppBar` — 五种变体的应用栏，支持滚动折叠
+
+<img src="docs/images/components/navigation-bar.png" width="88%" alt="" />
+
+**NavigationBar** `Md3eNavigationBar` · `Md3eShortNavigationBar` — 底部导航栏，支持徽标
+
+<img src="docs/images/components/navigation-rail.png" width="88%" alt="" />
+
+**NavigationRail** `Md3eNavigationRail` · `Md3eWideNavigationRail` · `Md3eModalWideNavigationRail` — 导航轨道、可展开侧栏与模态导航
+
 
 ## <img src="docs/images/icons/shape-Arrow.svg" height="22" alt=""> 快速开始
 
@@ -555,8 +648,6 @@ const channel = ref<RadioValue>('email')
 </Md3eChipSet>
 ```
 
-| 组件 | 主要接口 |
-| --- | --- |
 | `Md3eChipSet` | 默认自动换行，`single-line` 横向滚动 |
 | `Md3eAssistChip` | `leading-icon`、`trailing-icon`、`disabled`、`@tap` |
 | `Md3eSuggestionChip` | `icon`、`variant`、`disabled`、`@tap` |
@@ -823,6 +914,7 @@ md3e-weapp/
 | `node scripts/check-docs.mjs` | 校验文档覆盖与引用 |
 | `node scripts/capture-docs-screenshots.mjs` | 采集整页截图到 docs/images/pages/ |
 | `node scripts/crop-component-shots.mjs` | 从整页截图裁出 README 用的组件特写图 |
+| `node scripts/compose-showcase.mjs` | 把四张特写拼成 README 头部的展示横幅 |
 | `node scripts/generate-readme-icons.mjs` | 重新生成 README 的头图、按钮与章节形状图标 |
 
 组件编写规范、受控 / 非受控约定、平台约束与已知陷阱见 [`docs/ai/CONVENTIONS.md`](docs/ai/CONVENTIONS.md)。修改组件 API 时，请在同一提交内更新 [`docs/ai/components/`](docs/ai/components/) 中对应的文档。

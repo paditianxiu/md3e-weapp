@@ -17,7 +17,7 @@ Built on [weapp-vite](https://vite.weapp.dev/) and [wevu](https://vite.weapp.dev
   <a href="docs/ai/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/button-docs-en-dark.svg"><img height="52" src="docs/images/icons/button-docs-en-light.svg" alt="Component Docs"></picture></a>
 </p>
 
-<img src="docs/images/home.png" width="260" alt="md3e-weapp home page" />
+<img src="docs/images/showcase.png" width="100%" alt="Component showcase: navigation bar, button group, side sheet and carousel" />
 <img src="docs/images/components/button.png" width="260" alt="Button demo page" />
 <img src="docs/images/components/menu.png" width="260" alt="Menu demo page" />
 
@@ -44,68 +44,161 @@ Every component family ships with a demo page. The screenshots below come from r
 
 ### Actions
 
-| Demo | Components | Description |
-| --- | --- | --- |
-| <img src="docs/images/components/button.png" width="200" alt="Button" /> | **Button** `Md3eButton` | Five variants, five sizes, round / square, togglable |
-| <img src="docs/images/components/icon-button.png" width="200" alt="IconButton" /> | **IconButton** `Md3eIconButton` | Icon action button with four widths and toggle state |
-| <img src="docs/images/components/button-group.png" width="200" alt="ButtonGroup" /> | **ButtonGroup** `Md3eButtonGroup` · `Md3eButtonGroupItem` | Standard and connected groups, single / multiple selection |
-| <img src="docs/images/components/split-button.png" width="200" alt="SplitButton" /> | **SplitButton** `Md3eSplitButton` | Primary action with a dropdown menu |
-| <img src="docs/images/components/segmented-button.png" width="200" alt="SegmentedButton" /> | **SegmentedButton** `Md3eSegmentedButton` + single / multi rows | Connected outline segments |
-| <img src="docs/images/components/fab.png" width="200" alt="Fab" /> | **Fab / ExtendedFab** `Md3eFab` · `Md3eExtendedFab` | Floating action buttons and an expandable extended FAB |
-| <img src="docs/images/components/fab-menu.png" width="200" alt="FabMenu" /> | **FabMenu** `Md3eFabMenu` | FAB-triggered menu that reveals items one by one |
+<img src="docs/images/components/button.png" width="63%" alt="" />
+
+**Button** `Md3eButton` — Five variants, five sizes, round / square, togglable
+
+<img src="docs/images/components/icon-button.png" width="54%" alt="" />
+
+**IconButton** `Md3eIconButton` — Icon action button with four widths and toggle state
+
+<img src="docs/images/components/button-group.png" width="83%" alt="" />
+
+**ButtonGroup** `Md3eButtonGroup` · `Md3eButtonGroupItem` — Standard and connected groups, single / multiple selection
+
+<img src="docs/images/components/split-button.png" width="83%" alt="" />
+
+**SplitButton** `Md3eSplitButton` — Primary action with a dropdown menu
+
+<img src="docs/images/components/segmented-button.png" width="60%" alt="" />
+
+**SegmentedButton** `Md3eSegmentedButton` + single / multi rows — Connected outline segments
+
+<img src="docs/images/components/fab.png" width="57%" alt="" />
+
+**Fab / ExtendedFab** `Md3eFab` · `Md3eExtendedFab` — Floating action buttons and an expandable extended FAB
+
+<img src="docs/images/components/fab-menu.png" width="88%" alt="" />
+
+**FabMenu** `Md3eFabMenu` — FAB-triggered menu that reveals items one by one
+
 
 ### Icons and badges
 
-| Demo | Components | Description |
-| --- | --- | --- |
-| <img src="docs/images/components/icon.png" width="200" alt="Icon" /> | **Icon** `Md3eIcon` | Complete Material Symbols catalog |
-| <img src="docs/images/components/badged-box.png" width="200" alt="BadgedBox" /> | **Badge / BadgedBox** `Md3eBadge` · `Md3eBadgedBox` | Dots, counts and short text badges |
+<img src="docs/images/components/icon.png" width="90%" alt="" />
+
+**Icon** `Md3eIcon` — Complete Material Symbols catalog
+
+<img src="docs/images/components/badged-box.png" width="20%" alt="" />
+
+**Badge / BadgedBox** `Md3eBadge` · `Md3eBadgedBox` — Dots, counts and short text badges
+
 
 ### Containers and layout
 
-| Demo | Components | Description |
-| --- | --- | --- |
-| <img src="docs/images/components/card.png" width="200" alt="Card" /> | **Card** `Md3eCard` | Filled, elevated and outlined cards |
-| <img src="docs/images/components/divider.png" width="200" alt="Divider" /> | **Divider** `Md3eDivider` | Horizontal and vertical separators |
-| <img src="docs/images/components/carousel.png" width="200" alt="Carousel" /> | **Carousel** `Md3eCarousel` · `Md3eCarouselItem` | Multi-browse, hero, free-scroll and full-screen layouts |
-| <img src="docs/images/components/modal-bottom-sheet.png" width="200" alt="ModalBottomSheet" /> | **ModalBottomSheet** `Md3eModalBottomSheet` | Draggable, expandable modal bottom sheet |
-| <img src="docs/images/components/side-sheet.png" width="200" alt="SideSheet" /> | **SideSheet** `Md3eSideSheet` | Standard and modal side panels |
+<img src="docs/images/components/card.png" width="86%" alt="" />
+
+**Card** `Md3eCard` — Filled, elevated and outlined cards
+
+<img src="docs/images/components/divider.png" width="83%" alt="" />
+
+**Divider** `Md3eDivider` — Horizontal and vertical separators
+
+<img src="docs/images/components/carousel.png" width="90%" alt="" />
+
+**Carousel** `Md3eCarousel` · `Md3eCarouselItem` — Multi-browse, hero, free-scroll and full-screen layouts
+
+<img src="docs/images/components/modal-bottom-sheet.png" width="49%" alt="" />
+
+**ModalBottomSheet** `Md3eModalBottomSheet` — Draggable, expandable modal bottom sheet
+
+<img src="docs/images/components/side-sheet.png" width="83%" alt="" />
+
+**SideSheet** `Md3eSideSheet` — Standard and modal side panels
+
 
 ### Selection and input
 
-| Demo | Components | Description |
-| --- | --- | --- |
-| <img src="docs/images/components/checkbox.png" width="200" alt="Checkbox" /> | **Checkbox** `Md3eCheckbox` | Checked, indeterminate and select-all linking |
-| <img src="docs/images/components/radio.png" width="200" alt="Radio" /> | **Radio / RadioGroup** `Md3eRadio` · `Md3eRadioGroup` | Exclusive selection, vertical / horizontal layout |
-| <img src="docs/images/components/switch.png" width="200" alt="Switch" /> | **Switch** `Md3eSwitch` | Switch with icons and a label |
-| <img src="docs/images/components/slider.png" width="200" alt="Slider" /> | **Slider** `Md3eSlider` | Continuous / stepped, centered track, vertical sliders |
-| <img src="docs/images/components/text-field.png" width="200" alt="TextField" /> | **TextField** `Md3eTextField` | Filled and outlined text input |
-| <img src="docs/images/components/date-picker.png" width="200" alt="DatePicker" /> | **DatePicker** `Md3eDatePicker` · `Md3eDatePickerDialog` | Calendar picker, manual input and dialog |
-| <img src="docs/images/components/time-picker.png" width="200" alt="TimePicker" /> | **TimePicker** `Md3eTimePicker` · `Md3eTimeInput` · `Md3eTimePickerDialog` | Clock dial, text input and dialog |
-| <img src="docs/images/components/assist-chip.png" width="200" alt="AssistChip" /> | **AssistChip** `Md3eAssistChip` | Chip for quick auxiliary actions |
-| <img src="docs/images/components/chips.png" width="200" alt="Chips" /> | **Chips** `Md3eChipSet` · `Md3eSuggestionChip` · `Md3eFilterChip` · `Md3eInputChip` · `Md3eInputChipGroup` | Suggestion, filter and removable input chips |
-| <img src="docs/images/components/menu.png" width="200" alt="Menu" /> | **Menu** `Md3eMenu` · `Md3eMenuItem` · `Md3eMenuSection` · `Md3eMenuTrigger` | Dropdown menus with groups and selection |
+<img src="docs/images/components/checkbox.png" width="90%" alt="" />
+
+**Checkbox** `Md3eCheckbox` — Checked, indeterminate and select-all linking
+
+<img src="docs/images/components/radio.png" width="58%" alt="" />
+
+**Radio / RadioGroup** `Md3eRadio` · `Md3eRadioGroup` — Exclusive selection, vertical / horizontal layout
+
+<img src="docs/images/components/switch.png" width="72%" alt="" />
+
+**Switch** `Md3eSwitch` — Switch with icons and a label
+
+<img src="docs/images/components/slider.png" width="79%" alt="" />
+
+**Slider** `Md3eSlider` — Continuous / stepped, centered track, vertical sliders
+
+<img src="docs/images/components/text-field.png" width="83%" alt="" />
+
+**TextField** `Md3eTextField` — Filled and outlined text input
+
+<img src="docs/images/components/date-picker.png" width="84%" alt="" />
+
+**DatePicker** `Md3eDatePicker` · `Md3eDatePickerDialog` — Calendar picker, manual input and dialog
+
+<img src="docs/images/components/time-picker.png" width="83%" alt="" />
+
+**TimePicker** `Md3eTimePicker` · `Md3eTimeInput` · `Md3eTimePickerDialog` — Clock dial, text input and dialog
+
+<img src="docs/images/components/assist-chip.png" width="62%" alt="" />
+
+**AssistChip** `Md3eAssistChip` — Chip for quick auxiliary actions
+
+<img src="docs/images/components/chips.png" width="66%" alt="" />
+
+**Chips** `Md3eChipSet` · `Md3eSuggestionChip` · `Md3eFilterChip` · `Md3eInputChip` · `Md3eInputChipGroup` — Suggestion, filter and removable input chips
+
+<img src="docs/images/components/menu.png" width="64%" alt="" />
+
+**Menu** `Md3eMenu` · `Md3eMenuItem` · `Md3eMenuSection` · `Md3eMenuTrigger` — Dropdown menus with groups and selection
+
 
 ### Feedback
 
-| Demo | Components | Description |
-| --- | --- | --- |
-| <img src="docs/images/components/alert-dialog.png" width="200" alt="AlertDialog" /> | **AlertDialog** `Md3eAlertDialog` | Prompt and confirmation dialog |
-| <img src="docs/images/components/full-screen-dialog.png" width="200" alt="FullScreenDialog" /> | **FullScreenDialog** `Md3eFullScreenDialog` | Full-screen editing dialog |
-| <img src="docs/images/components/snackbar.png" width="200" alt="Snackbar" /> | **Snackbar** `Md3eSnackbar` | Bottom toast with an optional action |
-| <img src="docs/images/components/tooltip.png" width="200" alt="Tooltip" /> | **Tooltip** `Md3eTooltipTrigger` · `Md3ePlainTooltip` · `Md3eRichTooltip` | Long-press / tap tooltips, plain and rich |
-| <img src="docs/images/components/progress.png" width="200" alt="Progress" /> | **Progress** `Md3eLinearProgress` · `Md3eCircularProgress` | Determinate / indeterminate progress, flat and wavy |
-| <img src="docs/images/components/loading-indicator.png" width="200" alt="LoadingIndicator" /> | **LoadingIndicator** `Md3eLoadingIndicator` | Shape-morphing loading indicator |
-| <img src="docs/images/components/pull-to-refresh.png" width="200" alt="PullToRefresh" /> | **PullToRefresh** `Md3ePullToRefresh` | Pull-to-refresh container |
+<img src="docs/images/components/alert-dialog.png" width="65%" alt="" />
+
+**AlertDialog** `Md3eAlertDialog` — Prompt and confirmation dialog
+
+<img src="docs/images/components/full-screen-dialog.png" width="59%" alt="" />
+
+**FullScreenDialog** `Md3eFullScreenDialog` — Full-screen editing dialog
+
+<img src="docs/images/components/snackbar.png" width="82%" alt="" />
+
+**Snackbar** `Md3eSnackbar` — Bottom toast with an optional action
+
+<img src="docs/images/components/tooltip.png" width="26%" alt="" />
+
+**Tooltip** `Md3eTooltipTrigger` · `Md3ePlainTooltip` · `Md3eRichTooltip` — Long-press / tap tooltips, plain and rich
+
+<img src="docs/images/components/progress.png" width="80%" alt="" />
+
+**Progress** `Md3eLinearProgress` · `Md3eCircularProgress` — Determinate / indeterminate progress, flat and wavy
+
+<img src="docs/images/components/loading-indicator.png" width="81%" alt="" />
+
+**LoadingIndicator** `Md3eLoadingIndicator` — Shape-morphing loading indicator
+
+<img src="docs/images/components/pull-to-refresh.png" width="83%" alt="" />
+
+**PullToRefresh** `Md3ePullToRefresh` — Pull-to-refresh container
+
 
 ### Navigation
 
-| Demo | Components | Description |
-| --- | --- | --- |
-| <img src="docs/images/components/tabs.png" width="200" alt="Tabs" /> | **Tabs** `Md3eTabs` · `Md3eTab` · `Md3eTabPanel` | Primary and secondary tabs with linked panels |
-| <img src="docs/images/components/top-app-bar.png" width="200" alt="TopAppBar" /> | **TopAppBar** `Md3eTopAppBar` | App bars in five variants with scroll behavior |
-| <img src="docs/images/components/navigation-bar.png" width="200" alt="NavigationBar" /> | **NavigationBar** `Md3eNavigationBar` · `Md3eShortNavigationBar` | Bottom navigation bars with badges |
-| <img src="docs/images/components/navigation-rail.png" width="200" alt="NavigationRail" /> | **NavigationRail** `Md3eNavigationRail` · `Md3eWideNavigationRail` · `Md3eModalWideNavigationRail` | Navigation rails, expandable and modal |
+<img src="docs/images/components/tabs.png" width="83%" alt="" />
+
+**Tabs** `Md3eTabs` · `Md3eTab` · `Md3eTabPanel` — Primary and secondary tabs with linked panels
+
+<img src="docs/images/components/top-app-bar.png" width="80%" alt="" />
+
+**TopAppBar** `Md3eTopAppBar` — App bars in five variants with scroll behavior
+
+<img src="docs/images/components/navigation-bar.png" width="88%" alt="" />
+
+**NavigationBar** `Md3eNavigationBar` · `Md3eShortNavigationBar` — Bottom navigation bars with badges
+
+<img src="docs/images/components/navigation-rail.png" width="88%" alt="" />
+
+**NavigationRail** `Md3eNavigationRail` · `Md3eWideNavigationRail` · `Md3eModalWideNavigationRail` — Navigation rails, expandable and modal
+
 
 ## Quick start
 
@@ -808,6 +901,7 @@ Common commands:
 | `node scripts/check-docs.mjs` | Verify documentation coverage and references |
 | `node scripts/capture-docs-screenshots.mjs` | Recapture full-page screenshots |
 | `node scripts/crop-component-shots.mjs` | Crop component close-ups used by the README |
+| `node scripts/compose-showcase.mjs` | Compose the showcase banner from four close-ups |
 | `node scripts/generate-readme-icons.mjs` | Regenerate README header, buttons and heading icons |
 
 Component authoring rules, controlled / uncontrolled conventions, platform constraints and known pitfalls are documented in [`docs/ai/CONVENTIONS.md`](docs/ai/CONVENTIONS.md). When changing a component API, update the matching document in [`docs/ai/components/`](docs/ai/components/) in the same commit.

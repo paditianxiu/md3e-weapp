@@ -38,6 +38,8 @@ const SHOT_PLAN = {
   'date-picker': { rect: [40, 396, 700, 1004] },
   // fab-menu 的说明文字与演示容器间隙过小；显式裁开关行 + 容器（含内部 FAB）
   'fab-menu': { rect: [24, 420, 732, 640] },
+  // navigation-bar 的「最近操作」状态行在容器内部；裁到状态行上方，保住导航栏本体
+  'navigation-bar': { rect: [24, 448, 732, 370] },
   // card 的「外观」三连卡（填充 / 阴影 / 描边）
   card: { rect: [32, 390, 716, 460] },
 }

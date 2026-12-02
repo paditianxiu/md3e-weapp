@@ -260,7 +260,7 @@ pnpm build && node scripts/check-radio.mjs dist
 - 修改组件 API 时，同一提交内更新对应组件文档；新增组件按第 3 节的步骤同步文档与首页列表。
 - `node scripts/check-docs.mjs` 校验文档覆盖（桶文件的每个导出都出现在某份文档的 front matter 中）并检查引用的源码、示例页、截图路径是否存在；加 `--index` 可重新生成 `docs/ai/README.md` 的索引表。
 - `node scripts/dump-component-api.mjs` 从源码机械提取全部组件的 props、默认值、emits、slots 与 CSS 变量，用于编写或核对组件文档。
-- README 截图由 `node scripts/capture-docs-screenshots.mjs` 采集到 `docs/images/pages/`（整页原图），再由 `node scripts/crop-component-shots.mjs` 按 `SHOT_PLAN` 裁出每个组件的特写图到 `docs/images/components/`（README 引用的是特写图）。裁剪脚本读 `pages/` 写 `components/`，不要对特写图重复裁剪。
+- README 截图由 `node scripts/capture-docs-screenshots.mjs` 采集到 `docs/images/pages/`（整页原图），再由 `node scripts/crop-component-shots.mjs` 按 `SHOT_PLAN` 裁出每个组件的特写图到 `docs/images/components/`（README 引用的是特写图），并由 `node scripts/compose-showcase.mjs` 把其中四张拼成 README 头部的展示横幅 `docs/images/showcase.png`。裁剪脚本读 `pages/` 写 `components/`，不要对特写图重复裁剪。
 - README 的头图、胶囊按钮与章节形状图标（`docs/images/icons/`）由 `node scripts/generate-readme-icons.mjs` 生成；章节与形状的对应关系在该脚本的 `SECTION_ICONS` 中维护。
 
 ## 9. 已知陷阱

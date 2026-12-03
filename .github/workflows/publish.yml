@@ -30,7 +30,7 @@ jobs:
             exit 1
           fi
           npm run build:npm
-          echo "tarball=.tmp/npm/md3e-weapp-$version.tgz" >> "$GITHUB_OUTPUT"
+          echo "tarball=.tmp/npm/md3e-ui-$version.tgz" >> "$GITHUB_OUTPUT"
       - name: Publish with npm Trusted Publishing
         env:
           TARBALL: ${{ steps.pack.outputs.tarball }}

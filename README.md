@@ -303,7 +303,15 @@ pnpm open             # 打开微信开发者工具（导入根目录的 project
 
 ### 在项目中使用组件
 
-npm 接入请见 [包说明](npm/README.md)，维护者发布和 OIDC 配置见 [发布指南](docs/releasing.md)。也可直接复制源码。
+在基于 weapp-vite 和 wevu 的微信小程序项目中安装。
+
+```bash
+npm i @md3e/ui
+```
+
+组件从 `@md3e/ui` 导入，主题入口为 `@md3e/ui/theme.css`。完整配置见 [npm 包说明](npm/README.md)，维护者可查阅 [发布指南](docs/releasing.md)。
+
+#### 源码接入
 
 1. 你的项目需要基于 `weapp-vite` + `wevu`（Vue 单文件组件写法）。
 2. 将完整的 [`src/md3e/`](src/md3e/) 复制到你的 `src/` 下。

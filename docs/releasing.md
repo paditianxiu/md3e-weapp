@@ -1,4 +1,4 @@
-# 发布 md3e-weapp
+# 发布 @md3e/ui
 
 发布版本由 [`npm/package.json`](../npm/package.json) 管理。包内包含完整的组件源码、主题和许可证。消费端由 weapp-vite 编译 Vue SFC。安装示例见 [npm README](../npm/README.md)。
 
@@ -8,22 +8,23 @@
 npm run build:npm
 ```
 
-产物位于 `.tmp/npm/md3e-weapp-<version>.tgz`。可以在使用兼容版本 weapp-vite 和 wevu 的项目中安装这个文件，再运行该项目的微信构建。
+产物位于 `.tmp/npm/md3e-ui-<version>.tgz`。可以在使用兼容版本 weapp-vite 和 wevu 的项目中安装这个文件，再运行该项目的微信构建。
 
 ## 首次发布
 
-`npm trust` 要求包已经存在。若 `npm view md3e-weapp version` 返回 404，先使用拥有发布权限并已启用 2FA 的 npm 账户登录，检查打包产物后发布首个版本。
+`npm trust` 要求包已经存在。若 `npm view @md3e/ui version` 返回 404，先使用拥有 `md3e` 组织发布权限并已启用 2FA 的 npm 账户登录，检查打包产物后发布首个版本。
 
 ```sh
 npm login --registry https://registry.npmjs.org/
 npm run build:npm
-npm publish .tmp/npm/md3e-weapp-0.1.0.tgz
+npm publish .tmp/npm/md3e-ui-0.1.0.tgz --access public
+npm view @md3e/ui version
 ```
 
 将 `.github/workflows/publish.yml` 提交到 `paditianxiu/md3e-weapp` 后，在 npm 的包设置中添加 GitHub Actions Trusted Publisher，或使用 npm CLI 11.15.0 及以上版本配置。
 
 ```sh
-npm trust github md3e-weapp --repo paditianxiu/md3e-weapp --file publish.yml --allow-publish
+npm trust github @md3e/ui --repo paditianxiu/md3e-weapp --file publish.yml --allow-publish
 ```
 
 网页设置应填写 GitHub 用户 `paditianxiu`、仓库 `md3e-weapp`、工作流文件 `publish.yml`，Environment 留空，启用直接发布。新绑定需在两天内完成第一次 OIDC 发布。参见 [npm Trusted Publishing 文档](https://docs.npmjs.com/trusted-publishers/) 和 [npm trust 文档](https://docs.npmjs.com/cli/v11/commands/npm-trust/) 。

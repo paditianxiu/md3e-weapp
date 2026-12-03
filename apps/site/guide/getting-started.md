@@ -18,23 +18,28 @@ pnpm dev:open
 
 ## 接入已有项目
 
-适用于基于 weapp-vite 和 wevu 的小程序项目。npm 安装与主题入口见 [包说明](https://github.com/paditianxiu/md3e-weapp/blob/main/npm/README.md)。以下为复制源码的接入方式。
+在基于 weapp-vite 和 wevu 的小程序项目中安装。
 
-1. 从示例工程将完整的 `src/md3e/` 复制到你的项目。如果只复制部分目录，需同步移除未复制的导出并保留用到组件的依赖。
-2. 在 `src/app.vue` 的全局样式中引入主题。
+```bash
+npm i @md3e/ui
+```
+
+使用 7.12.2 或兼容版本的 weapp-vite 和 wevu，并启用 `glass-easel`。插槽和 WXSS 构建配置见 [npm 包说明](https://github.com/paditianxiu/md3e-weapp/blob/main/npm/README.md)。
+
+在 `src/app.vue` 的全局样式中引入主题。
 
 ```vue
 <style>
-@import './md3e/theme.css';
+@import '@md3e/ui/theme.css';
 </style>
 ```
 
-3. 在页面中导入要用的组件。下面的路径适用于 `src/pages/example/index.vue`。
+在页面中按需导入组件。
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'wevu'
-import { Md3eButton, Md3eSwitch } from '../../md3e'
+import { Md3eButton, Md3eSwitch } from '@md3e/ui'
 
 const notifications = ref(false)
 </script>

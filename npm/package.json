@@ -1,5 +1,5 @@
 {
-  "name": "md3e-weapp",
+  "name": "@md3e/ui",
   "type": "module",
   "version": "0.1.0",
   "description": "Material 3 Expressive components for WeChat Mini Programs built with weapp-vite and wevu",

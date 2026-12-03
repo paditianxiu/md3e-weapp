@@ -3,7 +3,7 @@ family: split-button
 title: SplitButton 分体按钮
 components:
   - name: Md3eSplitButton
-    source: src/pages/components/split-button/SplitButton.vue
+    source: src/md3e/split-button/SplitButton.vue
 demo: src/pages/split-button/index.vue
 screenshot: docs/images/components/split-button.png
 pageContainer: true
@@ -26,7 +26,7 @@ import { Md3eMenu, Md3eMenuItem, Md3eSplitButton } from '../../md3e'
 </script>
 ```
 
-类型定义于 [`src/pages/components/split-button/types.ts`](../../../src/pages/components/split-button/types.ts)：
+类型定义于 [`src/md3e/split-button/types.ts`](../../../src/md3e/split-button/types.ts)：
 
 - `SplitButtonVariant = Exclude<ButtonVariant, 'text'>`，即 `'filled' | 'tonal' | 'elevated' | 'outlined'`
 - `ButtonSize`（`'xs' | 's' | 'm' | 'l' | 'xl'`）来自 `src/md3e/button/types.ts`
@@ -36,9 +36,9 @@ import { Md3eMenu, Md3eMenuItem, Md3eSplitButton } from '../../md3e'
 
 | 组件              | 源文件                                                                                                            | 说明                                                                                               |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `Md3eSplitButton` | [`src/pages/components/split-button/SplitButton.vue`](../../../src/pages/components/split-button/SplitButton.vue) | 公开组件。源码位于 `src/pages/components/` 下，随示例页分包打包，对外仍从 `src/md3e/index.ts` 导出 |
+| `Md3eSplitButton` | [`src/md3e/split-button/SplitButton.vue`](../../../src/md3e/split-button/SplitButton.vue) | 公开组件，从 `src/md3e/index.ts` 导出 |
 
-`Md3eSplitButton` 内部组合 `Md3eButton`（两段按钮）、`Md3eIcon`（图标）与 `Md3eMenuTrigger`（弹出容器），这三者都是其他组件族的公开组件。样式位于 [`split-button.css`](../../../src/pages/components/split-button/split-button.css)。
+`Md3eSplitButton` 内部组合 `Md3eButton`（两段按钮）、`Md3eIcon`（图标）与 `Md3eMenuTrigger`（弹出容器），这三者都是其他组件族的公开组件。样式位于 [`split-button.css`](../../../src/md3e/split-button/split-button.css)。
 
 ## API
 

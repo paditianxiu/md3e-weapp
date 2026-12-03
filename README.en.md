@@ -36,7 +36,7 @@ Design and sizing follow the open-source project `m3exp-web` (Kyra Labs / Androi
 - **Full icon font built in**: all 4,301 Material Symbols Rounded names available offline, with a `fill` toggle.
 - **Consistent `v-model` conventions**: controlled / uncontrolled usage, event ordering, and disabled / read-only semantics are identical across the library.
 - **Accessibility first**: interactive components ship `aria-label`, `aria-role` and state attributes; touch targets are at least 48px.
-- **Controlled bundle size**: larger components ship with the demo subpackage, keeping the main package within WeChat's size limit.
+- **Controlled bundle size**: the example pages and home gallery use the `pages` subpackage. The WeChat build reports each package size.
 
 ## Components
 
@@ -294,10 +294,10 @@ DevTools runs in guest mode (`appid` is `touristappid`), so the demo app preview
 
 ### Using the components in your project
 
-This repository is not published to npm yet; consume it from source:
+See the [package README](npm/README.md) for npm installation and the [release guide](docs/releasing.md) for publishing and OIDC setup. You can also copy the source directly.
 
 1. Your project must be based on `weapp-vite` + `wevu` (Vue single-file components).
-2. Copy [`src/md3e/`](src/md3e/) into your `src/`. For components that ship with the demo subpackage (Slider, Progress, LoadingIndicator, Menu, SplitButton, Carousel, PullToRefresh, DatePicker, TimePicker, AlertDialog, FullScreenDialog, the NavigationRail family, ShortNavigationBar), also copy the matching folders from [`src/pages/components/`](src/pages/components/) and keep the relative paths in [`src/md3e/index.ts`](src/md3e/index.ts) intact.
+2. Copy the entire [`src/md3e/`](src/md3e/) directory into your `src/`.
 3. Import the theme in your app entry.
 
 ```vue
@@ -1002,7 +1002,7 @@ md3e-weapp/
 │   ├── home/index.vue           # Home page: component gallery, list, bottom navigation
 │   ├── md3e/                    # Component library (main package): index.ts is the only export, theme.css holds tokens
 │   ├── pages/<family>/          # One demo page per family (subpackage)
-│   └── pages/components/        # Components bundled with the demo subpackage and the home gallery
+│   └── pages/components/gallery/ # Home gallery (demo subpackage)
 ├── scripts/                     # Verification, screenshot, crop and font generation scripts
 ├── docs/
 │   ├── ai/                      # AI documentation: component index, conventions, full per-family APIs
@@ -1076,6 +1076,6 @@ The development server and production build both generate website assets from th
 ## Acknowledgments and license
 
 - Design, sizing and motion follow `m3exp-web` (Kyra Labs / AndroidX Compose Material3, Apache-2.0).
-- The icon font is a subset of Material Symbols Rounded (Google, Apache-2.0). The Progress and LoadingIndicator vector fonts are generated offline from the reference project's paths; see `src/pages/components/loading-indicator/NOTICE`.
+- The icon font is a subset of Material Symbols Rounded (Google, Apache-2.0). The Progress and LoadingIndicator vector fonts are generated offline from the reference project's paths; see `src/md3e/loading-indicator/NOTICE`.
 - The header, buttons and heading shapes in this README come from Material 3 Expressive Material Shapes, exported via [starSchedule](https://github.com/lightStarrr/starSchedule) (Apache-2.0) and rendered with this project's theme colors by `node scripts/generate-readme-icons.mjs`.
-- This repository's `package.json` declares the MIT license.
+- The original code is MIT-licensed. See [NOTICE](NOTICE) for the attribution of third-party Apache-2.0 material.

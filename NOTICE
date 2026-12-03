@@ -1,0 +1,13 @@
+md3e-weapp
+
+The original md3e-weapp code is provided under the MIT license (LICENSE).
+The distribution includes portions adapted from m3exp-web (Copyright 2026
+Kyra Labs) and AndroidX Compose Material3 (Copyright The Android Open Source
+Project) under the Apache License, Version 2.0. The upstream notice and license
+are in licenses/m3exp-web-NOTICE.txt and licenses/Apache-2.0.txt.
+
+The Material Symbols Rounded font (Google LLC) is distributed under the
+Apache License, Version 2.0. This project subsets it for use in the WeChat
+mini-program. The Progress and LoadingIndicator fonts are generated from the
+reference project's vector paths. See the LoadingIndicator NOTICE and the
+source headers for additional attribution and modification details.

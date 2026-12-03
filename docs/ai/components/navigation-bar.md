@@ -5,7 +5,7 @@ components:
   - name: Md3eNavigationBar
     source: src/md3e/navigation-bar/NavigationBar.vue
   - name: Md3eShortNavigationBar
-    source: src/pages/components/short-navigation-bar/ShortNavigationBar.vue
+    source: src/md3e/short-navigation-bar/ShortNavigationBar.vue
   - name: Md3eNavigationBarBase
     source: src/md3e/navigation/NavigationBarBase.vue
     internal: true
@@ -36,7 +36,7 @@ import { Md3eNavigationBar, Md3eShortNavigationBar } from '../../md3e'
 | 组件                     | 源文件                                                                                                                                          | 说明                                                                                  |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | `Md3eNavigationBar`      | [`src/md3e/navigation-bar/NavigationBar.vue`](../../../src/md3e/navigation-bar/NavigationBar.vue)                                               | 公开组件，标准导航栏（`variant="legacy"`，高 80px）                                   |
-| `Md3eShortNavigationBar` | [`src/pages/components/short-navigation-bar/ShortNavigationBar.vue`](../../../src/pages/components/short-navigation-bar/ShortNavigationBar.vue) | 公开组件，矮导航栏（高 64px，支持横向布局）                                           |
+| `Md3eShortNavigationBar` | [`src/md3e/short-navigation-bar/ShortNavigationBar.vue`](../../../src/md3e/short-navigation-bar/ShortNavigationBar.vue) | 公开组件，矮导航栏（高 64px，支持横向布局）                                           |
 | `Md3eNavigationBarBase`  | [`src/md3e/navigation/NavigationBarBase.vue`](../../../src/md3e/navigation/NavigationBarBase.vue)                                               | 内部实现组件，不对外导出；`variant` 为 `'short' \| 'legacy' \| 'rail' \| 'wide-rail'` |
 
 共享模块（非组件）：[`src/md3e/navigation/types.ts`](../../../src/md3e/navigation/types.ts)（`NavigationDestination`、`NavigationKey`、`NavigationBadgeValue`、`NavigationBarLayout` 及轨道用的 `NavigationRailDirection`、`NavigationRailDismissReason`）、[`src/md3e/navigation/navigation.ts`](../../../src/md3e/navigation/navigation.ts)（徽标解析与横向居中宽度）、[`src/md3e/navigation/navigation-bar.css`](../../../src/md3e/navigation/navigation-bar.css)（导航栏样式，也含轨道条目的基础样式）、[`src/md3e/navigation/navigation-rail.css`](../../../src/md3e/navigation/navigation-rail.css)（仅轨道变体使用）。

@@ -3,9 +3,9 @@ family: progress
 title: Progress 进度指示器
 components:
   - name: Md3eLinearProgress
-    source: src/pages/components/linear-progress/LinearProgress.vue
+    source: src/md3e/linear-progress/LinearProgress.vue
   - name: Md3eCircularProgress
-    source: src/pages/components/circular-progress/CircularProgress.vue
+    source: src/md3e/circular-progress/CircularProgress.vue
 demo: src/pages/progress/index.vue
 screenshot: docs/images/components/progress.png
 pageContainer: false
@@ -32,10 +32,10 @@ import { Md3eCircularProgress, Md3eLinearProgress } from '../../md3e'
 
 | 组件                   | 源文件                                                                                                                                | 说明               |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| `Md3eLinearProgress`   | [`src/pages/components/linear-progress/LinearProgress.vue`](../../../src/pages/components/linear-progress/LinearProgress.vue)         | 公开组件，线性进度 |
-| `Md3eCircularProgress` | [`src/pages/components/circular-progress/CircularProgress.vue`](../../../src/pages/components/circular-progress/CircularProgress.vue) | 公开组件，环形进度 |
+| `Md3eLinearProgress`   | [`src/md3e/linear-progress/LinearProgress.vue`](../../../src/md3e/linear-progress/LinearProgress.vue)         | 公开组件，线性进度 |
+| `Md3eCircularProgress` | [`src/md3e/circular-progress/CircularProgress.vue`](../../../src/md3e/circular-progress/CircularProgress.vue) | 公开组件，环形进度 |
 
-共享模块（非组件，不对外导出）：[`types.ts`](../../../src/pages/components/progress/types.ts)（`ProgressShape`、`ProgressThickness`、`ProgressDirection`）、[`progress.ts`](../../../src/pages/components/progress/progress.ts)（缓动、线性分段与波浪几何）、[`circular.ts`](../../../src/pages/components/progress/circular.ts)（环形的扇区与端点图层）、[`use-progress-animation.ts`](../../../src/pages/components/progress/use-progress-animation.ts)（定时器与弹簧动画）、[`progress.css`](../../../src/pages/components/progress/progress.css)、[`progress-font.css`](../../../src/pages/components/progress/progress-font.css) 与 [`frames.ts`](../../../src/pages/components/progress/frames.ts)（由脚本生成的矢量字体与采样数据）。
+共享模块（非组件，不对外导出）：[`types.ts`](../../../src/md3e/progress/types.ts)（`ProgressShape`、`ProgressThickness`、`ProgressDirection`）、[`progress.ts`](../../../src/md3e/progress/progress.ts)（缓动、线性分段与波浪几何）、[`circular.ts`](../../../src/md3e/progress/circular.ts)（环形的扇区与端点图层）、[`use-progress-animation.ts`](../../../src/md3e/progress/use-progress-animation.ts)（定时器与弹簧动画）、[`progress.css`](../../../src/md3e/progress/progress.css)、[`progress-font.css`](../../../src/md3e/progress/progress-font.css) 与 [`frames.ts`](../../../src/md3e/progress/frames.ts)（由脚本生成的矢量字体与采样数据）。
 
 ## API
 
@@ -76,7 +76,7 @@ import { Md3eCircularProgress, Md3eLinearProgress } from '../../md3e'
 | `--md3e-circular-progress-size`                     | 组件尺寸（仅环形）         | 由组件根据 `size` 属性或默认尺寸以内联样式设置                                         |
 | `--md3e-progress-height` / `--md3e-progress-stroke` | 组件高度 / 线条粗细        | 由组件以内联样式设置：线性 4 / 8px（直线）或 10 / 14px（波浪容器）；环形按尺寸等比缩放 |
 
-尺寸（[`progress.css`](../../../src/pages/components/progress/progress.css) 与组件源码）：直线线性高度 4 / 8px，波浪线性容器高度 10 / 14px；指示器头部与轨道之间保留 `4 + 线条粗细` px 的间隙；末端停止圆点直径 `min(线条粗细, 4)` px，指示器到达时被逐渐遮住。线性波浪波长为确定进度 40px、循环模式 20px。波浪由离线生成的矢量字体 `'Md3e Progress'`（`progress-font.css` 内嵌 base64 woff2）配合原生 `view` 裁剪绘制，字形按振幅以 0.05 为间隔预生成（21 级）。
+尺寸（[`progress.css`](../../../src/md3e/progress/progress.css) 与组件源码）：直线线性高度 4 / 8px，波浪线性容器高度 10 / 14px；指示器头部与轨道之间保留 `4 + 线条粗细` px 的间隙；末端停止圆点直径 `min(线条粗细, 4)` px，指示器到达时被逐渐遮住。线性波浪波长为确定进度 40px、循环模式 20px。波浪由离线生成的矢量字体 `'Md3e Progress'`（`progress-font.css` 内嵌 base64 woff2）配合原生 `view` 裁剪绘制，字形按振幅以 0.05 为间隔预生成（21 级）。
 
 ### Md3eCircularProgress
 
@@ -224,10 +224,10 @@ import { Md3eCircularProgress, Md3eLinearProgress } from '../../md3e'
 
 - 波浪形状依赖内嵌的矢量字体，`amplitude` 只能以 0.05 为间隔取 21 级，不能连续变化。
 - `reducedMotion` 不会自动读取系统「减少动态效果」偏好，需由调用方传入。
-- **来源与许可**：波浪由参考项目的路径离线生成矢量字体，配合原生 view 裁剪绘制。维护时可用 `node scripts/generate-progress.mjs ../m3exp-web [python路径]` 再生 `frames.ts` 与 `progress-font.css`（脚本存在于 `scripts/`，默认参考目录为仓库同级的 `m3exp-web`）；仅生成脚本需要 Python 的 `fonttools` / `brotli`，小程序运行与常规构建不需要。来源和修改说明见 `src/pages/components/progress/NOTICE` 与 `LICENSE`——**本仓库当前不含这两个文件**；源码文件头保留了原有声明：`progress.ts` 标注「Copyright 2022 The Android Open Source Project / Portions ported to TypeScript by Kyra Labs, Copyright 2026 Kyra Labs / Licensed under the Apache License, Version 2.0」，`circular.ts` 与 `frames.ts` 标注「AndroidX / Kyra Labs, Apache-2.0」。
+- **来源与许可**：波浪由参考项目的路径离线生成矢量字体，配合原生 view 裁剪绘制。维护时可用 `node scripts/generate-progress.mjs ../m3exp-web [python路径]` 再生 `frames.ts` 与 `progress-font.css`（脚本存在于 `scripts/`，默认参考目录为仓库同级的 `m3exp-web`）；仅生成脚本需要 Python 的 `fonttools` / `brotli`，小程序运行与常规构建不需要。来源见 [`NOTICE`](../../../NOTICE) 与 [`licenses/`](../../../licenses/)。源码文件头保留了原有声明：`progress.ts` 标注「Copyright 2022 The Android Open Source Project / Portions ported to TypeScript by Kyra Labs, Copyright 2026 Kyra Labs / Licensed under the Apache License, Version 2.0」，`circular.ts` 与 `frames.ts` 标注「AndroidX / Kyra Labs, Apache-2.0」。
 
 ## 与旧文档的差异
 
 1. 旧文档属性表写 `wave-speed` 默认「每秒一个波长」。源码 `use-progress-animation.ts` 的 `speed()` 对环形组件除以 9：未传入时 `Md3eLinearProgress` 为每秒一个波长，`Md3eCircularProgress` 为每秒 1/9 个波长。
 2. 旧文档写 `reduced-motion` 默认 `false`。源码 `withDefaults` 未设置该属性，未传入时为 `undefined`，按假值处理（行为与 `false` 相同）。同理旧文档写 `width` 默认 `240`，源码未设置默认值，未传入时为 `undefined`，由 CSS 默认值 `240px` 与测量逻辑兜底。
-3. 旧文档称「来源和修改说明见 `src/pages/components/progress/NOTICE` 与 `LICENSE`」，本仓库当前不含这两个文件（见「已知限制」）。
+3. 许可与来源已集中到仓库根目录的 `NOTICE` 与 `licenses/`。

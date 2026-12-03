@@ -3,7 +3,7 @@ family: slider
 title: Slider 滑块
 components:
   - name: Md3eSlider
-    source: src/pages/components/slider/Slider.vue
+    source: src/md3e/slider/Slider.vue
 demo: src/pages/slider/index.vue
 screenshot: docs/images/components/slider.png
 pageContainer: false
@@ -30,9 +30,9 @@ import { Md3eSlider } from '../../md3e'
 
 | 组件         | 源文件                                                                                      | 说明                                                                                                                                                                                                                  |
 | ------------ | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Md3eSlider` | [`src/pages/components/slider/Slider.vue`](../../../src/pages/components/slider/Slider.vue) | 公开组件。源码不在 `src/md3e/` 下，而位于 `src/pages/components/slider/`，与示例页同属 `pages` 分包（见 [`weapp-vite.config.ts`](../../../weapp-vite.config.ts) 的 `subPackages` 配置），但仍从 `src/md3e` 桶文件导出 |
+| `Md3eSlider` | [`src/md3e/slider/Slider.vue`](../../../src/md3e/slider/Slider.vue) | 公开组件，从 `src/md3e` 桶文件导出 |
 
-辅助文件：几何与吸附算法 [`src/pages/components/slider/slider.ts`](../../../src/pages/components/slider/slider.ts)（`sliderSizes`、`sliderScale`、`sliderValue`、`sliderLayout` 等）；类型 [`src/pages/components/slider/types.ts`](../../../src/pages/components/slider/types.ts)（四个类型均已从桶文件导出）；样式 [`src/pages/components/slider/slider.css`](../../../src/pages/components/slider/slider.css)。
+辅助文件：几何与吸附算法 [`src/md3e/slider/slider.ts`](../../../src/md3e/slider/slider.ts)（`sliderSizes`、`sliderScale`、`sliderValue`、`sliderLayout` 等）；类型 [`src/md3e/slider/types.ts`](../../../src/md3e/slider/types.ts)（四个类型均已从桶文件导出）；样式 [`src/md3e/slider/slider.css`](../../../src/md3e/slider/slider.css)。
 
 ## API
 
@@ -76,7 +76,7 @@ import { Md3eSlider } from '../../md3e'
 
 #### CSS 变量与尺寸
 
-样式位于 [`src/pages/components/slider/slider.css`](../../../src/pages/components/slider/slider.css)。
+样式位于 [`src/md3e/slider/slider.css`](../../../src/md3e/slider/slider.css)。
 
 | 变量                           | 作用                                               | 默认值 / 说明                                                                                                                                 |
 | ------------------------------ | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -108,7 +108,7 @@ import { Md3eSlider } from '../../md3e'
 | 数值提示 `.md3e-slider__value-indicator` | 高 `44px`，最小宽 `48px`，内边距 `0 12px`，文字 `14px / 20px` 字重 500，胶囊形；位于手柄外侧 12px（横向在上，纵向在左）                                           |
 | 禁用配色                                 | 轨道与刻度点为 `--md3e-color-on-surface` 不透明度 0.12；激活轨道、停靠点、未激活刻度点 0.38；手柄底色 `--md3e-color-surface`，内部 0.38；图标 0.38，激活图标 0.12 |
 
-**设计出处与许可**：`slider.ts` 文件头注明 Copyright 2022 The Android Open Source Project；部分由 Kyra Labs 移植为 TypeScript，Copyright 2026 Kyra Labs；采用 Apache License, Version 2.0，并指向 `LICENSE` 与 `NOTICE` 文件。本仓库当前不含这两个文件（仅有与滑块无关的 `src/pages/components/loading-indicator/NOTICE`）。几何遵循 `m3exp-web` 的 `m3e-motion/slider.ts` 与 `slider-defaults.css`（Compose Material3 `@19991f2c`），并针对小程序改写：使用百分比 + 像素偏移代替 CSS 容器单位与 `round()`，使轨道可以在小程序中随尺寸变化。
+**设计出处与许可**：`slider.ts` 文件头注明 Copyright 2022 The Android Open Source Project；部分由 Kyra Labs 移植为 TypeScript，Copyright 2026 Kyra Labs；采用 Apache License, Version 2.0，并指向 `LICENSE` 与 `NOTICE` 文件。Apache-2.0 许可和上游声明见 [`licenses/`](../../../licenses/)。几何遵循 `m3exp-web` 的 `m3e-motion/slider.ts` 与 `slider-defaults.css`（Compose Material3 `@19991f2c`），并针对小程序改写：使用百分比 + 像素偏移代替 CSS 容器单位与 `round()`，使轨道可以在小程序中随尺寸变化。
 
 ## 行为与约束
 
@@ -299,7 +299,7 @@ const disabled = ref(false)
 
 ## 已知限制
 
-- 源码位于 `src/pages/components/slider/`，请从 `src/md3e` 桶文件导入 `Md3eSlider`。
+- 源码位于 `src/md3e/slider/`，请从 `src/md3e` 桶文件导入 `Md3eSlider`。
 - `icon` 在 `xs` / `s` 尺寸与 `centered` 变体下不显示。
 - 纵向滑块的数值提示固定显示在手柄左侧，不随 `direction` 改变。
 - 不包含键盘操作与 HTML 表单语义；拖动依赖原生节点查询，页面滚动中按下会重新测量，极快速的点按会在测量返回后才提交数值。

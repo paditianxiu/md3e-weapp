@@ -3,9 +3,9 @@ family: pull-to-refresh
 title: PullToRefresh 下拉刷新
 components:
   - name: Md3ePullToRefresh
-    source: src/pages/components/pull-to-refresh/PullToRefresh.vue
+    source: src/md3e/pull-to-refresh/PullToRefresh.vue
   - name: PullToRefreshDemo
-    source: src/pages/components/pull-to-refresh/PullToRefreshDemo.vue
+    source: src/pages/pull-to-refresh/PullToRefreshDemo.vue
     internal: true
 demo: src/pages/pull-to-refresh/index.vue
 screenshot: docs/images/components/pull-to-refresh.png
@@ -33,10 +33,10 @@ import { Md3ePullToRefresh } from '../../md3e'
 
 | 组件                | 源文件                                                                                                                              | 说明                                                                                                                                                                                                                            |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Md3ePullToRefresh` | [`src/pages/components/pull-to-refresh/PullToRefresh.vue`](../../../src/pages/components/pull-to-refresh/PullToRefresh.vue)         | 公开组件。类型在 [`types.ts`](../../../src/pages/components/pull-to-refresh/types.ts)，样式在 [`pull-to-refresh.css`](../../../src/pages/components/pull-to-refresh/pull-to-refresh.css)；形变指示器复用 `Md3eLoadingIndicator` |
-| `PullToRefreshDemo` | [`src/pages/components/pull-to-refresh/PullToRefreshDemo.vue`](../../../src/pages/components/pull-to-refresh/PullToRefreshDemo.vue) | 内部实现组件，不对外导出。示例页私有的演示包装：内置一列条目、模拟 850ms 的刷新请求与「刷新」按钮                                                                                                                               |
+| `Md3ePullToRefresh` | [`src/md3e/pull-to-refresh/PullToRefresh.vue`](../../../src/md3e/pull-to-refresh/PullToRefresh.vue)         | 公开组件。类型在 [`types.ts`](../../../src/md3e/pull-to-refresh/types.ts)，样式在 [`pull-to-refresh.css`](../../../src/md3e/pull-to-refresh/pull-to-refresh.css)；形变指示器复用 `Md3eLoadingIndicator` |
+| `PullToRefreshDemo` | [`src/pages/pull-to-refresh/PullToRefreshDemo.vue`](../../../src/pages/pull-to-refresh/PullToRefreshDemo.vue) | 内部实现组件，不对外导出。示例页私有的演示包装：内置一列条目、模拟 850ms 的刷新请求与「刷新」按钮                                                                                                                               |
 
-两个组件的源码位于 `src/pages/components/`，随示例页所在的 `pages` 分包打包；`Md3ePullToRefresh` 对外从桶文件 [`src/md3e/index.ts`](../../../src/md3e/index.ts) 导出。
+生产组件 `Md3ePullToRefresh` 从桶文件 [`src/md3e/index.ts`](../../../src/md3e/index.ts) 导出。
 
 ## API
 
@@ -77,7 +77,7 @@ import { Md3ePullToRefresh } from '../../md3e'
 | `--md3e-color-primary-container`      | `loading-indicator` 指示器背景                                                                                          | 浅色 `#eaddff`，深色 `#4f378b` |
 | `--md3e-color-on-primary-container`   | `loading-indicator` 指示器前景；组件同时把它写入 `--md3e-loading-indicator-color`，供内部的 `Md3eLoadingIndicator` 读取 | 浅色 `#21005d`，深色 `#eaddff` |
 
-关键尺寸（来自 [`pull-to-refresh.css`](../../../src/pages/components/pull-to-refresh/pull-to-refresh.css)）：
+关键尺寸（来自 [`pull-to-refresh.css`](../../../src/md3e/pull-to-refresh/pull-to-refresh.css)）：
 
 - 根节点 `position: relative; width: 100%; min-height: 0; overflow: hidden`，高度由 `height` 决定；`scroll-view` 占满整个容器。
 - 指示器层绝对定位覆盖整个容器、`pointer-events: none`，指示器水平居中于顶部。
@@ -128,7 +128,7 @@ import { Md3ePullToRefresh } from '../../md3e'
 
 示例页把列表封装在私有组件 `PullToRefreshDemo` 中。下面按统一约定改为从桶文件导入 `Md3ePullToRefresh`，其余逻辑与示例页一致。
 
-来源：[`src/pages/pull-to-refresh/index.vue`](../../../src/pages/pull-to-refresh/index.vue)、[`PullToRefreshDemo.vue`](../../../src/pages/components/pull-to-refresh/PullToRefreshDemo.vue)
+来源：[`src/pages/pull-to-refresh/index.vue`](../../../src/pages/pull-to-refresh/index.vue)、[`PullToRefreshDemo.vue`](../../../src/pages/pull-to-refresh/PullToRefreshDemo.vue)
 
 ```vue
 <script setup lang="ts">
@@ -285,11 +285,11 @@ function refresh() {
 
 ## 已知限制
 
-- 示例页 `src/pages/pull-to-refresh/index.vue` 及其私有组件 `PullToRefreshDemo.vue` 直接从 `.vue` 与 `types` 路径导入依赖（例如 `'./PullToRefresh.vue'`），没有经过桶文件，这与仓库其他示例页的约定不同。业务代码仍应按本文「导入」一节从 `src/md3e` 导入。
+- 示例页 `src/pages/pull-to-refresh/index.vue` 及其私有组件 `PullToRefreshDemo.vue` 直接从 `.vue` 与 `types` 路径导入依赖（例如 `'../../md3e/pull-to-refresh/PullToRefresh.vue'`），没有经过桶文件，这与仓库其他示例页的约定不同。业务代码仍应按本文「导入」一节从 `src/md3e` 导入。
 - `modelValue` 必填，没有非受控模式；忘记在请求结束时设回 `false` 会让指示器一直停留。
 - 组件是固定高度的局部滚动区域，不能替代页面级的下拉刷新（`onPullDownRefresh`）。
 - `threshold` 只影响触发距离，指示器行程被限制在 58–96px 之间。
 
 ## 与旧文档的差异
 
-1. 旧文档「推荐写法」一节写「示例页统一从 `src/md3e` 导入组件」。源码中 PullToRefresh 示例页并不符合：`src/pages/pull-to-refresh/index.vue` 直接从 `../components/pull-to-refresh/types`、`../../md3e/switch/Switch.vue` 与 `../components/pull-to-refresh/PullToRefreshDemo.vue` 导入，`PullToRefreshDemo.vue` 也直接从 `./PullToRefresh.vue`、`../../../md3e/button/Button.vue` 导入。对使用方没有影响，`Md3ePullToRefresh` 仍从桶文件导出。
+1. 旧文档「推荐写法」一节写「示例页统一从 `src/md3e` 导入组件」。源码中 PullToRefresh 示例页并不符合：`src/pages/pull-to-refresh/index.vue` 直接从 `../../md3e/pull-to-refresh/types`、`../../md3e/switch/Switch.vue` 与 `./PullToRefreshDemo.vue` 导入，`PullToRefreshDemo.vue` 也直接从 `../../md3e/pull-to-refresh/PullToRefresh.vue`、`../../md3e/button/Button.vue` 导入。对使用方没有影响，`Md3ePullToRefresh` 仍从桶文件导出。

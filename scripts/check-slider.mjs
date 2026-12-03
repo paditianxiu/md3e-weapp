@@ -31,7 +31,7 @@ function load(file) {
 }
 
 const output = resolve(argv[2] ?? 'dist')
-load(resolve(output, 'pages/components/slider/Slider.js'))
+load(resolve(output, 'md3e/slider/Slider.js'))
 const sliderDefinition = native
 assert.equal(native.properties.modelValue.value, null)
 assert.equal(native.properties.defaultValue.value, null)
@@ -349,7 +349,7 @@ for (const rect of [null, { ...track, width: 0 }, { ...track, width: Infinity }]
   console.log('PASS vertical/RTL coordinates, five sizes, icon placement, centered variant and dense scales')
 }
 
-const template = readFileSync(resolve(output, 'pages/components/slider/Slider.wxml'), 'utf8')
+const template = readFileSync(resolve(output, 'md3e/slider/Slider.wxml'), 'utf8')
 assert.match(template, /aria-role="slider"/)
 assert.match(template, /aria-valuenow="\{\{value\}\}"/)
 assert.match(template, /catchtouchmove=/)

@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { PullToRefreshIndicator } from '../components/pull-to-refresh/types'
+import type { PullToRefreshIndicator } from '../../md3e/pull-to-refresh/types'
 import { computed, ref } from 'wevu'
 import Md3eSwitch from '../../md3e/switch/Switch.vue'
-import PullToRefreshDemo from '../components/pull-to-refresh/PullToRefreshDemo.vue'
+import PullToRefreshDemo from './PullToRefreshDemo.vue'
 
 definePageJson({ navigationBarTitleText: 'PullToRefresh' })
 

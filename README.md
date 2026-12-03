@@ -36,7 +36,7 @@ md3e-weapp 将 Material 3 Expressive 的视觉语言带到微信小程序：完�
 - **内置完整图标字体**：4,301 个 Material Symbols Rounded 名称离线可用，支持 `fill` 切换填充。
 - **一致的 `v-model` 约定**：受控 / 非受控用法、事件顺序、禁用与只读语义在全库保持一致。
 - **无障碍优先**：交互组件提供 `aria-label`、`aria-role` 与状态属性，触控区域不小于 48px。
-- **体积可控**：体积较大的组件随示例页分包打包，主包保持在微信体积限制之内。
+- **体积可控**：示例页和首页画廊使用 `pages` 分包，微信构建输出各包体积。
 
 ## <img src="docs/images/icons/shape-Cookie12Sided.svg" height="22" alt=""> 组件总览
 
@@ -303,10 +303,10 @@ pnpm open             # 打开微信开发者工具（导入根目录的 project
 
 ### 在项目中使用组件
 
-本仓库尚未发布为 npm 包，以源码方式引入：
+npm 接入请见 [包说明](npm/README.md)，维护者发布和 OIDC 配置见 [发布指南](docs/releasing.md)。也可直接复制源码。
 
 1. 你的项目需要基于 `weapp-vite` + `wevu`（Vue 单文件组件写法）。
-2. 将 [`src/md3e/`](src/md3e/) 复制到你的 `src/` 下。若需要随示例页分包的组件（Slider、Progress、LoadingIndicator、Menu、SplitButton、Carousel、PullToRefresh、DatePicker、TimePicker、AlertDialog、FullScreenDialog、NavigationRail 系列、ShortNavigationBar），同时复制 [`src/pages/components/`](src/pages/components/) 中对应的目录，并保持 [`src/md3e/index.ts`](src/md3e/index.ts) 中的相对路径成立。
+2. 将完整的 [`src/md3e/`](src/md3e/) 复制到你的 `src/` 下。
 3. 在应用入口引入主题。
 
 ```vue
@@ -1021,7 +1021,7 @@ md3e-weapp/
 │   ├── home/index.vue           # 首页：组件画廊、组件列表、底部导航
 │   ├── md3e/                    # 组件库（主包）：index.ts 为唯一出口，theme.css 为设计 token
 │   ├── pages/<family>/          # 每个组件族一个示例页（分包）
-│   └── pages/components/        # 随示例页分包打包的组件与首页画廊
+│   └── pages/components/gallery/ # 首页画廊（分包）
 ├── scripts/                     # 校验、截图与字体生成脚本
 ├── docs/
 │   ├── ai/                      # AI 文档体系：组件索引、约定、每个组件族的完整 API
@@ -1096,6 +1096,6 @@ md3e-weapp/
 ## <img src="docs/images/icons/shape-Heart.svg" height="22" alt=""> 致谢与许可
 
 - 设计、尺寸与运动参考 `m3exp-web`（Kyra Labs / AndroidX Compose Material3，Apache-2.0）。
-- 图标字体为 Material Symbols Rounded 的子集（Google，Apache-2.0）。Progress 与 LoadingIndicator 的矢量字体由参考项目的路径离线生成，来源见 `src/pages/components/loading-indicator/NOTICE`。
+- 图标字体为 Material Symbols Rounded 的子集（Google，Apache-2.0）。Progress 与 LoadingIndicator 的矢量字体由参考项目的路径离线生成，来源见 `src/md3e/loading-indicator/NOTICE`。
 - README 头图、按钮与章节标题中的形状来自 Material 3 Expressive 的 Material Shapes，轮廓数据经由 [starSchedule](https://github.com/lightStarrr/starSchedule) 导出（Apache-2.0），由 `node scripts/generate-readme-icons.mjs` 按本项目主题色生成。
-- 本仓库 `package.json` 声明的许可证为 MIT。
+- 原创代码采用 MIT。第三方 Apache-2.0 内容的来源见 [NOTICE](NOTICE)。

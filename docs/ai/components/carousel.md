@@ -3,9 +3,9 @@ family: carousel
 title: Carousel 轮播
 components:
   - name: Md3eCarousel
-    source: src/pages/components/carousel/Carousel.vue
+    source: src/md3e/carousel/Carousel.vue
   - name: Md3eCarouselItem
-    source: src/pages/components/carousel/CarouselItem.vue
+    source: src/md3e/carousel/CarouselItem.vue
 demo: src/pages/carousel/index.vue
 screenshot: docs/images/components/carousel.png
 pageContainer: false
@@ -32,10 +32,10 @@ import { Md3eCarousel, Md3eCarouselItem } from '../../md3e'
 
 | 组件               | 源文件                                                                                                      | 说明                                                                                                                                                                                                                                                                                                                                               |
 | ------------------ | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Md3eCarousel`     | [`src/pages/components/carousel/Carousel.vue`](../../../src/pages/components/carousel/Carousel.vue)         | 公开组件，轮播容器。泛型组件（`generic="T extends CarouselEntry"`）；样式在 [`carousel.css`](../../../src/pages/components/carousel/carousel.css)，多卡布局逻辑在 [`use-multi-browse.ts`](../../../src/pages/components/carousel/use-multi-browse.ts) 与 [`multi-browse-layout.ts`](../../../src/pages/components/carousel/multi-browse-layout.ts) |
-| `Md3eCarouselItem` | [`src/pages/components/carousel/CarouselItem.vue`](../../../src/pages/components/carousel/CarouselItem.vue) | 公开组件，卡片容器。样式在 [`carousel-item.css`](../../../src/pages/components/carousel/carousel-item.css)                                                                                                                                                                                                                                         |
+| `Md3eCarousel`     | [`src/md3e/carousel/Carousel.vue`](../../../src/md3e/carousel/Carousel.vue)         | 公开组件，轮播容器。泛型组件（`generic="T extends CarouselEntry"`）；样式在 [`carousel.css`](../../../src/md3e/carousel/carousel.css)，多卡布局逻辑在 [`use-multi-browse.ts`](../../../src/md3e/carousel/use-multi-browse.ts) 与 [`multi-browse-layout.ts`](../../../src/md3e/carousel/multi-browse-layout.ts) |
+| `Md3eCarouselItem` | [`src/md3e/carousel/CarouselItem.vue`](../../../src/md3e/carousel/CarouselItem.vue) | 公开组件，卡片容器。样式在 [`carousel-item.css`](../../../src/md3e/carousel/carousel-item.css)                                                                                                                                                                                                                                         |
 
-两个组件的源码位于 `src/pages/components/`，随示例页所在的 `pages` 分包打包；对外仍从桶文件 [`src/md3e/index.ts`](../../../src/md3e/index.ts) 导出。类型 `CarouselEntry`、`CarouselLayout` 定义在 [`types.ts`](../../../src/pages/components/carousel/types.ts)。
+两个组件从桶文件 [`src/md3e/index.ts`](../../../src/md3e/index.ts) 导出。类型 `CarouselEntry`、`CarouselLayout` 定义在 [`types.ts`](../../../src/md3e/carousel/types.ts)。
 
 ## API
 
@@ -79,7 +79,7 @@ import { Md3eCarousel, Md3eCarouselItem } from '../../md3e'
 
 由于是内联样式，放在 `Md3eCarousel` 内时无法从祖先容器覆盖这四个变量。
 
-关键尺寸（来自 [`carousel.css`](../../../src/pages/components/carousel/carousel.css)）：根节点 `min-width: 0`，视口 `display: block; width: 100%`；`centered-hero` 的每页左右各留 `gap / 2`；`multi-browse` 视口 `overflow: hidden; touch-action: pan-y`，卡片容器为绝对定位并带圆角裁切。
+关键尺寸（来自 [`carousel.css`](../../../src/md3e/carousel/carousel.css)）：根节点 `min-width: 0`，视口 `display: block; width: 100%`；`centered-hero` 的每页左右各留 `gap / 2`；`multi-browse` 视口 `overflow: hidden; touch-action: pan-y`，卡片容器为绝对定位并带圆角裁切。
 
 ### Md3eCarouselItem
 
@@ -114,7 +114,7 @@ import { Md3eCarousel, Md3eCarouselItem } from '../../md3e'
 
 单独使用 `Md3eCarouselItem`（不在 `Md3eCarousel` 内）时，可在其祖先容器上设置 `--md3e-carousel-height` 与 `--md3e-carousel-item-radius`；组件自身的规则只读取、不声明这两个变量。
 
-关键尺寸（来自 [`carousel-item.css`](../../../src/pages/components/carousel/carousel-item.css)）：`position: relative; overflow: hidden`；正文 `z-index: 0`，整卡按钮 `z-index: 1`；按压状态层为 `on-surface` 色、透明度 0.1，过渡 180ms `cubic-bezier(0.2, 0, 0, 1)`，按下时缩短为 60ms。
+关键尺寸（来自 [`carousel-item.css`](../../../src/md3e/carousel/carousel-item.css)）：`position: relative; overflow: hidden`；正文 `z-index: 0`，整卡按钮 `z-index: 1`；按压状态层为 `on-surface` 色、透明度 0.1，过渡 180ms `cubic-bezier(0.2, 0, 0, 1)`，按下时缩短为 60ms。
 
 ## 行为与约束
 

@@ -38,11 +38,11 @@ function load(file) {
 }
 const paths = {
   Base: 'md3e/navigation/NavigationBarBase',
-  Short: 'pages/components/short-navigation-bar/ShortNavigationBar',
+  Short: 'md3e/short-navigation-bar/ShortNavigationBar',
   Legacy: 'md3e/navigation-bar/NavigationBar',
-  WideRail: 'pages/components/wide-navigation-rail/WideNavigationRail',
-  LegacyRail: 'pages/components/navigation-rail/NavigationRail',
-  ModalRail: 'pages/components/modal-wide-navigation-rail/ModalWideNavigationRail',
+  WideRail: 'md3e/wide-navigation-rail/WideNavigationRail',
+  LegacyRail: 'md3e/navigation-rail/NavigationRail',
+  ModalRail: 'md3e/modal-wide-navigation-rail/ModalWideNavigationRail',
   Demo: 'pages/navigation-bar/index',
   RailDemo: 'pages/navigation-rail/index',
 }

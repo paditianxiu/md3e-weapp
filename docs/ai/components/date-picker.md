@@ -3,9 +3,9 @@ family: date-picker
 title: DatePicker 日期选择器
 components:
   - name: Md3eDatePicker
-    source: src/pages/components/date-picker/DatePicker.vue
+    source: src/md3e/date-picker/DatePicker.vue
   - name: Md3eDatePickerDialog
-    source: src/pages/components/date-picker/DatePickerDialog.vue
+    source: src/md3e/date-picker/DatePickerDialog.vue
 demo: src/pages/date-picker/index.vue
 screenshot: docs/images/components/date-picker.png
 pageContainer: true
@@ -32,10 +32,10 @@ import { Md3eDatePicker, Md3eDatePickerDialog } from '../../md3e'
 
 | 组件                   | 源文件                                                                                                                    | 说明                                              |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| `Md3eDatePicker`       | [`src/pages/components/date-picker/DatePicker.vue`](../../../src/pages/components/date-picker/DatePicker.vue)             | 公开组件，内嵌日期选择器                          |
-| `Md3eDatePickerDialog` | [`src/pages/components/date-picker/DatePickerDialog.vue`](../../../src/pages/components/date-picker/DatePickerDialog.vue) | 公开组件，日期选择对话框，使用 `<page-container>` |
+| `Md3eDatePicker`       | [`src/md3e/date-picker/DatePicker.vue`](../../../src/md3e/date-picker/DatePicker.vue)             | 公开组件，内嵌日期选择器                          |
+| `Md3eDatePickerDialog` | [`src/md3e/date-picker/DatePickerDialog.vue`](../../../src/md3e/date-picker/DatePickerDialog.vue) | 公开组件，日期选择对话框，使用 `<page-container>` |
 
-辅助模块（非组件，不对外导出）：[`types.ts`](../../../src/pages/components/date-picker/types.ts)（`DatePickerProps`、`DatePickerMode`、`DatePickerDialogDismissReason`）、[`date.ts`](../../../src/pages/components/date-picker/date.ts)（日期解析、默认范围与校验文案）、[`date-picker.css`](../../../src/pages/components/date-picker/date-picker.css)（选择器样式）。对话框复用 [`src/md3e/dialog/dialog.css`](../../../src/md3e/dialog/dialog.css) 与 [`src/md3e/dialog/types.ts`](../../../src/md3e/dialog/types.ts) 中的 `DialogStateProps`。
+辅助模块（非组件，不对外导出）：[`types.ts`](../../../src/md3e/date-picker/types.ts)（`DatePickerProps`、`DatePickerMode`、`DatePickerDialogDismissReason`）、[`date.ts`](../../../src/md3e/date-picker/date.ts)（日期解析、默认范围与校验文案）、[`date-picker.css`](../../../src/md3e/date-picker/date-picker.css)（选择器样式）。对话框复用 [`src/md3e/dialog/dialog.css`](../../../src/md3e/dialog/dialog.css) 与 [`src/md3e/dialog/types.ts`](../../../src/md3e/dialog/types.ts) 中的 `DialogStateProps`。
 
 ## API
 
@@ -83,7 +83,7 @@ import { Md3eDatePicker, Md3eDatePickerDialog } from '../../md3e'
 | `--md3e-color-primary` / `--md3e-color-on-primary`                         | 选中日期与选中年份的背景 / 前景；今天日期的描边与文字 | 取自主题 token |
 | `--md3e-color-secondary-container` / `--md3e-color-on-secondary-container` | 日期、年份的按压态（`hover-class`）                   | 取自主题 token |
 
-尺寸（[`date-picker.css`](../../../src/pages/components/date-picker/date-picker.css)）：容器 `max-width: 360px`、圆角 28px；头部最小高度 120px，内边距 `16px 12px 12px 24px`；标题 14/20px；大标题 28/36px；月份导航最小高度 52px；星期行高 40px；日期网格固定 7 列 × 6 行（42 个单元格），单元格 44px，日期胶囊最大 40×40px、16px 字号；年份列表为 `scroll-view`，高 304px，3 列网格、间距 8px，年份项高 36px、14px 字号；禁用日期透明度 0.38。
+尺寸（[`date-picker.css`](../../../src/md3e/date-picker/date-picker.css)）：容器 `max-width: 360px`、圆角 28px；头部最小高度 120px，内边距 `16px 12px 12px 24px`；标题 14/20px；大标题 28/36px；月份导航最小高度 52px；星期行高 40px；日期网格固定 7 列 × 6 行（42 个单元格），单元格 44px，日期胶囊最大 40×40px、16px 字号；年份列表为 `scroll-view`，高 304px，3 列网格、间距 8px，年份项高 36px、14px 字号；禁用日期透明度 0.38。
 
 ### Md3eDatePickerDialog
 

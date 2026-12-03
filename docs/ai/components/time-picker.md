@@ -3,13 +3,13 @@ family: time-picker
 title: TimePicker 时间选择器
 components:
   - name: Md3eTimePicker
-    source: src/pages/components/time-picker/TimePicker.vue
+    source: src/md3e/time-picker/TimePicker.vue
   - name: Md3eTimeInput
-    source: src/pages/components/time-picker/TimeInput.vue
+    source: src/md3e/time-picker/TimeInput.vue
   - name: Md3eTimePickerDialog
-    source: src/pages/components/time-picker/TimePickerDialog.vue
+    source: src/md3e/time-picker/TimePickerDialog.vue
   - name: Md3eTimePeriod
-    source: src/pages/components/time-picker/TimePeriod.vue
+    source: src/md3e/time-picker/TimePeriod.vue
     internal: true
 demo: src/pages/time-picker/index.vue
 screenshot: docs/images/components/time-picker.png
@@ -37,12 +37,12 @@ import { Md3eTimeInput, Md3eTimePicker, Md3eTimePickerDialog } from '../../md3e'
 
 | 组件                   | 源文件                                                                                                                    | 说明                                                   |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `Md3eTimePicker`       | [`src/pages/components/time-picker/TimePicker.vue`](../../../src/pages/components/time-picker/TimePicker.vue)             | 公开组件，时钟拨盘选择器                               |
-| `Md3eTimeInput`        | [`src/pages/components/time-picker/TimeInput.vue`](../../../src/pages/components/time-picker/TimeInput.vue)               | 公开组件，小时 / 分钟文本输入                          |
-| `Md3eTimePickerDialog` | [`src/pages/components/time-picker/TimePickerDialog.vue`](../../../src/pages/components/time-picker/TimePickerDialog.vue) | 公开组件，时间选择对话框，使用 `<page-container>`      |
-| `Md3eTimePeriod`       | [`src/pages/components/time-picker/TimePeriod.vue`](../../../src/pages/components/time-picker/TimePeriod.vue)             | 内部实现组件（12 小时制的上午 / 下午切换），不对外导出 |
+| `Md3eTimePicker`       | [`src/md3e/time-picker/TimePicker.vue`](../../../src/md3e/time-picker/TimePicker.vue)             | 公开组件，时钟拨盘选择器                               |
+| `Md3eTimeInput`        | [`src/md3e/time-picker/TimeInput.vue`](../../../src/md3e/time-picker/TimeInput.vue)               | 公开组件，小时 / 分钟文本输入                          |
+| `Md3eTimePickerDialog` | [`src/md3e/time-picker/TimePickerDialog.vue`](../../../src/md3e/time-picker/TimePickerDialog.vue) | 公开组件，时间选择对话框，使用 `<page-container>`      |
+| `Md3eTimePeriod`       | [`src/md3e/time-picker/TimePeriod.vue`](../../../src/md3e/time-picker/TimePeriod.vue)             | 内部实现组件（12 小时制的上午 / 下午切换），不对外导出 |
 
-辅助模块（非组件，不对外导出）：[`types.ts`](../../../src/pages/components/time-picker/types.ts)（`TimeControlProps`、`TimePickerMode`、`TimePickerDialogDismissReason`、`TimePeriodValue`、`TimePickerField`）、[`time.ts`](../../../src/pages/components/time-picker/time.ts)（解析、格式化与拨盘几何）、[`use-time-value.ts`](../../../src/pages/components/time-picker/use-time-value.ts)（受控 / 非受控值与发布逻辑）、[`time-control.css`](../../../src/pages/components/time-picker/time-control.css)、[`time-picker.css`](../../../src/pages/components/time-picker/time-picker.css)。对话框复用 [`src/md3e/dialog/dialog.css`](../../../src/md3e/dialog/dialog.css) 与 [`src/md3e/dialog/types.ts`](../../../src/md3e/dialog/types.ts) 中的 `DialogStateProps`。
+辅助模块（非组件，不对外导出）：[`types.ts`](../../../src/md3e/time-picker/types.ts)（`TimeControlProps`、`TimePickerMode`、`TimePickerDialogDismissReason`、`TimePeriodValue`、`TimePickerField`）、[`time.ts`](../../../src/md3e/time-picker/time.ts)（解析、格式化与拨盘几何）、[`use-time-value.ts`](../../../src/md3e/time-picker/use-time-value.ts)（受控 / 非受控值与发布逻辑）、[`time-control.css`](../../../src/md3e/time-picker/time-control.css)、[`time-picker.css`](../../../src/md3e/time-picker/time-picker.css)。对话框复用 [`src/md3e/dialog/dialog.css`](../../../src/md3e/dialog/dialog.css) 与 [`src/md3e/dialog/types.ts`](../../../src/md3e/dialog/types.ts) 中的 `DialogStateProps`。
 
 ## API
 
@@ -84,7 +84,7 @@ import { Md3eTimeInput, Md3eTimePicker, Md3eTimePickerDialog } from '../../md3e'
 | `--md3e-color-on-primary`                                              | 选中刻度文字、手柄上的分钟圆点          | 取自主题 token |
 | `--md3e-color-on-surface-variant`                                      | 24 小时制内圈刻度文字                   | 取自主题 token |
 
-尺寸（[`time-control.css`](../../../src/pages/components/time-picker/time-control.css)、[`time-picker.css`](../../../src/pages/components/time-picker/time-picker.css)）：容器 `max-width: 328px`、内边距 16px、圆角 28px，禁用时整体透明度 0.38；数字框高 80px、字号 48px、2px 透明边框、圆角 8px；冒号宽 20px、字号 42px；拨盘为正方形，`max-width: 256px`，上边距 20px；外圈半径 `101 / 256`、内圈半径 `69 / 256`；指针宽 2px，手柄 44px，中心圆点 8px，非整 5 分钟时的圆点 6px；刻度占拨盘 13% × 12%，外圈字号 16px、内圈 13px；指针高度与旋转的过渡为 160ms ease-out，拖动中与系统「减少动态效果」下取消过渡。
+尺寸（[`time-control.css`](../../../src/md3e/time-picker/time-control.css)、[`time-picker.css`](../../../src/md3e/time-picker/time-picker.css)）：容器 `max-width: 328px`、内边距 16px、圆角 28px，禁用时整体透明度 0.38；数字框高 80px、字号 48px、2px 透明边框、圆角 8px；冒号宽 20px、字号 42px；拨盘为正方形，`max-width: 256px`，上边距 20px；外圈半径 `101 / 256`、内圈半径 `69 / 256`；指针宽 2px，手柄 44px，中心圆点 8px，非整 5 分钟时的圆点 6px；刻度占拨盘 13% × 12%，外圈字号 16px、内圈 13px；指针高度与旋转的过渡为 160ms ease-out，拖动中与系统「减少动态效果」下取消过渡。
 
 ### Md3eTimeInput
 

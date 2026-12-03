@@ -21,13 +21,13 @@ md3e-weapp/
 ├── src/
 │   ├── app.vue                 # 应用入口：defineAppJson + 全局样式（引入 md3e/theme.css）
 │   ├── home/index.vue          # 首页（主包）：组件画廊、组件列表、底部导航
-│   ├── md3e/                   # 基础组件库（主包）
+│   ├── md3e/                   # 完整组件库（主包）
 │   │   ├── index.ts            # 桶文件：全部公开组件与类型的唯一出口
 │   │   ├── theme.css           # 设计 token（CSS 变量）
 │   │   └── <family>/           # 每个组件族一个目录
 │   ├── pages/
 │   │   ├── <family>/index.vue  # 示例页（分包 pages），每个组件族一页
-│   │   └── components/<family>/ # 仅随示例页分包打包的组件（选择器、进度、菜单、各类弹层等）
+│   │   └── components/gallery/ # 首页画廊（分包 pages）
 │   ├── layouts/                # 布局示例（default.vue、admin.vue）
 │   └── styles/component-demo.css # 示例页公共样式
 ├── scripts/                    # 针对构建产物的校验脚本、字体生成脚本
@@ -46,9 +46,8 @@ md3e-weapp/
 
 ### 组件放在哪里
 
-- 体积小、被首页或多数页面用到的组件放在 `src/md3e/<family>/`，进入主包。
-- 体积较大或只被示例页使用的组件（Slider、Progress、LoadingIndicator、Menu、SplitButton、Carousel、PullToRefresh、DatePicker、TimePicker、AlertDialog、FullScreenDialog、NavigationRail 系列、ShortNavigationBar）放在 `src/pages/components/<family>/`，随 `pages` 分包打包，以控制微信主包体积。
-- 两类组件**都**从 `src/md3e/index.ts` 导出，调用方不感知差异。
+- 组件库源码和内部依赖统一放在 `src/md3e/<family>/`，公开组件和类型从 `src/md3e/index.ts` 导出。
+- `src/pages/` 存放示例页及演示专用组件。示例页与首页画廊随 `pages` 分包打包，组件库随主包打包。
 
 ## 3. 组件编写规范
 
@@ -246,13 +245,13 @@ pnpm build && node scripts/check-radio.mjs dist
 | 文件                                                                             | 生成方式                                                                                                                                                                                           |
 | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/md3e/icon/glyphs.ts`、`icon-font.css`                                       | `scripts/generate-icon-font.py`，从参考项目 `m3exp-web` 的 `packages/m3e-tokens/fonts` 生成；为更多名称开放 `weight` / `grade` / `optical-size` 轴时，把名称加入脚本的 `VARIABLE_NAMES` 后重新生成 |
-| `src/pages/components/progress/frames.ts`、`progress-font.css`                   | `node scripts/generate-progress.mjs ../m3exp-web [python路径]`（辅助脚本 `progress-font.py`）                                                                                                      |
-| `src/pages/components/loading-indicator/frames.ts`、`loading-indicator-font.css` | `node scripts/generate-loading-indicator.mjs ../m3exp-web [python路径]`（辅助脚本 `loading-indicator-font.py`）                                                                                    |
+| `src/md3e/progress/frames.ts`、`progress-font.css`                   | `node scripts/generate-progress.mjs ../m3exp-web [python路径]`（辅助脚本 `progress-font.py`）                                                                                                      |
+| `src/md3e/loading-indicator/frames.ts`、`loading-indicator-font.css` | `node scripts/generate-loading-indicator.mjs ../m3exp-web [python路径]`（辅助脚本 `loading-indicator-font.py`）                                                                                    |
 | `docs/images/icons/*.svg`                                                        | `node scripts/generate-readme-icons.mjs`，配色取自 `src/md3e/theme.css`，形状数据在 `scripts/readme-shapes.mjs`                                                                                    |
 | `.weapp-vite/**`                                                                 | `weapp-vite prepare`（`pnpm install` 的 postinstall 会自动执行）                                                                                                                                   |
 
 - 字体生成脚本依赖参考项目 `m3exp-web` 位于仓库同级目录，且本机 Python 安装了 `fonttools` 与 `brotli`。只有维护这些字体时才需要；小程序运行与常规构建不依赖它们。
-- `src/pages/components/loading-indicator/NOTICE` 记录了矢量字体的来源与许可。
+- `src/md3e/loading-indicator/NOTICE` 记录了矢量字体的来源与许可。
 
 ## 8. 文档维护
 

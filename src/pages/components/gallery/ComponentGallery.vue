@@ -62,7 +62,7 @@ import {
   Md3eTopAppBar,
   Md3eWideNavigationRail,
 } from '../../../md3e'
-import PullToRefreshDemo from '../pull-to-refresh/PullToRefreshDemo.vue'
+import PullToRefreshDemo from '../../pull-to-refresh/PullToRefreshDemo.vue'
 
 defineComponentJson({ component: true })
 

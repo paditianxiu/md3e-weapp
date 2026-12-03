@@ -3,7 +3,7 @@ family: full-screen-dialog
 title: FullScreenDialog 全屏对话框
 components:
   - name: Md3eFullScreenDialog
-    source: src/pages/components/full-screen-dialog/FullScreenDialog.vue
+    source: src/md3e/full-screen-dialog/FullScreenDialog.vue
 demo: src/pages/full-screen-dialog/index.vue
 screenshot: docs/images/components/full-screen-dialog.png
 pageContainer: true
@@ -30,7 +30,7 @@ import { Md3eFullScreenDialog } from '../../md3e'
 
 | 组件                   | 源文件                                                                                                                                  | 说明                                                                                                                                                                                                                                                                          |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Md3eFullScreenDialog` | [`src/pages/components/full-screen-dialog/FullScreenDialog.vue`](../../../src/pages/components/full-screen-dialog/FullScreenDialog.vue) | 公开组件，由 `src/md3e/index.ts` 导出；源码位于 `src/pages/components/` 下，随示例页分包打包。类型见 [`src/md3e/dialog/types.ts`](../../../src/md3e/dialog/types.ts)，样式见 [`src/md3e/dialog/dialog.css`](../../../src/md3e/dialog/dialog.css)（与 `Md3eAlertDialog` 共用） |
+| `Md3eFullScreenDialog` | [`src/md3e/full-screen-dialog/FullScreenDialog.vue`](../../../src/md3e/full-screen-dialog/FullScreenDialog.vue) | 公开组件，由 `src/md3e/index.ts` 导出。类型见 [`src/md3e/dialog/types.ts`](../../../src/md3e/dialog/types.ts)，样式见 [`src/md3e/dialog/dialog.css`](../../../src/md3e/dialog/dialog.css)（与 `Md3eAlertDialog` 共用） |
 
 ## API
 

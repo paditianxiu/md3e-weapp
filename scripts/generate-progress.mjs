@@ -12,7 +12,7 @@ import ts from 'typescript'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const reference = path.resolve(process.argv[2] ?? path.join(root, '../m3exp-web'))
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'md3e-progress-'))
-const output = path.join(root, 'src/pages/components/progress')
+const output = path.join(root, 'src/md3e/progress')
 
 function compileDirectory(source, destination) {
   fs.mkdirSync(destination, { recursive: true })

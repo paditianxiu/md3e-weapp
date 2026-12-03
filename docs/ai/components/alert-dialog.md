@@ -3,7 +3,7 @@ family: alert-dialog
 title: AlertDialog 提示对话框
 components:
   - name: Md3eAlertDialog
-    source: src/pages/components/alert-dialog/AlertDialog.vue
+    source: src/md3e/alert-dialog/AlertDialog.vue
 demo: src/pages/alert-dialog/index.vue
 screenshot: docs/images/components/alert-dialog.png
 pageContainer: true
@@ -30,7 +30,7 @@ import { Md3eAlertDialog } from '../../md3e'
 
 | 组件              | 源文件                                                                                                            | 说明                                                                                                                                                                                                                                                                               |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Md3eAlertDialog` | [`src/pages/components/alert-dialog/AlertDialog.vue`](../../../src/pages/components/alert-dialog/AlertDialog.vue) | 公开组件，由 `src/md3e/index.ts` 导出；源码位于 `src/pages/components/` 下，随示例页分包打包。类型见 [`src/md3e/dialog/types.ts`](../../../src/md3e/dialog/types.ts)，样式见 [`src/md3e/dialog/dialog.css`](../../../src/md3e/dialog/dialog.css)（与 `Md3eFullScreenDialog` 共用） |
+| `Md3eAlertDialog` | [`src/md3e/alert-dialog/AlertDialog.vue`](../../../src/md3e/alert-dialog/AlertDialog.vue) | 公开组件，由 `src/md3e/index.ts` 导出。类型见 [`src/md3e/dialog/types.ts`](../../../src/md3e/dialog/types.ts)，样式见 [`src/md3e/dialog/dialog.css`](../../../src/md3e/dialog/dialog.css)（与 `Md3eFullScreenDialog` 共用） |
 
 ## API
 

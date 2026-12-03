@@ -122,7 +122,7 @@ import { Md3eRadio, Md3eRadioGroup } from '../../md3e'
 | 文字                               | `16px / 24px`，字距 0.5px；与圆环间距 `4px`（`label-position="start"` 时置于起始侧并保持 `4px` 间距） |
 | 禁用                               | 圆环（含圆点）不透明度 0.38，按压层隐藏，按钮背景保持透明                                             |
 
-**设计出处**：尺寸和配色参考 `m3exp-web` 的 `RadioButton.tsx`、`radio-button.css` 及生成 tokens（`radio.css` 文件头注释）；圆点尺寸取自 Compose 的绘制值。本仓库其他组件（如 Menu）的文档与 [`CONVENTIONS.md`](../CONVENTIONS.md) 第 1 节将参考项目 `m3exp-web` 标注为「Kyra Labs / AndroidX Compose Material3，Apache-2.0」。Radio 源码文件本身不含许可证头；该标注提到的 `LICENSE` / `NOTICE` 文件在本仓库当前不存在（仅有与单选按钮无关的 `src/pages/components/loading-indicator/NOTICE`）。
+**设计出处**：尺寸和配色参考 `m3exp-web` 的 `RadioButton.tsx`、`radio-button.css` 及生成 tokens（`radio.css` 文件头注释）；圆点尺寸取自 Compose 的绘制值。本仓库其他组件（如 Menu）的文档与 [`CONVENTIONS.md`](../CONVENTIONS.md) 第 1 节将参考项目 `m3exp-web` 标注为「Kyra Labs / AndroidX Compose Material3，Apache-2.0」。Radio 源码文件本身不含许可证头；仓库的许可和来源见 [`NOTICE`](../../../NOTICE)。
 
 ## 行为与约束
 
@@ -306,4 +306,4 @@ import { Md3eRadio, Md3eRadioGroup } from '../../md3e'
 
 ## 与旧文档的差异
 
-- 旧 README Radio / RadioGroup 一节（第 593–633 行）的 API、事件规则与尺寸数据均与源码一致，本文全部保留。该节第 632 行只写明尺寸和配色参考 `m3exp-web`，未附许可标注；「Kyra Labs / AndroidX Compose Material3，Apache-2.0」的标注沿用本仓库其他组件（如 Menu）与 [`CONVENTIONS.md`](../CONVENTIONS.md) 第 1 节的统一写法。Radio 源码不含许可证头，本仓库当前不含 `LICENSE` / `NOTICE` 文件。
+- 旧 README Radio / RadioGroup 一节（第 593–633 行）的 API、事件规则与尺寸数据均与源码一致，本文全部保留。该节第 632 行只写明尺寸和配色参考 `m3exp-web`，未附许可标注；「Kyra Labs / AndroidX Compose Material3，Apache-2.0」的标注沿用本仓库其他组件（如 Menu）与 [`CONVENTIONS.md`](../CONVENTIONS.md) 第 1 节的统一写法。Radio 源码不含许可证头。

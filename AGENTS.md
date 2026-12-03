@@ -8,7 +8,7 @@
 ## Project Overview
 
 - md3e-weapp 是面向微信小程序的 Material 3 Expressive 组件库，基于 weapp-vite 构建工具链与 wevu（Vue SFC 写法的小程序运行时），并附带一套示例应用（首页画廊 + 每个组件族一个示例页）。
-- 全部公开组件与类型从桶文件 `src/md3e/index.ts` 导出。共 35 个组件族；组件本体分布在 `src/md3e/`（主包）与 `src/pages/components/`（随示例页分包打包），调用方不感知差异。
+- 全部公开组件与类型从桶文件 `src/md3e/index.ts` 导出。共 35 个组件族；组件库源码和内部依赖集中在 `src/md3e/`。
 - 目标运行时是微信小程序（WebView 渲染器 + `glass-easel`），不是浏览器。weapp-vite 的 Web 运行时为实验性，本仓库当前无法直接在其上运行，已知问题见 `docs/ai/web-runtime.md`。
 - 设计与尺寸参考开源项目 `m3exp-web`（Kyra Labs / AndroidX Compose Material3，Apache-2.0），图标为 Material Symbols Rounded（Apache-2.0）。修改组件外观时保持这些出处说明。
 
@@ -25,8 +25,8 @@
 
 - `apps/site/`：VitePress 官网工作区，由仓库根目录的 pnpm 锁文件管理。
 - `src/app.vue`：应用入口（`defineAppJson`、全局样式，引入 `src/md3e/theme.css`）。
-- `src/md3e/`：基础组件库。`index.ts` 是唯一对外出口；`theme.css` 定义 `--md3e-color-*` 设计 token；`icon/` 含生成文件 `glyphs.ts` 与 `icon-font.css`。
-- `src/pages/<family>/index.vue`：示例页，由 `weapp-vite/auto-routes` 按 `pages/*/index` 登记到分包；`src/pages/components/` 存放只随示例页分包打包的组件；`src/pages/components/gallery/` 是首页画廊。
+- `src/md3e/`：完整组件库。`index.ts` 是唯一对外出口；`theme.css` 定义 `--md3e-color-*` 设计 token；`icon/` 含生成文件 `glyphs.ts` 与 `icon-font.css`。
+- `src/pages/<family>/index.vue`：示例页，由 `weapp-vite/auto-routes` 按 `pages/*/index` 登记到分包；`src/pages/components/gallery/` 存放首页画廊，其他示例私有组件就近放在各自的示例页目录。
 - `src/home/index.vue`：首页（主包）。其 `examples` 数组是组件列表的数据源，新增示例页必须在此登记。
 - `src/layouts/`、`src/styles/component-demo.css`：布局示例与示例页公共样式。
 - `scripts/`：针对构建产物的校验脚本 `check-*.mjs`、文档校验 `check-docs.mjs`、截图采集 `capture-docs-screenshots.mjs`、特写裁剪 `crop-component-shots.mjs`（PNG 编解码在 `png.mjs`）、README 图标生成 `generate-readme-icons.mjs`（形状数据在 `readme-shapes.mjs`）、展示横幅合成 `compose-showcase.mjs`、字体生成脚本。
@@ -43,7 +43,7 @@
 - `v-model` 统一约定：`modelValue` 为 `null` 或省略时是非受控模式，`default-value` 仅在挂载时读取；用户操作先发 `update:modelValue`，再发语义事件；外部改值不触发语义事件；数字 `0` 与字符串 `'0'` 视为不同值。
 - 使用 `<page-container>` 的弹层组件（AlertDialog、FullScreenDialog、DatePickerDialog、TimePickerDialog、ModalBottomSheet、SideSheet 模态式、ModalWideNavigationRail、MenuTrigger）每页只能展开一个实例。
 - 新增组件：在 `src/md3e/index.ts` 追加导出 → 新建示例页 → 在 `src/home/index.vue` 的 `examples` 登记 → 按 `docs/ai/_TEMPLATE.md` 新建 `docs/ai/components/<family>.md` → 运行 `node scripts/check-docs.mjs`。
-- 不要手工编辑生成文件：`src/md3e/icon/glyphs.ts`、`icon-font.css`、`src/pages/components/progress/frames.ts`、`progress-font.css`、`src/pages/components/loading-indicator/frames.ts`、`loading-indicator-font.css`、`docs/images/icons/*.svg`、`.weapp-vite/**`。
+- 不要手工编辑生成文件：`src/md3e/icon/glyphs.ts`、`icon-font.css`、`src/md3e/progress/frames.ts`、`progress-font.css`、`src/md3e/loading-indicator/frames.ts`、`loading-indicator-font.css`、`docs/images/icons/*.svg`、`.weapp-vite/**`。
 
 ## Documentation Sync
 

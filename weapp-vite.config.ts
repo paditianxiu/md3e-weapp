@@ -11,7 +11,7 @@ export default defineConfig(() => ({
   weapp: {
     srcRoot: 'src',
     autoRoutes: { include: ['home/**', 'pages/*/index'] },
-    // Keep demo pages and their larger components in the same subpackage.
+    // Keep the demo pages and gallery in the same subpackage.
     subPackages: { pages: {} },
     chunks: {
       // Keep the shared chip helper at the same path in full and incremental builds.

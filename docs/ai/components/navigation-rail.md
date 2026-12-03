@@ -3,11 +3,11 @@ family: navigation-rail
 title: NavigationRail 导航轨道
 components:
   - name: Md3eNavigationRail
-    source: src/pages/components/navigation-rail/NavigationRail.vue
+    source: src/md3e/navigation-rail/NavigationRail.vue
   - name: Md3eWideNavigationRail
-    source: src/pages/components/wide-navigation-rail/WideNavigationRail.vue
+    source: src/md3e/wide-navigation-rail/WideNavigationRail.vue
   - name: Md3eModalWideNavigationRail
-    source: src/pages/components/modal-wide-navigation-rail/ModalWideNavigationRail.vue
+    source: src/md3e/modal-wide-navigation-rail/ModalWideNavigationRail.vue
 demo: src/pages/navigation-rail/index.vue
 screenshot: docs/images/components/navigation-rail.png
 pageContainer: true
@@ -34,11 +34,11 @@ import { Md3eModalWideNavigationRail, Md3eNavigationRail, Md3eWideNavigationRail
 
 | 组件                          | 源文件                                                                                                                                                                | 说明                                            |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `Md3eNavigationRail`          | [`src/pages/components/navigation-rail/NavigationRail.vue`](../../../src/pages/components/navigation-rail/NavigationRail.vue)                                         | 公开组件，固定窄轨道（`variant="rail"`）        |
-| `Md3eWideNavigationRail`      | [`src/pages/components/wide-navigation-rail/WideNavigationRail.vue`](../../../src/pages/components/wide-navigation-rail/WideNavigationRail.vue)                       | 公开组件，可展开宽轨道（`variant="wide-rail"`） |
-| `Md3eModalWideNavigationRail` | [`src/pages/components/modal-wide-navigation-rail/ModalWideNavigationRail.vue`](../../../src/pages/components/modal-wide-navigation-rail/ModalWideNavigationRail.vue) | 公开组件，模态宽轨道，使用 `<page-container>`   |
+| `Md3eNavigationRail`          | [`src/md3e/navigation-rail/NavigationRail.vue`](../../../src/md3e/navigation-rail/NavigationRail.vue)                                         | 公开组件，固定窄轨道（`variant="rail"`）        |
+| `Md3eWideNavigationRail`      | [`src/md3e/wide-navigation-rail/WideNavigationRail.vue`](../../../src/md3e/wide-navigation-rail/WideNavigationRail.vue)                       | 公开组件，可展开宽轨道（`variant="wide-rail"`） |
+| `Md3eModalWideNavigationRail` | [`src/md3e/modal-wide-navigation-rail/ModalWideNavigationRail.vue`](../../../src/md3e/modal-wide-navigation-rail/ModalWideNavigationRail.vue) | 公开组件，模态宽轨道，使用 `<page-container>`   |
 
-三者都基于内部组件 `Md3eNavigationBarBase`（未从 `src/md3e/index.ts` 导出，API 见 [`navigation-bar.md`](./navigation-bar.md)）；共用类型在 [`src/md3e/navigation/types.ts`](../../../src/md3e/navigation/types.ts)，条目样式在 [`navigation-bar.css`](../../../src/md3e/navigation/navigation-bar.css)，轨道布局在 [`navigation-rail.css`](../../../src/md3e/navigation/navigation-rail.css)，模态容器样式在 [`modal-wide-navigation-rail.css`](../../../src/pages/components/modal-wide-navigation-rail/modal-wide-navigation-rail.css)。
+三者都基于内部组件 `Md3eNavigationBarBase`（未从 `src/md3e/index.ts` 导出，API 见 [`navigation-bar.md`](./navigation-bar.md)）；共用类型在 [`src/md3e/navigation/types.ts`](../../../src/md3e/navigation/types.ts)，条目样式在 [`navigation-bar.css`](../../../src/md3e/navigation/navigation-bar.css)，轨道布局在 [`navigation-rail.css`](../../../src/md3e/navigation/navigation-rail.css)，模态容器样式在 [`modal-wide-navigation-rail.css`](../../../src/md3e/modal-wide-navigation-rail/modal-wide-navigation-rail.css)。
 
 设计出处：布局、尺寸、配色参考 `m3exp-web` 的 WideNavigationRail / ModalWideNavigationRail / NavigationRail、`wide-navigation-rail.css`、`navigation-rail.css` 及生成 tokens（Kyra Labs / AndroidX Compose Material3，Apache-2.0）。使用 `surface` 侧栏、`surface-container` 模态表面、16px 模态圆角和 56×32px 纵向胶囊；仅图标条目使用 56px 圆形指示器。展开宽度使用 CSS 弹性缓动，模态使用原生滑入 / 滑出；动画不依赖 Web 的逐帧布局、DOM 焦点或 Popover API。
 
@@ -174,7 +174,7 @@ import { Md3eModalWideNavigationRail, Md3eNavigationRail, Md3eWideNavigationRail
 | `--md3e-color-surface`           | 收起侧栏（占位）背景 | 取自主题 token                                            |
 | `--md3e-color-surface-container` | 模态侧栏表面         | 取自主题 token（`modalSurface`）                          |
 
-尺寸（[`modal-wide-navigation-rail.css`](../../../src/pages/components/modal-wide-navigation-rail/modal-wide-navigation-rail.css)）：根节点 `flex: none; height: 100%`；收起时的占位侧栏宽 96px；模态窗口高 100vh，内部 `scroll-view` 宽 `--md3e-modal-rail-width`、`max-width: calc(100vw - 56px)`、高 100%、圆角 16px；模态侧栏 `min-height: 100vh`、圆角 16px。`page-container` 动画时长 280ms，`position` 为 `left` / `right`，遮罩固定为 `rgba(0, 0, 0, 0.32)`。
+尺寸（[`modal-wide-navigation-rail.css`](../../../src/md3e/modal-wide-navigation-rail/modal-wide-navigation-rail.css)）：根节点 `flex: none; height: 100%`；收起时的占位侧栏宽 96px；模态窗口高 100vh，内部 `scroll-view` 宽 `--md3e-modal-rail-width`、`max-width: calc(100vw - 56px)`、高 100%、圆角 16px；模态侧栏 `min-height: 100vh`、圆角 16px。`page-container` 动画时长 280ms，`position` 为 `left` / `right`，遮罩固定为 `rgba(0, 0, 0, 0.32)`。
 
 ## 行为与约束
 

@@ -3,7 +3,7 @@ family: loading-indicator
 title: LoadingIndicator 加载指示器
 components:
   - name: Md3eLoadingIndicator
-    source: src/pages/components/loading-indicator/LoadingIndicator.vue
+    source: src/md3e/loading-indicator/LoadingIndicator.vue
 demo: src/pages/loading-indicator/index.vue
 screenshot: docs/images/components/loading-indicator.png
 pageContainer: false
@@ -29,9 +29,9 @@ import { Md3eLoadingIndicator } from '../../md3e'
 
 | 组件                   | 源文件                                                                                                                                | 说明                     |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| `Md3eLoadingIndicator` | [`src/pages/components/loading-indicator/LoadingIndicator.vue`](../../../src/pages/components/loading-indicator/LoadingIndicator.vue) | 公开组件，形变加载指示器 |
+| `Md3eLoadingIndicator` | [`src/md3e/loading-indicator/LoadingIndicator.vue`](../../../src/md3e/loading-indicator/LoadingIndicator.vue) | 公开组件，形变加载指示器 |
 
-辅助文件（非组件）：[`loading-indicator.css`](../../../src/pages/components/loading-indicator/loading-indicator.css)、[`loading-indicator-font.css`](../../../src/pages/components/loading-indicator/loading-indicator-font.css) 与 [`frames.ts`](../../../src/pages/components/loading-indicator/frames.ts)（由脚本生成的矢量字体与旋转采样数据）、[`NOTICE`](../../../src/pages/components/loading-indicator/NOTICE)（来源说明）。本组件族没有导出的类型。
+辅助文件（非组件）：[`loading-indicator.css`](../../../src/md3e/loading-indicator/loading-indicator.css)、[`loading-indicator-font.css`](../../../src/md3e/loading-indicator/loading-indicator-font.css) 与 [`frames.ts`](../../../src/md3e/loading-indicator/frames.ts)（由脚本生成的矢量字体与旋转采样数据）、[`NOTICE`](../../../src/md3e/loading-indicator/NOTICE)（来源说明）。本组件族没有导出的类型。
 
 ## API
 
@@ -63,7 +63,7 @@ import { Md3eLoadingIndicator } from '../../md3e'
 | `--md3e-loading-indicator-color`           | 形状颜色                   | 默认 `var(--md3e-color-primary)`；`contained` 时为 `var(--md3e-color-on-primary-container)` |
 | `--md3e-loading-indicator-container-color` | 容器背景（仅 `contained`） | `var(--md3e-color-primary-container)`                                                       |
 
-尺寸（[`loading-indicator.css`](../../../src/pages/components/loading-indicator/loading-indicator.css)）：组件为 `inline-flex`，宽高取自 `--md3e-loading-indicator-size`，圆角 9999px（容器为圆形）；形状由单个 `<text>` 渲染，字体为 `'Md3e Loading Frames'`（`loading-indicator-font.css` 内嵌 base64 woff2），字号等于尺寸，保留参考项目的 38 / 48 图形比例。
+尺寸（[`loading-indicator.css`](../../../src/md3e/loading-indicator/loading-indicator.css)）：组件为 `inline-flex`，宽高取自 `--md3e-loading-indicator-size`，圆角 9999px（容器为圆形）；形状由单个 `<text>` 渲染，字体为 `'Md3e Loading Frames'`（`loading-indicator-font.css` 内嵌 base64 woff2），字号等于尺寸，保留参考项目的 38 / 48 图形比例。
 
 ## 行为与约束
 
@@ -175,9 +175,9 @@ const reducedMotion = ref(false)
 
 - 只提供参考项目的默认形状序列，不能自定义形状或帧率。
 - `reducedMotion` 不会自动读取系统「减少动态效果」偏好，需由调用方传入。
-- **来源与许可**：矢量字体及动画数据可用 `node scripts/generate-loading-indicator.mjs ../m3exp-web [python路径]` 重新生成 `frames.ts` 与 `loading-indicator-font.css`（脚本存在于 `scripts/`，默认参考目录为仓库同级的 `m3exp-web`）；仅该维护脚本需要 Python 的 `fonttools` 和 `brotli`，小程序运行与常规构建不需要它们。来源及许可见 `src/pages/components/loading-indicator/NOTICE` 和 `LICENSE`：`NOTICE` 存在，内容为「Derived from m3exp-web, Copyright 2026 Kyra Labs, Apache License 2.0」，并注明包含 AndroidX Compose Material3 与 AndroidX graphics-shapes 的移植（The Android Open Source Project，Apache License 2.0）；**同目录的 `LICENSE` 本仓库当前不含该文件**。
+- **来源与许可**：矢量字体及动画数据可用 `node scripts/generate-loading-indicator.mjs ../m3exp-web [python路径]` 重新生成 `frames.ts` 与 `loading-indicator-font.css`（脚本存在于 `scripts/`，默认参考目录为仓库同级的 `m3exp-web`）；仅该维护脚本需要 Python 的 `fonttools` 和 `brotli`，小程序运行与常规构建不需要它们。来源及许可见 `src/md3e/loading-indicator/NOTICE` 和 `LICENSE`：`NOTICE` 存在，内容为「Derived from m3exp-web, Copyright 2026 Kyra Labs, Apache License 2.0」，并注明包含 AndroidX Compose Material3 与 AndroidX graphics-shapes 的移植（The Android Open Source Project，Apache License 2.0）；**同目录的 `LICENSE` 本仓库当前不含该文件**。
 
 ## 与旧文档的差异
 
-1. 旧文档称「来源及许可见 `src/pages/components/loading-indicator/NOTICE` 和 `LICENSE`」。本仓库中 `NOTICE` 存在，`LICENSE` 不存在（`NOTICE` 末尾仍写着「See the accompanying LICENSE」，见「已知限制」）。
+1. 旧文档称「来源及许可见 `src/md3e/loading-indicator/NOTICE` 和 `LICENSE`」。本仓库中 `NOTICE` 存在，`LICENSE` 不存在（`NOTICE` 末尾仍写着「See the accompanying LICENSE」，见「已知限制」）。
 2. 旧文档写 `contained`、`reduced-motion` 默认 `false`。源码 `withDefaults` 未设置这两个属性，未传入时为 `undefined`，按假值处理（行为与 `false` 相同）。同理旧文档写 `size` 默认 `48`，源码未设置默认值，未传入时为 `undefined`，由 CSS 默认值 `48px` 兜底。

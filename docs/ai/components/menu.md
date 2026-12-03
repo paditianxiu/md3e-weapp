@@ -3,13 +3,13 @@ family: menu
 title: Menu 菜单
 components:
   - name: Md3eMenu
-    source: src/pages/components/menu/Menu.vue
+    source: src/md3e/menu/Menu.vue
   - name: Md3eMenuItem
-    source: src/pages/components/menu/MenuItem.vue
+    source: src/md3e/menu/MenuItem.vue
   - name: Md3eMenuSection
-    source: src/pages/components/menu/MenuSection.vue
+    source: src/md3e/menu/MenuSection.vue
   - name: Md3eMenuTrigger
-    source: src/pages/components/menu/MenuTrigger.vue
+    source: src/md3e/menu/MenuTrigger.vue
 demo: src/pages/menu/index.vue
 screenshot: docs/images/components/menu.png
 pageContainer: true
@@ -41,7 +41,7 @@ import { Md3eMenu, Md3eMenuItem, Md3eMenuSection, Md3eMenuTrigger } from '../../
 </script>
 ```
 
-类型定义于 [`src/pages/components/menu/types.ts`](../../../src/pages/components/menu/types.ts)：
+类型定义于 [`src/md3e/menu/types.ts`](../../../src/md3e/menu/types.ts)：
 
 - `MenuVariant = 'standard' | 'vibrant' | 'baseline'`
 - `MenuValue = string | number`
@@ -57,12 +57,12 @@ import { Md3eMenu, Md3eMenuItem, Md3eMenuSection, Md3eMenuTrigger } from '../../
 
 | 组件              | 源文件                                                                                            | 说明                                                                                        |
 | ----------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `Md3eMenu`        | [`src/pages/components/menu/Menu.vue`](../../../src/pages/components/menu/Menu.vue)               | 公开组件。菜单容器，管理选择模式、选中值与条目激活                                          |
-| `Md3eMenuItem`    | [`src/pages/components/menu/MenuItem.vue`](../../../src/pages/components/menu/MenuItem.vue)       | 公开组件。单个条目，必须放在 `Md3eMenu` 或 `Md3eMenuSection` 的默认插槽内                   |
-| `Md3eMenuSection` | [`src/pages/components/menu/MenuSection.vue`](../../../src/pages/components/menu/MenuSection.vue) | 公开组件。分组容器，可选标题与分隔线                                                        |
-| `Md3eMenuTrigger` | [`src/pages/components/menu/MenuTrigger.vue`](../../../src/pages/components/menu/MenuTrigger.vue) | 公开组件。弹出容器，`#trigger` 放触发控件，默认插槽放一个 `Md3eMenu`；使用 `page-container` |
+| `Md3eMenu`        | [`src/md3e/menu/Menu.vue`](../../../src/md3e/menu/Menu.vue)               | 公开组件。菜单容器，管理选择模式、选中值与条目激活                                          |
+| `Md3eMenuItem`    | [`src/md3e/menu/MenuItem.vue`](../../../src/md3e/menu/MenuItem.vue)       | 公开组件。单个条目，必须放在 `Md3eMenu` 或 `Md3eMenuSection` 的默认插槽内                   |
+| `Md3eMenuSection` | [`src/md3e/menu/MenuSection.vue`](../../../src/md3e/menu/MenuSection.vue) | 公开组件。分组容器，可选标题与分隔线                                                        |
+| `Md3eMenuTrigger` | [`src/md3e/menu/MenuTrigger.vue`](../../../src/md3e/menu/MenuTrigger.vue) | 公开组件。弹出容器，`#trigger` 放触发控件，默认插槽放一个 `Md3eMenu`；使用 `page-container` |
 
-四个组件的源码位于 `src/pages/components/` 下，随示例页分包打包，对外仍从 `src/md3e/index.ts` 导出。辅助模块：[`context.ts`](../../../src/pages/components/menu/context.ts) 定义注入键与 `MenuContext` / `MenuItemOrder` / `MenuTriggerContext` 接口；[`position.ts`](../../../src/pages/components/menu/position.ts) 的 `menuPosition` 实现弹出定位；样式位于 [`menu.css`](../../../src/pages/components/menu/menu.css)、[`menu-item.css`](../../../src/pages/components/menu/menu-item.css)、[`menu-section.css`](../../../src/pages/components/menu/menu-section.css)、[`menu-trigger.css`](../../../src/pages/components/menu/menu-trigger.css)。`Md3eMenuItem` 内部使用 `Md3eIcon`。
+四个组件从 `src/md3e/index.ts` 导出。辅助模块：[`context.ts`](../../../src/md3e/menu/context.ts) 定义注入键与 `MenuContext` / `MenuItemOrder` / `MenuTriggerContext` 接口；[`position.ts`](../../../src/md3e/menu/position.ts) 的 `menuPosition` 实现弹出定位；样式位于 [`menu.css`](../../../src/md3e/menu/menu.css)、[`menu-item.css`](../../../src/md3e/menu/menu-item.css)、[`menu-section.css`](../../../src/md3e/menu/menu-section.css)、[`menu-trigger.css`](../../../src/md3e/menu/menu-trigger.css)。`Md3eMenuItem` 内部使用 `Md3eIcon`。
 
 ## API
 
@@ -253,7 +253,7 @@ import { Md3eMenu, Md3eMenuItem, Md3eMenuSection, Md3eMenuTrigger } from '../../
 - 条目、分组、选中值、`variant`、`width` 变化，以及条目的 `label` / `supportingText` / `trailingText` / 图标变化时，触发器会重新定位。
 - 无障碍：菜单 `aria-role="menu"`、`aria-label` 取 `ariaLabel`、禁用时 `aria-disabled`；条目按模式输出 `menuitem` / `menuitemradio` / `menuitemcheckbox` 角色，选择模式下输出 `aria-checked`，`aria-label` 取 `ariaLabel` 否则取 `label`，禁用时 `aria-disabled`；分组 `aria-role="group"`，分隔线 `aria-role="separator" aria-orientation="horizontal"`；触发器锚点输出 `aria-haspopup="menu"`、`aria-expanded`、（禁用时）`aria-disabled` 与 `aria-label`。
 - 平台限制：四个组件均启用 `virtualHost`，`Md3eMenuTrigger` 另启用 `multipleSlots`；条目触控区域最小高度 44px（`baseline` 48px）。
-- 设计出处与许可：样式与定位改编自 `m3exp-web` 的 Menu 系列组件、CSS tokens 和 `packages/m3e-motion/src/menu-position.ts`（Kyra Labs / AndroidX Compose Material3，Apache-2.0）；`position.ts` 注明该文件改编自 `m3exp-web`（Copyright 2026 Kyra Labs，Apache-2.0），其原型是 AndroidX Compose 的 `DropdownMenuPositionProvider`（Copyright The Android Open Source Project），并为小程序原生边界与可滚动视口限制做了修改。本仓库当前不含上述项目的 `LICENSE` / `NOTICE` 文件。
+- 设计出处与许可：样式与定位改编自 `m3exp-web` 的 Menu 系列组件、CSS tokens 和 `packages/m3e-motion/src/menu-position.ts`（Kyra Labs / AndroidX Compose Material3，Apache-2.0）；`position.ts` 注明该文件改编自 `m3exp-web`（Copyright 2026 Kyra Labs，Apache-2.0），其原型是 AndroidX Compose 的 `DropdownMenuPositionProvider`（Copyright The Android Open Source Project），并为小程序原生边界与可滚动视口限制做了修改。许可证和上游声明见 [`licenses/`](../../../licenses/)。
 
 ## 示例（摘自示例页）
 

@@ -9,12 +9,26 @@ import ts from 'typescript'
 // native slot-parent handshakes. This does not simulate WeChat layout or paint.
 const modules = new Map()
 let native
+let nextTimer = 0
+const timers = new Map()
+function runTimers(delay) {
+  for (const [id, timer] of timers) {
+    if (timer.delay === delay) {
+      timers.delete(id)
+      timer.callback()
+    }
+  }
+}
 const context = createContext({
   Behavior: options => options,
   Component: (options) => { native = options },
-  clearTimeout,
+  clearTimeout: id => timers.delete(id),
   console,
-  setTimeout,
+  setTimeout(callback, delay) {
+    const id = ++nextTimer
+    timers.set(id, { callback, delay })
+    return id
+  },
   wx: {},
 })
 function load(file) {
@@ -33,9 +47,9 @@ const output = resolve(argv[2] ?? 'dist')
 const definitions = {}
 const templates = {}
 for (const name of ['MenuTrigger', 'Menu', 'MenuSection', 'MenuItem']) {
-  load(resolve(output, `pages/components/menu/${name}.js`))
+  load(resolve(output, `md3e/menu/${name}.js`))
   definitions[name] = native
-  templates[name] = readFileSync(resolve(output, `pages/components/menu/${name}.wxml`), 'utf8')
+  templates[name] = readFileSync(resolve(output, `md3e/menu/${name}.wxml`), 'utf8')
 }
 const wxml = templates.MenuTrigger
 assert.match(wxml, /<block wx:if="\{\{mounted\}\}">\s*<page-container\b/, 'the native container itself must be conditional; hidden containers still occupy the single page host')
@@ -224,8 +238,13 @@ function mount(name, overrides = {}, parent) {
   trigger.resize()
   await trigger.measure()
   assert.equal(trigger.events.filter(([name]) => name === 'opened').length, 1)
+  assert.equal(item.state.rippleActive, false, 'opening does not start the item ripple')
   item.state.onTap({})
+  assert.equal(item.state.rippleActive, true)
+  assert.equal(trigger.state.visible, true, 'selection waits for the item ripple')
+  runTimers(180)
   assert.equal(trigger.state.visible, false, 'actions close their injected trigger')
+  assert.equal(item.state.rippleActive, false, 'closing clears the item ripple')
   assert.deepEqual(trigger.events.slice(-3), [['update-modelvalue', false], ['open-change', false], ['dismiss', 'select']])
   trigger.state.onBeforeLeave()
   trigger.state.onAfterLeave()
@@ -246,10 +265,13 @@ function mount(name, overrides = {}, parent) {
   const item = mount('MenuItem', { value: 'photos' }, menu)
   assert.equal(item.state.rtl, true)
   assert.equal(trigger.state.menuVariant, 'vibrant')
+  trigger.state.onAfterEnter()
+  await trigger.measure()
   item.state.onTap({})
   assert.equal(trigger.state.visible, true, 'multiple selection stays open')
   item.set('closeOnSelect', true)
   item.state.onTap({})
+  runTimers(180)
   assert.equal(trigger.state.visible, false)
   trigger.set('modelValue', true)
   assert.equal(trigger.state.visible, true)
@@ -317,7 +339,10 @@ function mount(name, overrides = {}, parent) {
     }
     if (selectionMode === 'multiple') {
       assert.equal(trigger.state.visible, true, 'filter selection keeps its menu open')
-      dispatchNative(trigger, 'MenuTrigger', 'clickoverlay')
+      dispatchNative(trigger, 'MenuTrigger', 'tap', 1)
+    }
+    else {
+      runTimers(180)
     }
     assert.equal(trigger.state.visible, false)
     dispatchNative(trigger, 'MenuTrigger', 'afterleave')
@@ -387,7 +412,7 @@ function mount(name, overrides = {}, parent) {
 }
 
 // Verify placement math with real source and no mini-program host dependencies.
-const source = readFileSync('src/pages/components/menu/position.ts', 'utf8')
+const source = readFileSync('src/md3e/menu/position.ts', 'utf8')
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText
 const positionModule = { exports: {} }
 compileFunction(compiled, ['exports'])(positionModule.exports)

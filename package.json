@@ -26,6 +26,7 @@
     "dev:open:ui": "wv dev --ui -o",
     "build": "wv build",
     "build:web": "wv build -p web",
+    "build:npm": "node npm/prepare-package.mjs && npm pack ./.tmp/npm/package --pack-destination ./.tmp/npm",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "vue-tsc --noEmit -p .weapp-vite/tsconfig.app.json",

@@ -12,7 +12,7 @@ import ts from 'typescript'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const reference = path.resolve(process.argv[2] ?? path.join(root, '../m3exp-web'))
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'md3e-loading-'))
-const output = path.join(root, 'src/pages/components/loading-indicator')
+const output = path.join(root, 'src/md3e/loading-indicator')
 const interval = 650
 const steps = 20
 const timing = {

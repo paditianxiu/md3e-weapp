@@ -996,6 +996,7 @@ const destinations: NavigationDestination[] = [
 
 ```text
 md3e-weapp/
+├── apps/site/                   # VitePress component website
 ├── src/
 │   ├── app.vue                  # App entry and global styles
 │   ├── home/index.vue           # Home page: component gallery, list, bottom navigation
@@ -1037,6 +1038,19 @@ Common commands:
 | `node scripts/generate-readme-icons.mjs` | Regenerate README header, buttons and heading icons |
 
 Component authoring rules, controlled / uncontrolled conventions, platform constraints and known pitfalls are documented in [`docs/ai/CONVENTIONS.md`](docs/ai/CONVENTIONS.md). When changing a component API, update the matching document in [`docs/ai/components/`](docs/ai/components/) in the same commit.
+
+### Component website
+
+The pnpm workspace includes the mini-program at the repository root and the website in `apps/site/`. Run `pnpm install` from the repository root to install dependencies for both projects.
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm docs:dev` | Start the website development server |
+| `pnpm docs:build` | Build the static site into `apps/site/.vitepress/dist/` |
+| `pnpm docs:preview` | Serve the built website locally |
+| `pnpm docs:sync` | Regenerate component pages, screenshots, and theme data |
+
+The development server and production build both generate website assets from the repository sources. See the [website development guide](apps/site/README.md).
 
 ### Web runtime
 

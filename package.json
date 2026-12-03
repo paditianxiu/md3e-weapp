@@ -32,7 +32,11 @@
     "open": "wv open",
     "stylelint": "stylelint \"src/**/*.{css,scss,vue,wxss,acss,ttss,jxss,qss,tyss}\" --allow-empty-input",
     "stylelint:fix": "stylelint \"src/**/*.{css,scss,vue,wxss,acss,ttss,jxss,qss,tyss}\" --fix --allow-empty-input",
-    "postinstall": "wv prepare"
+    "postinstall": "wv prepare",
+    "docs:dev": "pnpm --filter md3e-site docs:dev",
+    "docs:build": "pnpm --filter md3e-site docs:build",
+    "docs:preview": "pnpm --filter md3e-site docs:preview",
+    "docs:sync": "pnpm --filter md3e-site docs:sync"
   },
   "devDependencies": {
     "@icebreakers/eslint-config": "8.0.20",

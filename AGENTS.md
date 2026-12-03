@@ -23,6 +23,7 @@
 
 ## Repository Map
 
+- `apps/site/`：VitePress 官网工作区，由仓库根目录的 pnpm 锁文件管理。
 - `src/app.vue`：应用入口（`defineAppJson`、全局样式，引入 `src/md3e/theme.css`）。
 - `src/md3e/`：基础组件库。`index.ts` 是唯一对外出口；`theme.css` 定义 `--md3e-color-*` 设计 token；`icon/` 含生成文件 `glyphs.ts` 与 `icon-font.css`。
 - `src/pages/<family>/index.vue`：示例页，由 `weapp-vite/auto-routes` 按 `pages/*/index` 登记到分包；`src/pages/components/` 存放只随示例页分包打包的组件；`src/pages/components/gallery/` 是首页画廊。
@@ -53,6 +54,7 @@
 - `docs/legacy/README.md` 是历史备份，不要再修改它。
 - README 截图由 `node scripts/capture-docs-screenshots.mjs` 生成到 `docs/images/pages/`（整页）与 `docs/images/components/`（特写，由 `node scripts/crop-component-shots.mjs` 从整页裁出）；示例页外观有可见变化时重新采集并重新裁剪。
 - README 的头图、胶囊按钮与章节标题里的形状图标由 `node scripts/generate-readme-icons.mjs` 生成到 `docs/images/icons/`，配色取自 `src/md3e/theme.css`。新增或改名 README 的章节标题时，在脚本的 `SECTION_ICONS` 中同步映射，再重新生成；标题图标放在 Markdown 标题内部，不要用图片替代标题。
+- 官网通过 `pnpm docs:dev`、`pnpm docs:build` 从 `docs/ai/components/`、`docs/images/components/` 和 `src/md3e/theme.css` 生成页面及资源。新增组件族时同步更新 `apps/site/.vitepress/site/catalog.mjs` 的分类。
 - 提交文档前运行 `node scripts/check-docs.mjs`（加 `--strict` 同时要求截图存在）。核对 API 时可用 `node scripts/dump-component-api.mjs` 从源码机械提取组件清单。
 
 ## Mini-program Runtime Host APIs

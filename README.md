@@ -1015,6 +1015,7 @@ const destinations: NavigationDestination[] = [
 
 ```text
 md3e-weapp/
+├── apps/site/                   # VitePress 组件库官网
 ├── src/
 │   ├── app.vue                  # 应用入口与全局样式
 │   ├── home/index.vue           # 首页：组件画廊、组件列表、底部导航
@@ -1056,6 +1057,19 @@ md3e-weapp/
 | `node scripts/generate-readme-icons.mjs` | 重新生成 README 的头图、按钮与章节形状图标 |
 
 组件编写规范、受控 / 非受控约定、平台约束与已知陷阱见 [`docs/ai/CONVENTIONS.md`](docs/ai/CONVENTIONS.md)。修改组件 API 时，请在同一提交内更新 [`docs/ai/components/`](docs/ai/components/) 中对应的文档。
+
+### 组件库官网
+
+仓库使用 pnpm 工作区管理根目录的小程序和 `apps/site/` 中的官网。在仓库根目录执行一次 `pnpm install` 即可安装两个项目的依赖。
+
+| 命令 | 作用 |
+| --- | --- |
+| `pnpm docs:dev` | 启动官网开发服务 |
+| `pnpm docs:build` | 构建静态官网至 `apps/site/.vitepress/dist/` |
+| `pnpm docs:preview` | 预览官网构建产物 |
+| `pnpm docs:sync` | 重新生成官网的组件文档、截图和主题 |
+
+开发服务和生产构建都会从仓库内同步官网资料。详见 [官网开发说明](apps/site/README.md)。
 
 ### Web 运行时
 

@@ -1,0 +1,11 @@
+node_modules/
+.vitepress/cache/
+.vitepress/dist/
+.tmp/
+
+# Generated from repository documentation
+/.vitepress/site/components.json
+/.vitepress/site/md3e-theme.css
+/components/*.md
+!/components/index.md
+/public/previews/

@@ -25,7 +25,9 @@ const requiredHeadings = ['## 用途', '## 导入', '## API', '## 行为与约�
 const barrel = readFileSync(barrelPath, 'utf8')
 const componentExports = [...barrel.matchAll(/^export \{ default as (\w+) \} from/gm)].map((match) => match[1])
 const families = readdirSync(pagesDir, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory() && !excludedPageDirs.has(entry.name))
+  .filter(entry => entry.isDirectory()
+    && !excludedPageDirs.has(entry.name)
+    && existsSync(join(pagesDir, entry.name, 'index.vue')))
   .map((entry) => entry.name)
   .sort()
 
@@ -55,7 +57,7 @@ function parseFrontMatter(text) {
 
 const docs = readdirSync(docsDir).filter((name) => name.endsWith('.md')).sort().map((name) => {
   const file = join(docsDir, name)
-  const text = readFileSync(file, 'utf8')
+  const text = readFileSync(file, 'utf8').replace(/\r\n/g, '\n')
   return { name, file, text, meta: parseFrontMatter(text) }
 })
 

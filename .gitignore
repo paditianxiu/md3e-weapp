@@ -38,4 +38,4 @@ dist-web
 dist-plugin
 dist/web
 .tmp
-scripts
+/scripts

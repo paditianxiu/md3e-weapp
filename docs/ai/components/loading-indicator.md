@@ -25,56 +25,6 @@ import { Md3eLoadingIndicator } from '../../md3e'
 </script>
 ```
 
-## 组件一览
-
-| 组件                   | 源文件                                                                                                                                | 说明                     |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| `Md3eLoadingIndicator` | [`src/md3e/loading-indicator/LoadingIndicator.vue`](../../../src/md3e/loading-indicator/LoadingIndicator.vue) | 公开组件，形变加载指示器 |
-
-辅助文件（非组件）：[`loading-indicator.css`](../../../src/md3e/loading-indicator/loading-indicator.css)、[`loading-indicator-font.css`](../../../src/md3e/loading-indicator/loading-indicator-font.css) 与 [`frames.ts`](../../../src/md3e/loading-indicator/frames.ts)（由脚本生成的矢量字体与旋转采样数据）、[`NOTICE`](../../../src/md3e/loading-indicator/NOTICE)（来源说明）。本组件族没有导出的类型。
-
-## API
-
-### Md3eLoadingIndicator
-
-#### Props
-
-| 属性            | 类型             | 默认值     | 说明                                                                                                            |
-| --------------- | ---------------- | ---------- | --------------------------------------------------------------------------------------------------------------- |
-| `contained`     | `boolean`        | `—`        | 显示圆形容器，使用 `primary-container` / `on-primary-container` 配色；未传入时为 `undefined`（按 `false` 处理） |
-| `progress`      | `number \| null` | `null`     | 0–1 的实际进度；省略或 `null` 时循环加载，`0` 为实际零进度                                                      |
-| `size`          | `number`         | `—`        | 正方形容器尺寸（px）；未传入时为 `undefined`，使用 48px；非正数或非有限值同样回退                               |
-| `reducedMotion` | `boolean`        | `—`        | 停止循环，显示初始形状；实际进度仍随属性变化。未传入时为 `undefined`（按 `false` 处理）                         |
-| `ariaLabel`     | `string`         | `'加载中'` | 读屏名称，建议按加载任务设置                                                                                    |
-
-#### Emits
-
-无。
-
-#### Slots
-
-无。
-
-#### CSS 变量与尺寸
-
-| 变量                                       | 作用                       | 默认值 / 说明                                                                               |
-| ------------------------------------------ | -------------------------- | ------------------------------------------------------------------------------------------- |
-| `--md3e-loading-indicator-size`            | 组件宽高与字形字号         | `48px`；`size` 属性为正有限数时由组件以内联样式覆盖                                         |
-| `--md3e-loading-indicator-color`           | 形状颜色                   | 默认 `var(--md3e-color-primary)`；`contained` 时为 `var(--md3e-color-on-primary-container)` |
-| `--md3e-loading-indicator-container-color` | 容器背景（仅 `contained`） | `var(--md3e-color-primary-container)`                                                       |
-
-尺寸（[`loading-indicator.css`](../../../src/md3e/loading-indicator/loading-indicator.css)）：组件为 `inline-flex`，宽高取自 `--md3e-loading-indicator-size`，圆角 9999px（容器为圆形）；形状由单个 `<text>` 渲染，字体为 `'Md3e Loading Frames'`（`loading-indicator-font.css` 内嵌 base64 woff2），字号等于尺寸，保留参考项目的 38 / 48 图形比例。
-
-## 行为与约束
-
-- **值与模式**：`typeof progress === 'number'` 即为实际进度模式，`null` 或省略为循环模式；`0` 是实际的零进度。`progress` 限制在 0–1，`NaN` 视为 0。父级更新属性不触发任何事件（组件没有事件）。
-- **循环模式**：七种形状每 650ms 完成一次形变，每段预采样 20 帧（约 32.5ms 一帧）；形变旋转来自 `frames.ts` 的 `morphRotations`，每 4550ms 累计 630° 并带入下一轮，另叠加 4666ms 一周的全局旋转。运行时用 `setTimeout` 约每 33ms 更新一帧，只改写一个字形与一个旋转，不依赖 RAF、SVG 或 Canvas。
-- **实际进度模式**：按 1% 采样（101 个字形），从圆形变为 SoftBurst，同时逆时针转过 `180° × 进度`，不会自动循环，不启动计时器。
-- **生命周期**：挂载后开始；页面隐藏与组件卸载时清理计时器，页面显示后从暂停位置继续；在循环 / 实际进度之间切换或 `reducedMotion` 变化时重置动画。
-- **减少动态效果**：`reducedMotion` 为 `true` 时不启动循环，固定显示初始形状；实际进度模式仍随 `progress` 变化。该属性由调用方根据用户设置传入，组件不读取系统偏好。
-- **无障碍**：根节点 `aria-role="progressbar"`，`aria-label` 默认「加载中」；实际进度模式提供 `aria-valuemin="0"`、`aria-valuemax="100"` 与 `aria-valuenow`（百分比取整），循环模式省略数值属性。形状本身 `aria-hidden`。
-- **平台限制**：组件启用 `virtualHost`，不使用 `page-container`；`size` 属性优先于继承的 `--md3e-loading-indicator-size` 变量。
-
 ## 示例（摘自示例页）
 
 示例页使用 `src/styles/component-demo.css` 中的 `component-demo__*` 展示类名，下列片段已省略这些包装，可独立复制使用。
@@ -166,6 +116,56 @@ const reducedMotion = ref(false)
 }
 </style>
 ```
+
+## 组件一览
+
+| 组件                   | 源文件                                                                                                                                | 说明                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| `Md3eLoadingIndicator` | [`src/md3e/loading-indicator/LoadingIndicator.vue`](../../../src/md3e/loading-indicator/LoadingIndicator.vue) | 公开组件，形变加载指示器 |
+
+辅助文件（非组件）：[`loading-indicator.css`](../../../src/md3e/loading-indicator/loading-indicator.css)、[`loading-indicator-font.css`](../../../src/md3e/loading-indicator/loading-indicator-font.css) 与 [`frames.ts`](../../../src/md3e/loading-indicator/frames.ts)（由脚本生成的矢量字体与旋转采样数据）、[`NOTICE`](../../../src/md3e/loading-indicator/NOTICE)（来源说明）。本组件族没有导出的类型。
+
+## API
+
+### Md3eLoadingIndicator
+
+#### Props
+
+| 属性            | 类型             | 默认值     | 说明                                                                                                            |
+| --------------- | ---------------- | ---------- | --------------------------------------------------------------------------------------------------------------- |
+| `contained`     | `boolean`        | `—`        | 显示圆形容器，使用 `primary-container` / `on-primary-container` 配色；未传入时为 `undefined`（按 `false` 处理） |
+| `progress`      | `number \| null` | `null`     | 0–1 的实际进度；省略或 `null` 时循环加载，`0` 为实际零进度                                                      |
+| `size`          | `number`         | `—`        | 正方形容器尺寸（px）；未传入时为 `undefined`，使用 48px；非正数或非有限值同样回退                               |
+| `reducedMotion` | `boolean`        | `—`        | 停止循环，显示初始形状；实际进度仍随属性变化。未传入时为 `undefined`（按 `false` 处理）                         |
+| `ariaLabel`     | `string`         | `'加载中'` | 读屏名称，建议按加载任务设置                                                                                    |
+
+#### Emits
+
+无。
+
+#### Slots
+
+无。
+
+#### CSS 变量与尺寸
+
+| 变量                                       | 作用                       | 默认值 / 说明                                                                               |
+| ------------------------------------------ | -------------------------- | ------------------------------------------------------------------------------------------- |
+| `--md3e-loading-indicator-size`            | 组件宽高与字形字号         | `48px`；`size` 属性为正有限数时由组件以内联样式覆盖                                         |
+| `--md3e-loading-indicator-color`           | 形状颜色                   | 默认 `var(--md3e-color-primary)`；`contained` 时为 `var(--md3e-color-on-primary-container)` |
+| `--md3e-loading-indicator-container-color` | 容器背景（仅 `contained`） | `var(--md3e-color-primary-container)`                                                       |
+
+尺寸（[`loading-indicator.css`](../../../src/md3e/loading-indicator/loading-indicator.css)）：组件为 `inline-flex`，宽高取自 `--md3e-loading-indicator-size`，圆角 9999px（容器为圆形）；形状由单个 `<text>` 渲染，字体为 `'Md3e Loading Frames'`（`loading-indicator-font.css` 内嵌 base64 woff2），字号等于尺寸，保留参考项目的 38 / 48 图形比例。
+
+## 行为与约束
+
+- **值与模式**：`typeof progress === 'number'` 即为实际进度模式，`null` 或省略为循环模式；`0` 是实际的零进度。`progress` 限制在 0–1，`NaN` 视为 0。父级更新属性不触发任何事件（组件没有事件）。
+- **循环模式**：七种形状每 650ms 完成一次形变，每段预采样 20 帧（约 32.5ms 一帧）；形变旋转来自 `frames.ts` 的 `morphRotations`，每 4550ms 累计 630° 并带入下一轮，另叠加 4666ms 一周的全局旋转。运行时用 `setTimeout` 约每 33ms 更新一帧，只改写一个字形与一个旋转，不依赖 RAF、SVG 或 Canvas。
+- **实际进度模式**：按 1% 采样（101 个字形），从圆形变为 SoftBurst，同时逆时针转过 `180° × 进度`，不会自动循环，不启动计时器。
+- **生命周期**：挂载后开始；页面隐藏与组件卸载时清理计时器，页面显示后从暂停位置继续；在循环 / 实际进度之间切换或 `reducedMotion` 变化时重置动画。
+- **减少动态效果**：`reducedMotion` 为 `true` 时不启动循环，固定显示初始形状；实际进度模式仍随 `progress` 变化。该属性由调用方根据用户设置传入，组件不读取系统偏好。
+- **无障碍**：根节点 `aria-role="progressbar"`，`aria-label` 默认「加载中」；实际进度模式提供 `aria-valuemin="0"`、`aria-valuemax="100"` 与 `aria-valuenow`（百分比取整），循环模式省略数值属性。形状本身 `aria-hidden`。
+- **平台限制**：组件启用 `virtualHost`，不使用 `page-container`；`size` 属性优先于继承的 `--md3e-loading-indicator-size` 变量。
 
 ## 主题
 

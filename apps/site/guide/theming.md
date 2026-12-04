@@ -4,7 +4,7 @@ import '../.vitepress/site/md3e-theme.css'
 
 # 主题定制
 
-组件通过 `--md3e-color-*` 变量读取颜色。应用在全局引入 `src/md3e/theme.css` 后，页面默认继承浅色主题。
+组件通过 `--md3e-color-*` 变量读取颜色。在 `app.vue` 的全局样式中引入 `@md3e/ui/theme.css` 后，页面默认继承浅色主题。完整配置见 [快速开始](./getting-started#引入主题)。
 
 ## 浅色与深色主题
 
@@ -16,6 +16,10 @@ import '../.vitepress/site/md3e-theme.css'
 </div>
 
 ```vue
+<script setup lang="ts">
+import { Md3eButton } from '@md3e/ui'
+</script>
+
 <template>
   <view class="md3e-theme--dark example-surface">
     <Md3eButton variant="filled">深色按钮</Md3eButton>

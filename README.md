@@ -9,7 +9,7 @@
   </picture>
 </h1>
 
-基于 [weapp-vite](https://vite.weapp.dev/) 与 [wevu](https://vite.weapp.dev/wevu/) · 35 个组件族 · 60 个组件
+基于 [weapp-vite](https://vite.weapp.dev/) 与 [wevu](https://vite.weapp.dev/wevu/) · 35 个组件族 · 60 个组件 · [npm 包 `@md3e/ui`](https://www.npmjs.com/package/@md3e/ui)
 
 <p>
   <a href="#快速开始"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/button-quick-start-dark.svg"><img height="52" src="docs/images/icons/button-quick-start-light.svg" alt="快速开始"></picture></a>
@@ -281,13 +281,50 @@ md3e-weapp 将 Material 3 Expressive 的视觉语言带到微信小程序：完�
 
 ## <img src="docs/images/icons/shape-Arrow.svg" height="22" alt=""> 快速开始
 
-### 环境要求
+### 安装 npm 包
 
-- Node.js `^22.23.4 || ^24.22.1 || >=26.12.1`
-- pnpm（`pnpm-workspace.yaml` 使用了 pnpm ≥ 12.11.0 的 `skills` 配置）
-- [微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)，已登录并开启服务端口
+在基于 weapp-vite 和 wevu 的微信小程序项目中运行以下任一命令。
 
-### 安装与运行
+```bash
+pnpm add @md3e/ui
+# 或
+npm install @md3e/ui
+```
+
+项目需使用符合 `^7.12.2` 的 weapp-vite 和 wevu，并启用 `glass-easel`。按指南配置原生插槽上下文和 WXSS 构建选项。[接入指南](apps/site/guide/getting-started.md)
+
+在 `app.vue` 的全局样式中引入主题。
+
+```vue
+<style>
+@import '@md3e/ui/theme.css';
+</style>
+```
+
+在页面中按需导入组件。
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+import { Md3eButton } from '@md3e/ui'
+
+const saved = ref(false)
+</script>
+
+<template>
+  <Md3eButton v-model:selected="saved" variant="tonal" aria-label="收藏">
+    {{ saved ? '已收藏' : '收藏' }}
+  </Md3eButton>
+</template>
+```
+
+### 从复制源码迁移
+
+把组件和类型的导入路径改为 `@md3e/ui`，把应用的主题导入改为 `@md3e/ui/theme.css`。确认项目已无旧路径的引用后，可以移除原先复制的 `src/md3e/`。如果用到了本地改动或内部模块，请先核对它们与包的公开 API。
+
+### 运行仓库示例
+
+克隆仓库后，在根目录运行以下命令。示例需要受支持的 Node.js（`^22.23.4 || ^24.22.1 || >=26.12.1`）、pnpm ≥ 12.11.0，以及已登录并开启服务端口的微信开发者工具。
 
 ```bash
 pnpm install          # 安装依赖；postinstall 会自动执行 weapp-vite prepare
@@ -301,57 +338,6 @@ pnpm open             # 打开微信开发者工具（导入根目录的 project
 
 开发者工具使用游客模式（`appid` 为 `touristappid`），无需额外配置即可预览示例应用。
 
-### 在项目中使用组件
-
-在基于 weapp-vite 和 wevu 的微信小程序项目中安装。
-
-```bash
-npm i @md3e/ui
-```
-
-组件从 `@md3e/ui` 导入，主题入口为 `@md3e/ui/theme.css`。完整配置见 [npm 包说明](npm/README.md)，维护者可查阅 [发布指南](docs/releasing.md)。
-
-#### 源码接入
-
-1. 你的项目需要基于 `weapp-vite` + `wevu`（Vue 单文件组件写法）。
-2. 将完整的 [`src/md3e/`](src/md3e/) 复制到你的 `src/` 下。
-3. 在应用入口引入主题。
-
-```vue
-<!-- app.vue -->
-<script setup lang="ts">
-import autoRoutes from 'weapp-vite/auto-routes'
-
-defineAppJson({
-  pages: autoRoutes.pages,
-  subPackages: autoRoutes.subPackages,
-  window: {
-    navigationBarTitleText: 'md3e',
-    navigationBarBackgroundColor: '#fdf7ff',
-    navigationBarTextStyle: 'black',
-  },
-})
-</script>
-
-<style>
-@import './md3e/theme.css';
-
-page {
-  color: #1d1b20;
-  background: #fdf7ff;
-}
-</style>
-```
-
-所有组件与类型统一从 `md3e` 导入：
-
-```vue
-<script setup lang="ts">
-import type { IconName } from '../md3e'
-import { Md3eButton, Md3eIcon } from '../md3e'
-</script>
-```
-
 ### 主题
 
 主题变量定义在 [`src/md3e/theme.css`](src/md3e/theme.css)。给任意容器添加 `md3e-theme--dark`，即可切换该容器内所有组件的主题；组件级变量（如 `--md3e-button-icon-size`、`--md3e-progress-color`）可在祖先容器上覆盖。
@@ -364,7 +350,7 @@ import { Md3eButton, Md3eIcon } from '../md3e'
 
 ## <img src="docs/images/icons/shape-Cookie9Sided.svg" height="22" alt=""> 组件用法
 
-以下示例摘自各示例页，完整 API（属性、事件、插槽、CSS 变量、行为约束）见 [组件文档](docs/ai/README.md#组件索引)。
+以下示例摘自各示例页，公开组件与类型从 `@md3e/ui` 导入。完整 API（属性、事件、插槽、CSS 变量、行为约束）见 [组件文档](docs/ai/README.md#组件索引)。
 
 ### <img src="docs/images/icons/shape-Clover4Leaf.svg" height="18" alt=""> 操作
 
@@ -379,7 +365,7 @@ import { Md3eButton, Md3eIcon } from '../md3e'
 ```vue
 <script setup lang="ts">
 import { ref } from 'wevu'
-import { Md3eButton } from '../md3e'
+import { Md3eButton } from '@md3e/ui'
 
 const saved = ref(false)
 </script>
@@ -646,9 +632,9 @@ const saved = ref(false)
 
 ```vue
 <script setup lang="ts">
-import type { RadioValue } from '../md3e'
+import type { RadioValue } from '@md3e/ui'
 import { ref } from 'wevu'
-import { Md3eRadio, Md3eRadioGroup } from '../md3e'
+import { Md3eRadio, Md3eRadioGroup } from '@md3e/ui'
 
 const channel = ref<RadioValue>('email')
 </script>
@@ -960,9 +946,9 @@ const channel = ref<RadioValue>('email')
 
 ```vue
 <script setup lang="ts">
-import type { NavigationDestination, NavigationKey } from '../md3e'
+import type { NavigationDestination, NavigationKey } from '@md3e/ui'
 import { ref } from 'wevu'
-import { Md3eNavigationBar, Md3eShortNavigationBar } from '../md3e'
+import { Md3eNavigationBar, Md3eShortNavigationBar } from '@md3e/ui'
 
 const destination = ref<NavigationKey>('home')
 const destinations: NavigationDestination[] = [
@@ -990,9 +976,9 @@ const destinations: NavigationDestination[] = [
 
 ```vue
 <script setup lang="ts">
-import type { NavigationDestination, NavigationKey } from '../md3e'
+import type { NavigationDestination, NavigationKey } from '@md3e/ui'
 import { ref } from 'wevu'
-import { Md3eIconButton, Md3eModalWideNavigationRail, Md3eWideNavigationRail } from '../md3e'
+import { Md3eIconButton, Md3eModalWideNavigationRail, Md3eWideNavigationRail } from '@md3e/ui'
 
 const destination = ref<NavigationKey>('home')
 const expanded = ref(false)
@@ -1087,6 +1073,7 @@ md3e-weapp/
 
 | 文档 | 内容 |
 | --- | --- |
+| [npm 包说明](npm/README.md) · [发布指南](docs/releasing.md) | 安装配置与 npm 发布流程 |
 | [`docs/ai/README.md`](docs/ai/README.md) | 组件索引：35 个组件族的用法、源码位置与示例页 |
 | [`docs/ai/components/`](docs/ai/components/) | 每个组件族的完整 API、行为约束与来自示例页的代码 |
 | [`docs/ai/CONVENTIONS.md`](docs/ai/CONVENTIONS.md) | 目录结构、组件编写规范、验证方式、已知陷阱 |

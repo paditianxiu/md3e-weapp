@@ -30,165 +30,6 @@ import { Md3eModalWideNavigationRail, Md3eNavigationRail, Md3eWideNavigationRail
 </script>
 ```
 
-## 组件一览
-
-| 组件                          | 源文件                                                                                                                                                                | 说明                                            |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `Md3eNavigationRail`          | [`src/md3e/navigation-rail/NavigationRail.vue`](../../../src/md3e/navigation-rail/NavigationRail.vue)                                         | 公开组件，固定窄轨道（`variant="rail"`）        |
-| `Md3eWideNavigationRail`      | [`src/md3e/wide-navigation-rail/WideNavigationRail.vue`](../../../src/md3e/wide-navigation-rail/WideNavigationRail.vue)                       | 公开组件，可展开宽轨道（`variant="wide-rail"`） |
-| `Md3eModalWideNavigationRail` | [`src/md3e/modal-wide-navigation-rail/ModalWideNavigationRail.vue`](../../../src/md3e/modal-wide-navigation-rail/ModalWideNavigationRail.vue) | 公开组件，模态宽轨道，使用 `<page-container>`   |
-
-三者都基于内部组件 `Md3eNavigationBarBase`（未从 `src/md3e/index.ts` 导出，API 见 [`navigation-bar.md`](./navigation-bar.md)）；共用类型在 [`src/md3e/navigation/types.ts`](../../../src/md3e/navigation/types.ts)，条目样式在 [`navigation-bar.css`](../../../src/md3e/navigation/navigation-bar.css)，轨道布局在 [`navigation-rail.css`](../../../src/md3e/navigation/navigation-rail.css)，模态容器样式在 [`modal-wide-navigation-rail.css`](../../../src/md3e/modal-wide-navigation-rail/modal-wide-navigation-rail.css)。
-
-设计出处：布局、尺寸、配色参考 `m3exp-web` 的 WideNavigationRail / ModalWideNavigationRail / NavigationRail、`wide-navigation-rail.css`、`navigation-rail.css` 及生成 tokens（Kyra Labs / AndroidX Compose Material3，Apache-2.0）。使用 `surface` 侧栏、`surface-container` 模态表面、16px 模态圆角和 56×32px 纵向胶囊；仅图标条目使用 56px 圆形指示器。展开宽度使用 CSS 弹性缓动，模态使用原生滑入 / 滑出；动画不依赖 Web 的逐帧布局、DOM 焦点或 Popover API。
-
-## API
-
-### Md3eNavigationRail
-
-#### Props
-
-| 属性           | 类型                      | 默认值     | 说明                                                                          |
-| -------------- | ------------------------- | ---------- | ----------------------------------------------------------------------------- |
-| `items`        | `NavigationDestination[]` | 必填       | 目的地列表，字段与导航栏相同（见 [`navigation-bar.md`](./navigation-bar.md)） |
-| `modelValue`   | `NavigationKey \| null`   | `null`     | 受控的单个选中值；`null` 表示非受控模式                                       |
-| `defaultValue` | `NavigationKey \| null`   | `null`     | 非受控模式的初始值，只在挂载时读取                                            |
-| `disabled`     | `boolean`                 | `—`        | 禁用所有目的地；未传入时为 `undefined`（按 `false` 处理）                     |
-| `safeArea`     | `boolean`                 | `true`     | 为顶部、底部及起始侧安全区预留空间                                            |
-| `direction`    | `NavigationRailDirection` | `'ltr'`    | 轨道方向；`'rtl'` 时轨道使用 `direction: rtl`，安全区内边距改到右侧           |
-| `ariaLabel`    | `string`                  | `'主导航'` | 导航区域的读屏名称                                                            |
-
-`NavigationKey = string | number`，`NavigationRailDirection = 'ltr' | 'rtl'`。
-
-#### Emits
-
-| 事件                | 参数                   | 触发时机                                 |
-| ------------------- | ---------------------- | ---------------------------------------- |
-| `update:modelValue` | `(key: NavigationKey)` | 点按与当前选中项不同的可用目的地时       |
-| `selection-change`  | `(key: NavigationKey)` | 紧随 `update:modelValue`，参数相同       |
-| `action`            | `(key: NavigationKey)` | 点按任意可用目的地时，包括重复点击当前项 |
-
-#### Slots
-
-| 插槽     | 作用域参数 | 说明                                                                   |
-| -------- | ---------- | ---------------------------------------------------------------------- |
-| `header` | —          | 顶部区域，放置菜单按钮、FAB 等；未提供插槽时不渲染，也不保留标题区间距 |
-
-#### CSS 变量与尺寸
-
-| 变量                                                                    | 作用                                                                                                                                                              | 默认值 / 说明                                               |
-| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `--md3e-rail-top-space` / `--md3e-rail-bottom-space`                    | 轨道上下留白（安全区内边距另加）                                                                                                                                  | `4px` / `4px`                                               |
-| `--md3e-navigation-width-duration` / `--md3e-navigation-alpha-duration` | 选中胶囊过渡时长                                                                                                                                                  | `300ms` / `200ms`                                           |
-| `--md3e-color-surface`                                                  | 轨道背景                                                                                                                                                          | 取自主题 token                                              |
-| 条目 token                                                              | `--md3e-color-on-surface`、`--md3e-color-on-surface-variant`、`--md3e-color-secondary-container`、`--md3e-color-secondary`、`--md3e-color-on-secondary-container` | 与导航栏相同，见 [`navigation-bar.md`](./navigation-bar.md) |
-
-尺寸（[`navigation-rail.css`](../../../src/md3e/navigation/navigation-rail.css)）：宽 80px、`min-height: 100%`（高度由父容器决定），纵向排列、条目间隔 4px；条目最小高度 56px，图标在标签上方，标签单行省略；仅图标条目的指示器与按压层为 56×56px 圆形；`#header` 为纵向弹性容器，间距 8px，下边距 12px。
-
-### Md3eWideNavigationRail
-
-#### Props
-
-| 属性            | 类型                      | 默认值     | 说明                                                               |
-| --------------- | ------------------------- | ---------- | ------------------------------------------------------------------ |
-| `items`         | `NavigationDestination[]` | 必填       | 同 `Md3eNavigationRail`                                            |
-| `modelValue`    | `NavigationKey \| null`   | `null`     | 同 `Md3eNavigationRail`                                            |
-| `defaultValue`  | `NavigationKey \| null`   | `null`     | 同 `Md3eNavigationRail`                                            |
-| `expanded`      | `boolean`                 | `—`        | 展开状态；未传入时为 `undefined`（按 `false` 处理，收起）          |
-| `expandedWidth` | `number`                  | `220`      | 展开时的宽度（px），限制在 220–360px；负数或非有限值回退为 220     |
-| `disabled`      | `boolean`                 | `—`        | 同 `Md3eNavigationRail`；未传入时为 `undefined`（按 `false` 处理） |
-| `safeArea`      | `boolean`                 | `true`     | 同 `Md3eNavigationRail`                                            |
-| `direction`     | `NavigationRailDirection` | `'ltr'`    | 同 `Md3eNavigationRail`                                            |
-| `ariaLabel`     | `string`                  | `'主导航'` | 同 `Md3eNavigationRail`                                            |
-
-#### Emits
-
-与 `Md3eNavigationRail` 相同：`update:modelValue`、`selection-change`、`action`。展开状态完全由 `expanded` 属性驱动，没有对应的事件。
-
-#### Slots
-
-| 插槽     | 作用域参数 | 说明                                                               |
-| -------- | ---------- | ------------------------------------------------------------------ |
-| `header` | —          | 顶部区域；收起时靠左对齐，展开后随轨道宽度变化。未提供插槽时不渲染 |
-
-#### CSS 变量与尺寸
-
-| 变量                                                                    | 作用             | 默认值 / 说明                                                                  |
-| ----------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------ |
-| `--md3e-rail-top-space` / `--md3e-rail-bottom-space`                    | 轨道上下留白     | `44px` / `0px`                                                                 |
-| `--md3e-rail-expanded-width`                                            | 展开宽度         | 由 `Md3eNavigationBarBase` 以内联样式设置为 `clamp(220, expandedWidth, 360)px` |
-| `--md3e-navigation-width-duration` / `--md3e-navigation-alpha-duration` | 选中胶囊过渡时长 | `350ms` / `350ms`                                                              |
-| `--md3e-color-surface`                                                  | 轨道背景         | 取自主题 token                                                                 |
-
-尺寸：收起时宽 96px，条目最小高度 64px、间隔 4px，顶部留白 44px；宽度过渡 350ms `cubic-bezier(0.18, 0.9, 0.3, 1.04)`。展开后宽 `--md3e-rail-expanded-width`，条目间隔 0、宽度为轨道减 40px、最小高度 56px，内容为行方向（图标在标签前方，间距 8px，内边距 16px），标签 14/20px；`#header` 左右外边距 20px，收起时下边距 36px、展开后 40px。过长标签省略。可以自行设置 `expanded-width`（或 `expanded`）响应窗口大小。
-
-### Md3eModalWideNavigationRail
-
-#### Props
-
-| 属性              | 类型                      | 默认值       | 说明                                                                                           |
-| ----------------- | ------------------------- | ------------ | ---------------------------------------------------------------------------------------------- |
-| `items`           | `NavigationDestination[]` | 必填         | 同 `Md3eNavigationRail`                                                                        |
-| `modelValue`      | `NavigationKey \| null`   | `null`       | 同 `Md3eNavigationRail`                                                                        |
-| `defaultValue`    | `NavigationKey \| null`   | `null`       | 同 `Md3eNavigationRail`                                                                        |
-| `expanded`        | `boolean \| null`         | `null`       | 展开状态；`null` 表示非受控模式，由组件管理；可用 `v-model:expanded` 受控                      |
-| `defaultExpanded` | `boolean`                 | `false`      | 非受控模式的初始展开状态，只在挂载时读取                                                       |
-| `expandedWidth`   | `number`                  | `220`        | 模态展开宽度（px），限制在 220–360px，另受 `calc(100vw - 56px)` 限制；负数或非有限值回退为 220 |
-| `hideOnCollapse`  | `boolean`                 | `—`          | 收起时隐藏侧栏且不占宽度；未传入时为 `undefined`（按 `false` 处理，保留 96px 侧栏）            |
-| `disabled`        | `boolean`                 | `—`          | 禁用所有目的地；变为 `true` 时立即关闭弹层；未传入时为 `undefined`（按 `false` 处理）          |
-| `safeArea`        | `boolean`                 | `true`       | 同 `Md3eNavigationRail`，收起侧栏与模态侧栏都应用                                              |
-| `direction`       | `NavigationRailDirection` | `'ltr'`      | 弹层从左侧（`'ltr'`）或右侧（`'rtl'`）出现                                                     |
-| `dismissOnScrim`  | `boolean`                 | `true`       | 允许点击遮罩关闭                                                                               |
-| `closeOnSelect`   | `boolean`                 | `—`          | 点按任意可用目的地后请求关闭，包含重复点按；未传入时为 `undefined`（按 `false` 处理）          |
-| `zIndex`          | `number`                  | `1000`       | 原生弹层层级                                                                                   |
-| `ariaLabel`       | `string`                  | `'主导航'`   | 收起侧栏与模态内导航区域的读屏名称                                                             |
-| `dialogLabel`     | `string`                  | `'导航菜单'` | 模态窗口（`dialog` 角色）的读屏名称                                                            |
-
-`NavigationRailDismissReason = 'scrim' | 'back' | 'selection' | 'disabled' | 'hide'`。
-
-#### Emits
-
-| 事件                | 参数                                    | 触发时机                                                                      |
-| ------------------- | --------------------------------------- | ----------------------------------------------------------------------------- |
-| `update:modelValue` | `(key: NavigationKey)`                  | 点按与当前选中项不同的可用目的地时                                            |
-| `selection-change`  | `(key: NavigationKey)`                  | 紧随 `update:modelValue`，参数相同                                            |
-| `action`            | `(key: NavigationKey)`                  | 点按任意可用目的地时，包括重复点击当前项；在 `closeOnSelect` 关闭请求之前触发 |
-| `update:expanded`   | `(expanded: boolean)`                   | 任意关闭请求时，参数恒为 `false`                                              |
-| `expanded-change`   | `(expanded: boolean)`                   | 紧随 `update:expanded`，参数恒为 `false`                                      |
-| `dismiss`           | `(reason: NavigationRailDismissReason)` | 紧随 `expanded-change`，参数为关闭原因                                        |
-| `opened`            | `()`                                    | 原生弹层进入动画完成后                                                        |
-| `closed`            | `()`                                    | 原生弹层离开动画完成、弹层已卸载后；页面隐藏时立即触发                        |
-
-#### Slots
-
-| 插槽     | 作用域参数 | 说明                                                                                                                               |
-| -------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `header` | —          | 同时渲染在收起的窄侧栏与模态侧栏中；未提供插槽时不渲染。`hideOnCollapse` 为真且没有顶部侧栏时，应由页面上的外部按钮控制 `expanded` |
-
-#### CSS 变量与尺寸
-
-| 变量                             | 作用                 | 默认值 / 说明                                             |
-| -------------------------------- | -------------------- | --------------------------------------------------------- |
-| `--md3e-modal-rail-width`        | 模态滚动区域的宽度   | 由组件以内联样式设置为 `clamp(220, expandedWidth, 360)px` |
-| `--md3e-rail-expanded-width`     | 展开宽度             | 同 `Md3eWideNavigationRail`                               |
-| `--md3e-color-surface`           | 收起侧栏（占位）背景 | 取自主题 token                                            |
-| `--md3e-color-surface-container` | 模态侧栏表面         | 取自主题 token（`modalSurface`）                          |
-
-尺寸（[`modal-wide-navigation-rail.css`](../../../src/md3e/modal-wide-navigation-rail/modal-wide-navigation-rail.css)）：根节点 `flex: none; height: 100%`；收起时的占位侧栏宽 96px；模态窗口高 100vh，内部 `scroll-view` 宽 `--md3e-modal-rail-width`、`max-width: calc(100vw - 56px)`、高 100%、圆角 16px；模态侧栏 `min-height: 100vh`、圆角 16px。`page-container` 动画时长 280ms，`position` 为 `left` / `right`，遮罩固定为 `rgba(0, 0, 0, 0.32)`。
-
-## 行为与约束
-
-- **选中值（三者共用）**：`modelValue` 为 `null` 时是非受控模式，初始值取自 `defaultValue`（只在挂载时读取），组件自行保存；传入 `string` / `number` 即为受控，显示等待父级回写。受控时可传入不匹配条目的值清空选择；没有默认值时不会自动选中第一项。数字 `0` 与字符串 `'0'` 是不同的值。条目禁用、选中图标、隐藏标签、徽标及无障碍名称的规则与导航栏相同。
-- **选择事件（三者共用）**：点按可用目的地时，若它与当前选中项不同，依次触发 `update:modelValue`、`selection-change`，随后无论是否变化都触发 `action`；重复点击当前项只触发 `action`。父级更新选中值不触发这些事件。
-- **`Md3eWideNavigationRail` 的展开**：完全由 `expanded` 属性驱动，通常在 `#header` 的菜单按钮中切换；展开前后选中状态保留。
-- **模态展开状态**：`expanded` 为 `null` 时非受控，初始值取自 `defaultExpanded`；传入布尔值即受控。弹层使用条件挂载的 `<page-container v-if="mounted">`：展开时才创建原生宿主，离开动画结束后卸载，因此多个收起的实例不会抢占该宿主。
-- **关闭请求**：依次发出 `update:expanded(false)`、`expanded-change(false)` 和 `dismiss(reason)`。原因包括 `scrim`（遮罩）、`back`（系统返回）、`selection`（`closeOnSelect`）、`disabled`（整组禁用）、`hide`（页面隐藏）。非受控模式自行关闭；受控模式下遮罩与选择关闭只发出请求、等待父级回写，而系统返回、整组禁用和页面隐藏会立即关闭原生宿主并通知父级。`dismissOnScrim` 为 `false` 时点击遮罩不关闭。外部直接修改 `expanded` 不发出请求事件。
-- **进入 / 离开**：`opened` 对应原生进入动画完成；`closed` 对应原生离开动画完成且弹层已卸载，页面隐藏时立即触发。页面隐藏不会在重新显示后自动恢复展开。
-- **收起侧栏**：默认（`hideOnCollapse` 为假）保留 96px 的窄侧栏，`hideOnCollapse` 为真则完全隐藏、不占宽度。`#header` 随当前侧栏渲染，选中状态在收起与模态之间保留。
-- **布局**：普通轨道按文档流布局，`min-height: 100%`，业务决定高度、固定位置及内容滚动方式；模态内容区为全高 `scroll-view`，长列表可滚动（不显示滚动条）。
-- **无障碍**：导航区域 `aria-role="navigation"`，`aria-label` 默认「主导航」；模态窗口 `aria-role="dialog"`、`aria-modal="true"`，`aria-label` 取 `dialogLabel`；收起侧栏在弹层挂载期间 `aria-hidden`。条目的 `aria-current` / `aria-disabled` 与导航栏相同。
-- **平台限制**：`Md3eModalWideNavigationRail` 使用微信原生弹层宿主 `<page-container>`，每页同时只能存在一个展开实例。所有组件启用 `virtualHost` 与 `multipleSlots`。触控区域：条目最小高度 56 / 64px，仅图标条目 56×56px。`page-container` 的 `beforeleave` 事件被用作系统返回的关闭来源。
-
 ## 示例（摘自示例页）
 
 示例页使用 `src/styles/component-demo.css` 中的 `component-demo__*` 展示类名与页面私有的 `rail-demo__*` 类名，下列片段已省略这些包装，可独立复制使用。
@@ -357,6 +198,165 @@ function onAction(key: NavigationKey) {
   </view>
 </template>
 ```
+
+## 组件一览
+
+| 组件                          | 源文件                                                                                                                                                                | 说明                                            |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `Md3eNavigationRail`          | [`src/md3e/navigation-rail/NavigationRail.vue`](../../../src/md3e/navigation-rail/NavigationRail.vue)                                         | 公开组件，固定窄轨道（`variant="rail"`）        |
+| `Md3eWideNavigationRail`      | [`src/md3e/wide-navigation-rail/WideNavigationRail.vue`](../../../src/md3e/wide-navigation-rail/WideNavigationRail.vue)                       | 公开组件，可展开宽轨道（`variant="wide-rail"`） |
+| `Md3eModalWideNavigationRail` | [`src/md3e/modal-wide-navigation-rail/ModalWideNavigationRail.vue`](../../../src/md3e/modal-wide-navigation-rail/ModalWideNavigationRail.vue) | 公开组件，模态宽轨道，使用 `<page-container>`   |
+
+三者都基于内部组件 `Md3eNavigationBarBase`（未从 `src/md3e/index.ts` 导出，API 见 [`navigation-bar.md`](./navigation-bar.md)）；共用类型在 [`src/md3e/navigation/types.ts`](../../../src/md3e/navigation/types.ts)，条目样式在 [`navigation-bar.css`](../../../src/md3e/navigation/navigation-bar.css)，轨道布局在 [`navigation-rail.css`](../../../src/md3e/navigation/navigation-rail.css)，模态容器样式在 [`modal-wide-navigation-rail.css`](../../../src/md3e/modal-wide-navigation-rail/modal-wide-navigation-rail.css)。
+
+设计出处：布局、尺寸、配色参考 `m3exp-web` 的 WideNavigationRail / ModalWideNavigationRail / NavigationRail、`wide-navigation-rail.css`、`navigation-rail.css` 及生成 tokens（Kyra Labs / AndroidX Compose Material3，Apache-2.0）。使用 `surface` 侧栏、`surface-container` 模态表面、16px 模态圆角和 56×32px 纵向胶囊；仅图标条目使用 56px 圆形指示器。展开宽度使用 CSS 弹性缓动，模态使用原生滑入 / 滑出；动画不依赖 Web 的逐帧布局、DOM 焦点或 Popover API。
+
+## API
+
+### Md3eNavigationRail
+
+#### Props
+
+| 属性           | 类型                      | 默认值     | 说明                                                                          |
+| -------------- | ------------------------- | ---------- | ----------------------------------------------------------------------------- |
+| `items`        | `NavigationDestination[]` | 必填       | 目的地列表，字段与导航栏相同（见 [`navigation-bar.md`](./navigation-bar.md)） |
+| `modelValue`   | `NavigationKey \| null`   | `null`     | 受控的单个选中值；`null` 表示非受控模式                                       |
+| `defaultValue` | `NavigationKey \| null`   | `null`     | 非受控模式的初始值，只在挂载时读取                                            |
+| `disabled`     | `boolean`                 | `—`        | 禁用所有目的地；未传入时为 `undefined`（按 `false` 处理）                     |
+| `safeArea`     | `boolean`                 | `true`     | 为顶部、底部及起始侧安全区预留空间                                            |
+| `direction`    | `NavigationRailDirection` | `'ltr'`    | 轨道方向；`'rtl'` 时轨道使用 `direction: rtl`，安全区内边距改到右侧           |
+| `ariaLabel`    | `string`                  | `'主导航'` | 导航区域的读屏名称                                                            |
+
+`NavigationKey = string | number`，`NavigationRailDirection = 'ltr' | 'rtl'`。
+
+#### Emits
+
+| 事件                | 参数                   | 触发时机                                 |
+| ------------------- | ---------------------- | ---------------------------------------- |
+| `update:modelValue` | `(key: NavigationKey)` | 点按与当前选中项不同的可用目的地时       |
+| `selection-change`  | `(key: NavigationKey)` | 紧随 `update:modelValue`，参数相同       |
+| `action`            | `(key: NavigationKey)` | 点按任意可用目的地时，包括重复点击当前项 |
+
+#### Slots
+
+| 插槽     | 作用域参数 | 说明                                                                   |
+| -------- | ---------- | ---------------------------------------------------------------------- |
+| `header` | —          | 顶部区域，放置菜单按钮、FAB 等；未提供插槽时不渲染，也不保留标题区间距 |
+
+#### CSS 变量与尺寸
+
+| 变量                                                                    | 作用                                                                                                                                                              | 默认值 / 说明                                               |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `--md3e-rail-top-space` / `--md3e-rail-bottom-space`                    | 轨道上下留白（安全区内边距另加）                                                                                                                                  | `4px` / `4px`                                               |
+| `--md3e-navigation-width-duration` / `--md3e-navigation-alpha-duration` | 选中胶囊过渡时长                                                                                                                                                  | `300ms` / `200ms`                                           |
+| `--md3e-color-surface`                                                  | 轨道背景                                                                                                                                                          | 取自主题 token                                              |
+| 条目 token                                                              | `--md3e-color-on-surface`、`--md3e-color-on-surface-variant`、`--md3e-color-secondary-container`、`--md3e-color-secondary`、`--md3e-color-on-secondary-container` | 与导航栏相同，见 [`navigation-bar.md`](./navigation-bar.md) |
+
+尺寸（[`navigation-rail.css`](../../../src/md3e/navigation/navigation-rail.css)）：宽 80px、`min-height: 100%`（高度由父容器决定），纵向排列、条目间隔 4px；条目最小高度 56px，图标在标签上方，标签单行省略；仅图标条目的指示器与按压层为 56×56px 圆形；`#header` 为纵向弹性容器，间距 8px，下边距 12px。
+
+### Md3eWideNavigationRail
+
+#### Props
+
+| 属性            | 类型                      | 默认值     | 说明                                                               |
+| --------------- | ------------------------- | ---------- | ------------------------------------------------------------------ |
+| `items`         | `NavigationDestination[]` | 必填       | 同 `Md3eNavigationRail`                                            |
+| `modelValue`    | `NavigationKey \| null`   | `null`     | 同 `Md3eNavigationRail`                                            |
+| `defaultValue`  | `NavigationKey \| null`   | `null`     | 同 `Md3eNavigationRail`                                            |
+| `expanded`      | `boolean`                 | `—`        | 展开状态；未传入时为 `undefined`（按 `false` 处理，收起）          |
+| `expandedWidth` | `number`                  | `220`      | 展开时的宽度（px），限制在 220–360px；负数或非有限值回退为 220     |
+| `disabled`      | `boolean`                 | `—`        | 同 `Md3eNavigationRail`；未传入时为 `undefined`（按 `false` 处理） |
+| `safeArea`      | `boolean`                 | `true`     | 同 `Md3eNavigationRail`                                            |
+| `direction`     | `NavigationRailDirection` | `'ltr'`    | 同 `Md3eNavigationRail`                                            |
+| `ariaLabel`     | `string`                  | `'主导航'` | 同 `Md3eNavigationRail`                                            |
+
+#### Emits
+
+与 `Md3eNavigationRail` 相同：`update:modelValue`、`selection-change`、`action`。展开状态完全由 `expanded` 属性驱动，没有对应的事件。
+
+#### Slots
+
+| 插槽     | 作用域参数 | 说明                                                               |
+| -------- | ---------- | ------------------------------------------------------------------ |
+| `header` | —          | 顶部区域；收起时靠左对齐，展开后随轨道宽度变化。未提供插槽时不渲染 |
+
+#### CSS 变量与尺寸
+
+| 变量                                                                    | 作用             | 默认值 / 说明                                                                  |
+| ----------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------ |
+| `--md3e-rail-top-space` / `--md3e-rail-bottom-space`                    | 轨道上下留白     | `44px` / `0px`                                                                 |
+| `--md3e-rail-expanded-width`                                            | 展开宽度         | 由 `Md3eNavigationBarBase` 以内联样式设置为 `clamp(220, expandedWidth, 360)px` |
+| `--md3e-navigation-width-duration` / `--md3e-navigation-alpha-duration` | 选中胶囊过渡时长 | `350ms` / `350ms`                                                              |
+| `--md3e-color-surface`                                                  | 轨道背景         | 取自主题 token                                                                 |
+
+尺寸：收起时宽 96px，条目最小高度 64px、间隔 4px，顶部留白 44px；宽度过渡 350ms `cubic-bezier(0.18, 0.9, 0.3, 1.04)`。展开后宽 `--md3e-rail-expanded-width`，条目间隔 0、宽度为轨道减 40px、最小高度 56px，内容为行方向（图标在标签前方，间距 8px，内边距 16px），标签 14/20px；`#header` 左右外边距 20px，收起时下边距 36px、展开后 40px。过长标签省略。可以自行设置 `expanded-width`（或 `expanded`）响应窗口大小。
+
+### Md3eModalWideNavigationRail
+
+#### Props
+
+| 属性              | 类型                      | 默认值       | 说明                                                                                           |
+| ----------------- | ------------------------- | ------------ | ---------------------------------------------------------------------------------------------- |
+| `items`           | `NavigationDestination[]` | 必填         | 同 `Md3eNavigationRail`                                                                        |
+| `modelValue`      | `NavigationKey \| null`   | `null`       | 同 `Md3eNavigationRail`                                                                        |
+| `defaultValue`    | `NavigationKey \| null`   | `null`       | 同 `Md3eNavigationRail`                                                                        |
+| `expanded`        | `boolean \| null`         | `null`       | 展开状态；`null` 表示非受控模式，由组件管理；可用 `v-model:expanded` 受控                      |
+| `defaultExpanded` | `boolean`                 | `false`      | 非受控模式的初始展开状态，只在挂载时读取                                                       |
+| `expandedWidth`   | `number`                  | `220`        | 模态展开宽度（px），限制在 220–360px，另受 `calc(100vw - 56px)` 限制；负数或非有限值回退为 220 |
+| `hideOnCollapse`  | `boolean`                 | `—`          | 收起时隐藏侧栏且不占宽度；未传入时为 `undefined`（按 `false` 处理，保留 96px 侧栏）            |
+| `disabled`        | `boolean`                 | `—`          | 禁用所有目的地；变为 `true` 时立即关闭弹层；未传入时为 `undefined`（按 `false` 处理）          |
+| `safeArea`        | `boolean`                 | `true`       | 同 `Md3eNavigationRail`，收起侧栏与模态侧栏都应用                                              |
+| `direction`       | `NavigationRailDirection` | `'ltr'`      | 弹层从左侧（`'ltr'`）或右侧（`'rtl'`）出现                                                     |
+| `dismissOnScrim`  | `boolean`                 | `true`       | 允许点击遮罩关闭                                                                               |
+| `closeOnSelect`   | `boolean`                 | `—`          | 点按任意可用目的地后请求关闭，包含重复点按；未传入时为 `undefined`（按 `false` 处理）          |
+| `zIndex`          | `number`                  | `1000`       | 原生弹层层级                                                                                   |
+| `ariaLabel`       | `string`                  | `'主导航'`   | 收起侧栏与模态内导航区域的读屏名称                                                             |
+| `dialogLabel`     | `string`                  | `'导航菜单'` | 模态窗口（`dialog` 角色）的读屏名称                                                            |
+
+`NavigationRailDismissReason = 'scrim' | 'back' | 'selection' | 'disabled' | 'hide'`。
+
+#### Emits
+
+| 事件                | 参数                                    | 触发时机                                                                      |
+| ------------------- | --------------------------------------- | ----------------------------------------------------------------------------- |
+| `update:modelValue` | `(key: NavigationKey)`                  | 点按与当前选中项不同的可用目的地时                                            |
+| `selection-change`  | `(key: NavigationKey)`                  | 紧随 `update:modelValue`，参数相同                                            |
+| `action`            | `(key: NavigationKey)`                  | 点按任意可用目的地时，包括重复点击当前项；在 `closeOnSelect` 关闭请求之前触发 |
+| `update:expanded`   | `(expanded: boolean)`                   | 任意关闭请求时，参数恒为 `false`                                              |
+| `expanded-change`   | `(expanded: boolean)`                   | 紧随 `update:expanded`，参数恒为 `false`                                      |
+| `dismiss`           | `(reason: NavigationRailDismissReason)` | 紧随 `expanded-change`，参数为关闭原因                                        |
+| `opened`            | `()`                                    | 原生弹层进入动画完成后                                                        |
+| `closed`            | `()`                                    | 原生弹层离开动画完成、弹层已卸载后；页面隐藏时立即触发                        |
+
+#### Slots
+
+| 插槽     | 作用域参数 | 说明                                                                                                                               |
+| -------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `header` | —          | 同时渲染在收起的窄侧栏与模态侧栏中；未提供插槽时不渲染。`hideOnCollapse` 为真且没有顶部侧栏时，应由页面上的外部按钮控制 `expanded` |
+
+#### CSS 变量与尺寸
+
+| 变量                             | 作用                 | 默认值 / 说明                                             |
+| -------------------------------- | -------------------- | --------------------------------------------------------- |
+| `--md3e-modal-rail-width`        | 模态滚动区域的宽度   | 由组件以内联样式设置为 `clamp(220, expandedWidth, 360)px` |
+| `--md3e-rail-expanded-width`     | 展开宽度             | 同 `Md3eWideNavigationRail`                               |
+| `--md3e-color-surface`           | 收起侧栏（占位）背景 | 取自主题 token                                            |
+| `--md3e-color-surface-container` | 模态侧栏表面         | 取自主题 token（`modalSurface`）                          |
+
+尺寸（[`modal-wide-navigation-rail.css`](../../../src/md3e/modal-wide-navigation-rail/modal-wide-navigation-rail.css)）：根节点 `flex: none; height: 100%`；收起时的占位侧栏宽 96px；模态窗口高 100vh，内部 `scroll-view` 宽 `--md3e-modal-rail-width`、`max-width: calc(100vw - 56px)`、高 100%、圆角 16px；模态侧栏 `min-height: 100vh`、圆角 16px。`page-container` 动画时长 280ms，`position` 为 `left` / `right`，遮罩固定为 `rgba(0, 0, 0, 0.32)`。
+
+## 行为与约束
+
+- **选中值（三者共用）**：`modelValue` 为 `null` 时是非受控模式，初始值取自 `defaultValue`（只在挂载时读取），组件自行保存；传入 `string` / `number` 即为受控，显示等待父级回写。受控时可传入不匹配条目的值清空选择；没有默认值时不会自动选中第一项。数字 `0` 与字符串 `'0'` 是不同的值。条目禁用、选中图标、隐藏标签、徽标及无障碍名称的规则与导航栏相同。
+- **选择事件（三者共用）**：点按可用目的地时，若它与当前选中项不同，依次触发 `update:modelValue`、`selection-change`，随后无论是否变化都触发 `action`；重复点击当前项只触发 `action`。父级更新选中值不触发这些事件。
+- **`Md3eWideNavigationRail` 的展开**：完全由 `expanded` 属性驱动，通常在 `#header` 的菜单按钮中切换；展开前后选中状态保留。
+- **模态展开状态**：`expanded` 为 `null` 时非受控，初始值取自 `defaultExpanded`；传入布尔值即受控。弹层使用条件挂载的 `<page-container v-if="mounted">`：展开时才创建原生宿主，离开动画结束后卸载，因此多个收起的实例不会抢占该宿主。
+- **关闭请求**：依次发出 `update:expanded(false)`、`expanded-change(false)` 和 `dismiss(reason)`。原因包括 `scrim`（遮罩）、`back`（系统返回）、`selection`（`closeOnSelect`）、`disabled`（整组禁用）、`hide`（页面隐藏）。非受控模式自行关闭；受控模式下遮罩与选择关闭只发出请求、等待父级回写，而系统返回、整组禁用和页面隐藏会立即关闭原生宿主并通知父级。`dismissOnScrim` 为 `false` 时点击遮罩不关闭。外部直接修改 `expanded` 不发出请求事件。
+- **进入 / 离开**：`opened` 对应原生进入动画完成；`closed` 对应原生离开动画完成且弹层已卸载，页面隐藏时立即触发。页面隐藏不会在重新显示后自动恢复展开。
+- **收起侧栏**：默认（`hideOnCollapse` 为假）保留 96px 的窄侧栏，`hideOnCollapse` 为真则完全隐藏、不占宽度。`#header` 随当前侧栏渲染，选中状态在收起与模态之间保留。
+- **布局**：普通轨道按文档流布局，`min-height: 100%`，业务决定高度、固定位置及内容滚动方式；模态内容区为全高 `scroll-view`，长列表可滚动（不显示滚动条）。
+- **无障碍**：导航区域 `aria-role="navigation"`，`aria-label` 默认「主导航」；模态窗口 `aria-role="dialog"`、`aria-modal="true"`，`aria-label` 取 `dialogLabel`；收起侧栏在弹层挂载期间 `aria-hidden`。条目的 `aria-current` / `aria-disabled` 与导航栏相同。
+- **平台限制**：`Md3eModalWideNavigationRail` 使用微信原生弹层宿主 `<page-container>`，每页同时只能存在一个展开实例。所有组件启用 `virtualHost` 与 `multipleSlots`。触控区域：条目最小高度 56 / 64px，仅图标条目 56×56px。`page-container` 的 `beforeleave` 事件被用作系统返回的关闭来源。
 
 ## 主题
 

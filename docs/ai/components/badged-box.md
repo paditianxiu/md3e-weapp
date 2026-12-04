@@ -27,6 +27,74 @@ import { Md3eBadge, Md3eBadgedBox } from '../../md3e'
 </script>
 ```
 
+## 示例（摘自示例页）
+
+示例中的 `component-demo__*` 类来自示例页公共样式 [`src/styles/component-demo.css`](../../../src/styles/component-demo.css)；`badged-box-demo__*` 为示例页私有类，定义在示例页底部的 `<style>` 中。示例页没有引用私有子组件。
+
+### 四种徽标样式
+
+来源：[`src/pages/badged-box/index.vue`](../../../src/pages/badged-box/index.vue)
+
+```vue
+<script setup lang="ts">
+import type { IconName } from '../../md3e'
+import { Md3eBadge, Md3eBadgedBox, Md3eIcon } from '../../md3e'
+
+const examples: { icon: IconName, label: string, count: number | null, text: string }[] = [
+  { icon: 'mail', label: '圆点', count: null, text: '' },
+  { icon: 'notifications', label: '计数', count: 8, text: '' },
+  { icon: 'inbox', label: '超出上限', count: 1200, text: '' },
+  { icon: 'shopping_bag', label: '短文本', count: null, text: '新' },
+]
+</script>
+
+<template>
+  <view class="badged-box-demo__examples">
+    <view v-for="example in examples" :key="example.icon" class="badged-box-demo__example">
+      <Md3eBadgedBox>
+        <Md3eIcon :name="example.icon" />
+        <template #badge>
+          <Md3eBadge :count="example.count" :text="example.text" />
+        </template>
+      </Md3eBadgedBox>
+      <text class="component-demo__note">{{ example.label }}</text>
+    </view>
+  </view>
+</template>
+```
+
+`count: null` 且 `text: ''` 时显示圆点；`count: 1200` 超过默认上限 `999`，显示 `999+`。
+
+### 按钮锚点与显隐控制
+
+来源：[`src/pages/badged-box/index.vue`](../../../src/pages/badged-box/index.vue)
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+import { Md3eBadge, Md3eBadgedBox, Md3eButton } from '../../md3e'
+
+const hasUnread = ref(true)
+</script>
+
+<template>
+  <Md3eBadgedBox>
+    <Md3eButton
+      variant="tonal"
+      :aria-label="hasUnread ? '消息，8 条未读' : '消息，没有未读'"
+      @tap="hasUnread = !hasUnread"
+    >
+      消息
+    </Md3eButton>
+    <template #badge>
+      <Md3eBadge v-if="hasUnread" :count="8" label="" />
+    </template>
+  </Md3eBadgedBox>
+</template>
+```
+
+点按按钮切换未读状态；未读数写进了按钮自身的 `aria-label`，徽标因此用 `label=""` 对读屏隐藏。
+
 ## 组件一览
 
 | 组件            | 源文件                                                                  | 说明                                                                                                 |
@@ -105,74 +173,6 @@ import { Md3eBadge, Md3eBadgedBox } from '../../md3e'
 - 交互：覆盖层 `pointer-events: none`，徽标不会拦截锚点的点按。
 - 方向：定位使用 `inset-inline-start` 等逻辑属性，徽标显示在锚点右上角，容器 `direction: rtl` 时显示在左上角。
 - 平台：两个组件均 `virtualHost: true`，不渲染额外宿主节点；`Md3eBadge` 根节点为 `<text>`；单位均为 `px`。
-
-## 示例（摘自示例页）
-
-示例中的 `component-demo__*` 类来自示例页公共样式 [`src/styles/component-demo.css`](../../../src/styles/component-demo.css)；`badged-box-demo__*` 为示例页私有类，定义在示例页底部的 `<style>` 中。示例页没有引用私有子组件。
-
-### 四种徽标样式
-
-来源：[`src/pages/badged-box/index.vue`](../../../src/pages/badged-box/index.vue)
-
-```vue
-<script setup lang="ts">
-import type { IconName } from '../../md3e'
-import { Md3eBadge, Md3eBadgedBox, Md3eIcon } from '../../md3e'
-
-const examples: { icon: IconName, label: string, count: number | null, text: string }[] = [
-  { icon: 'mail', label: '圆点', count: null, text: '' },
-  { icon: 'notifications', label: '计数', count: 8, text: '' },
-  { icon: 'inbox', label: '超出上限', count: 1200, text: '' },
-  { icon: 'shopping_bag', label: '短文本', count: null, text: '新' },
-]
-</script>
-
-<template>
-  <view class="badged-box-demo__examples">
-    <view v-for="example in examples" :key="example.icon" class="badged-box-demo__example">
-      <Md3eBadgedBox>
-        <Md3eIcon :name="example.icon" />
-        <template #badge>
-          <Md3eBadge :count="example.count" :text="example.text" />
-        </template>
-      </Md3eBadgedBox>
-      <text class="component-demo__note">{{ example.label }}</text>
-    </view>
-  </view>
-</template>
-```
-
-`count: null` 且 `text: ''` 时显示圆点；`count: 1200` 超过默认上限 `999`，显示 `999+`。
-
-### 按钮锚点与显隐控制
-
-来源：[`src/pages/badged-box/index.vue`](../../../src/pages/badged-box/index.vue)
-
-```vue
-<script setup lang="ts">
-import { ref } from 'wevu'
-import { Md3eBadge, Md3eBadgedBox, Md3eButton } from '../../md3e'
-
-const hasUnread = ref(true)
-</script>
-
-<template>
-  <Md3eBadgedBox>
-    <Md3eButton
-      variant="tonal"
-      :aria-label="hasUnread ? '消息，8 条未读' : '消息，没有未读'"
-      @tap="hasUnread = !hasUnread"
-    >
-      消息
-    </Md3eButton>
-    <template #badge>
-      <Md3eBadge v-if="hasUnread" :count="8" label="" />
-    </template>
-  </Md3eBadgedBox>
-</template>
-```
-
-点按按钮切换未读状态；未读数写进了按钮自身的 `aria-label`，徽标因此用 `label=""` 对读屏隐藏。
 
 ## 主题
 

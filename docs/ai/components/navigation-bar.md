@@ -31,6 +31,123 @@ import { Md3eNavigationBar, Md3eShortNavigationBar } from '../../md3e'
 </script>
 ```
 
+## 示例（摘自示例页）
+
+示例页使用 `src/styles/component-demo.css` 中的 `component-demo__*` 展示类名，下列片段已省略这些包装，可独立复制使用。
+
+### 双向绑定与事件计数
+
+来源：[`src/pages/navigation-bar/index.vue`](../../../src/pages/navigation-bar/index.vue)
+
+```vue
+<script setup lang="ts">
+import type { NavigationDestination, NavigationKey } from '../../md3e'
+import { ref } from 'wevu'
+import { Md3eShortNavigationBar } from '../../md3e'
+
+const items: NavigationDestination[] = [
+  { key: 'home', icon: 'home', label: '首页' },
+  { key: 'explore', icon: 'explore', label: '发现' },
+  { key: 'favorite', icon: 'favorite', label: '收藏', badge: true },
+  { key: 'person', icon: 'person', label: '我的', badge: 12, badgeLabel: '12 条未读消息' },
+]
+const selected = ref<NavigationKey>('home')
+const changes = ref(0)
+const actions = ref(0)
+const lastAction = ref('尚未点击')
+
+function onAction(key: NavigationKey) {
+  actions.value++
+  lastAction.value = items.find(item => item.key === key)?.label || String(key)
+}
+</script>
+
+<template>
+  <view>
+    <text>当前：{{ items.find(item => item.key === selected)?.label }}</text>
+    <Md3eShortNavigationBar v-model="selected" :items="items" :safe-area="false" aria-label="短导航示例" @selection-change="changes++" @action="onAction" />
+    <text>选中变化 {{ changes }} 次 · 点击 {{ actions }} 次 · 最近点击：{{ lastAction }}</text>
+  </view>
+</template>
+```
+
+### 横向布局与独立默认值
+
+来源：[`src/pages/navigation-bar/index.vue`](../../../src/pages/navigation-bar/index.vue)
+
+```vue
+<script setup lang="ts">
+import type { NavigationDestination, NavigationKey } from '../../md3e'
+import { ref } from 'wevu'
+import { Md3eShortNavigationBar } from '../../md3e'
+
+const horizontalItems: NavigationDestination[] = [
+  { key: 'mail', icon: 'mail', label: '邮件', badge: 8 },
+  { key: 'search', icon: 'search', label: '搜索' },
+]
+const horizontal = ref<NavigationKey>('mail')
+// 非受控：组件自行保存选择，只通过事件获知变化
+const independent = ref<NavigationKey>('search')
+</script>
+
+<template>
+  <view>
+    <Md3eShortNavigationBar v-model="horizontal" :items="horizontalItems" layout="horizontal" :safe-area="false" aria-label="横向导航示例" />
+    <Md3eShortNavigationBar :items="horizontalItems" default-value="search" :safe-area="false" aria-label="独立导航示例" @selection-change="independent = $event" />
+    <text>当前：{{ independent === 'mail' ? '邮件' : '搜索' }}</text>
+  </view>
+</template>
+```
+
+### 禁用、徽标与仅图标
+
+来源：[`src/pages/navigation-bar/index.vue`](../../../src/pages/navigation-bar/index.vue)
+
+```vue
+<script setup lang="ts">
+import type { NavigationDestination, NavigationKey } from '../../md3e'
+import { ref } from 'wevu'
+import { Md3eNavigationBar, Md3eShortNavigationBar, Md3eSwitch } from '../../md3e'
+
+const disabled = ref(false)
+const disabledChoice = ref<NavigationKey>('home')
+const items: NavigationDestination[] = [
+  { key: 'home', icon: 'home', label: '首页' },
+  { key: 'explore', icon: 'explore', label: '发现' },
+  { key: 'favorite', icon: 'favorite', label: '收藏', badge: true },
+  { key: 'person', icon: 'person', label: '我的', badge: 12, badgeLabel: '12 条未读消息' },
+]
+const disabledItems: NavigationDestination[] = [
+  { key: 'home', icon: 'home', label: '首页' },
+  { key: 'mail', icon: 'mail', label: '消息' },
+  { key: 'lock', icon: 'lock', label: '未开放', disabled: true },
+]
+const badgeChoice = ref<NavigationKey>('count')
+const badgeItems: NavigationDestination[] = [
+  { key: 'dot', icon: 'home', label: '圆点', badge: true },
+  { key: 'zero', icon: 'mail', label: '零值', badge: 0 },
+  { key: 'count', icon: 'notifications', label: '计数', badge: 12 },
+  { key: 'max', icon: 'favorite', label: '上限', badge: 1200 },
+  { key: 'text', icon: 'person', label: '文字', badge: '新', badgeLabel: '有新功能' },
+]
+const iconChoice = ref<NavigationKey>('home')
+// 示例页的「仅图标」一节把上面的四个目的地映射为隐藏标签
+const iconItems: NavigationDestination[] = items.map(item => ({ ...item, labelHidden: true }))
+</script>
+
+<template>
+  <view>
+    <Md3eSwitch v-model="disabled" label="禁用整个导航栏" />
+    <Md3eShortNavigationBar v-model="disabledChoice" :items="disabledItems" :disabled="disabled" :safe-area="false" aria-label="禁用导航示例" />
+    <Md3eShortNavigationBar v-model="badgeChoice" :items="badgeItems" :safe-area="false" aria-label="徽标导航示例" />
+    <Md3eShortNavigationBar v-model="iconChoice" :items="iconItems" :safe-area="false" aria-label="仅图标导航示例" />
+    <view class="md3e-theme--dark">
+      <Md3eNavigationBar :items="disabledItems" default-value="mail" :safe-area="false" aria-label="深色标准导航示例" />
+    </view>
+  </view>
+</template>
+```
+
 ## 组件一览
 
 | 组件                     | 源文件                                                                                                                                          | 说明                                                                                  |
@@ -185,123 +302,6 @@ import { Md3eNavigationBar, Md3eShortNavigationBar } from '../../md3e'
 - **布局**：横向布局仅在条目数为 1–6 时居中并按比例限制宽度；超过 6 个时与纵向一样等宽铺开。`labelHidden` 条目不渲染标签。组件按正常文档流布局，业务通过 `v-model` 切换内容，或在 `@action` 中执行跳转、刷新、回到顶部等操作，并自行决定页面固定定位与内容滚动方式。
 - **无障碍**：根节点 `aria-role="navigation"`，`aria-label` 默认「主导航」，整组禁用时带 `aria-disabled`；条目为原生 `<button>` 并声明 `aria-role="button"`，`aria-label` 为组合后的读屏名称，选中项带 `aria-current="page"`，禁用项带 `aria-disabled`；条目内部的图标与标签容器 `aria-hidden`。
 - **平台限制**：所有组件启用 `virtualHost`（`Md3eNavigationBarBase` 另启用 `multipleSlots`）；不使用 `page-container`。触控区域：条目最小高度等于组件高度（64 / 80px），最小宽度 48px。原生按钮通过 `hover-class` 提供按压反馈（`hover-start-time="0"`、`hover-stay-time="80"`），背景保持透明以兼容原生 style v2。
-
-## 示例（摘自示例页）
-
-示例页使用 `src/styles/component-demo.css` 中的 `component-demo__*` 展示类名，下列片段已省略这些包装，可独立复制使用。
-
-### 双向绑定与事件计数
-
-来源：[`src/pages/navigation-bar/index.vue`](../../../src/pages/navigation-bar/index.vue)
-
-```vue
-<script setup lang="ts">
-import type { NavigationDestination, NavigationKey } from '../../md3e'
-import { ref } from 'wevu'
-import { Md3eShortNavigationBar } from '../../md3e'
-
-const items: NavigationDestination[] = [
-  { key: 'home', icon: 'home', label: '首页' },
-  { key: 'explore', icon: 'explore', label: '发现' },
-  { key: 'favorite', icon: 'favorite', label: '收藏', badge: true },
-  { key: 'person', icon: 'person', label: '我的', badge: 12, badgeLabel: '12 条未读消息' },
-]
-const selected = ref<NavigationKey>('home')
-const changes = ref(0)
-const actions = ref(0)
-const lastAction = ref('尚未点击')
-
-function onAction(key: NavigationKey) {
-  actions.value++
-  lastAction.value = items.find(item => item.key === key)?.label || String(key)
-}
-</script>
-
-<template>
-  <view>
-    <text>当前：{{ items.find(item => item.key === selected)?.label }}</text>
-    <Md3eShortNavigationBar v-model="selected" :items="items" :safe-area="false" aria-label="短导航示例" @selection-change="changes++" @action="onAction" />
-    <text>选中变化 {{ changes }} 次 · 点击 {{ actions }} 次 · 最近点击：{{ lastAction }}</text>
-  </view>
-</template>
-```
-
-### 横向布局与独立默认值
-
-来源：[`src/pages/navigation-bar/index.vue`](../../../src/pages/navigation-bar/index.vue)
-
-```vue
-<script setup lang="ts">
-import type { NavigationDestination, NavigationKey } from '../../md3e'
-import { ref } from 'wevu'
-import { Md3eShortNavigationBar } from '../../md3e'
-
-const horizontalItems: NavigationDestination[] = [
-  { key: 'mail', icon: 'mail', label: '邮件', badge: 8 },
-  { key: 'search', icon: 'search', label: '搜索' },
-]
-const horizontal = ref<NavigationKey>('mail')
-// 非受控：组件自行保存选择，只通过事件获知变化
-const independent = ref<NavigationKey>('search')
-</script>
-
-<template>
-  <view>
-    <Md3eShortNavigationBar v-model="horizontal" :items="horizontalItems" layout="horizontal" :safe-area="false" aria-label="横向导航示例" />
-    <Md3eShortNavigationBar :items="horizontalItems" default-value="search" :safe-area="false" aria-label="独立导航示例" @selection-change="independent = $event" />
-    <text>当前：{{ independent === 'mail' ? '邮件' : '搜索' }}</text>
-  </view>
-</template>
-```
-
-### 禁用、徽标与仅图标
-
-来源：[`src/pages/navigation-bar/index.vue`](../../../src/pages/navigation-bar/index.vue)
-
-```vue
-<script setup lang="ts">
-import type { NavigationDestination, NavigationKey } from '../../md3e'
-import { ref } from 'wevu'
-import { Md3eNavigationBar, Md3eShortNavigationBar, Md3eSwitch } from '../../md3e'
-
-const disabled = ref(false)
-const disabledChoice = ref<NavigationKey>('home')
-const items: NavigationDestination[] = [
-  { key: 'home', icon: 'home', label: '首页' },
-  { key: 'explore', icon: 'explore', label: '发现' },
-  { key: 'favorite', icon: 'favorite', label: '收藏', badge: true },
-  { key: 'person', icon: 'person', label: '我的', badge: 12, badgeLabel: '12 条未读消息' },
-]
-const disabledItems: NavigationDestination[] = [
-  { key: 'home', icon: 'home', label: '首页' },
-  { key: 'mail', icon: 'mail', label: '消息' },
-  { key: 'lock', icon: 'lock', label: '未开放', disabled: true },
-]
-const badgeChoice = ref<NavigationKey>('count')
-const badgeItems: NavigationDestination[] = [
-  { key: 'dot', icon: 'home', label: '圆点', badge: true },
-  { key: 'zero', icon: 'mail', label: '零值', badge: 0 },
-  { key: 'count', icon: 'notifications', label: '计数', badge: 12 },
-  { key: 'max', icon: 'favorite', label: '上限', badge: 1200 },
-  { key: 'text', icon: 'person', label: '文字', badge: '新', badgeLabel: '有新功能' },
-]
-const iconChoice = ref<NavigationKey>('home')
-// 示例页的「仅图标」一节把上面的四个目的地映射为隐藏标签
-const iconItems: NavigationDestination[] = items.map(item => ({ ...item, labelHidden: true }))
-</script>
-
-<template>
-  <view>
-    <Md3eSwitch v-model="disabled" label="禁用整个导航栏" />
-    <Md3eShortNavigationBar v-model="disabledChoice" :items="disabledItems" :disabled="disabled" :safe-area="false" aria-label="禁用导航示例" />
-    <Md3eShortNavigationBar v-model="badgeChoice" :items="badgeItems" :safe-area="false" aria-label="徽标导航示例" />
-    <Md3eShortNavigationBar v-model="iconChoice" :items="iconItems" :safe-area="false" aria-label="仅图标导航示例" />
-    <view class="md3e-theme--dark">
-      <Md3eNavigationBar :items="disabledItems" default-value="mail" :safe-area="false" aria-label="深色标准导航示例" />
-    </view>
-  </view>
-</template>
-```
 
 ## 主题
 

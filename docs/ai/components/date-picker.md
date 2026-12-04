@@ -28,6 +28,76 @@ import { Md3eDatePicker, Md3eDatePickerDialog } from '../../md3e'
 </script>
 ```
 
+## 示例（摘自示例页）
+
+示例页使用 `src/styles/component-demo.css` 中的 `component-demo__*` 展示类名，下列片段已省略这些包装，可独立复制使用。
+
+### 内嵌日期选择（范围与禁用日期）
+
+来源：[`src/pages/date-picker/index.vue`](../../../src/pages/date-picker/index.vue)
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+import { Md3eDatePicker } from '../../md3e'
+
+const date = ref('2026-12-01')
+const minDate = '2026-01-01'
+const maxDate = '2027-12-31'
+const disabledDates = ['2026-12-25', '2027-01-01']
+</script>
+
+<template>
+  <view>
+    <Md3eDatePicker v-model="date" :min-date="minDate" :max-date="maxDate" :disabled-dates="disabledDates" />
+    <text>已选日期：{{ date || '未选择' }}</text>
+  </view>
+</template>
+```
+
+### DatePickerDialog（确认与关闭原因）
+
+来源：[`src/pages/date-picker/index.vue`](../../../src/pages/date-picker/index.vue)
+
+```vue
+<script setup lang="ts">
+import type { DatePickerDialogDismissReason } from '../../md3e'
+import { ref } from 'wevu'
+import { Md3eButton, Md3eDatePickerDialog } from '../../md3e'
+
+const confirmedDate = ref('')
+const dialogOpen = ref(false)
+const result = ref('尚未确认日期')
+const minDate = '2026-01-01'
+const maxDate = '2027-12-31'
+const disabledDates = ['2026-12-25', '2027-01-01']
+
+function onConfirm(value: string) {
+  result.value = `已确认 ${value}`
+}
+
+function onDismiss(reason: DatePickerDialogDismissReason) {
+  result.value = reason === 'cancel' ? '已取消' : reason === 'scrim' ? '已点击遮罩关闭' : '已返回'
+}
+</script>
+
+<template>
+  <view>
+    <Md3eButton variant="tonal" @tap="dialogOpen = true">{{ confirmedDate || '选择日期' }}</Md3eButton>
+    <text>{{ result }}</text>
+    <Md3eDatePickerDialog
+      v-model="dialogOpen"
+      v-model:date="confirmedDate"
+      :min-date="minDate"
+      :max-date="maxDate"
+      :disabled-dates="disabledDates"
+      @confirm="onConfirm"
+      @dismiss="onDismiss"
+    />
+  </view>
+</template>
+```
+
 ## 组件一览
 
 | 组件                   | 源文件                                                                                                                    | 说明                                              |
@@ -148,76 +218,6 @@ Props 是 `DialogStateProps & Omit<DatePickerProps, 'modelValue' | 'defaultValue
 - **无障碍**：大标题带 `aria-live="polite"`；日历网格为 `radiogroup`（标签为「YYYY年M月」），每个日期为 `radio` 并带 `aria-checked` / `aria-disabled`，今天读作「今天，YYYY-MM-DD」；星期行 `aria-hidden`；年份项为 `button`，标签「YYYY年」并标注「当前显示」；模式切换按钮标签为「切换到日历选择」/「切换到手动输入」，月份箭头为「上个月」/「下个月」。对话框为 `aria-role="dialog"`，读屏名称取 `ariaLabel`，其次 `title`，再次「日期选择器」。
 - **平台限制**：`Md3eDatePickerDialog` 使用微信原生弹层宿主 `<page-container>`，每页同时只能存在一个展开实例；收起并完成离开动画后才会卸载内部选择器（`v-if`）。两个组件均启用 `virtualHost`。触控区域：日期胶囊 40px（单元格 44px）、年份项 36px 高，模式切换与月份箭头使用 `Md3eIconButton`。
 - `todayDate()` 在组件创建时计算一次，组件常驻期间不会跨天更新。
-
-## 示例（摘自示例页）
-
-示例页使用 `src/styles/component-demo.css` 中的 `component-demo__*` 展示类名，下列片段已省略这些包装，可独立复制使用。
-
-### 内嵌日期选择（范围与禁用日期）
-
-来源：[`src/pages/date-picker/index.vue`](../../../src/pages/date-picker/index.vue)
-
-```vue
-<script setup lang="ts">
-import { ref } from 'wevu'
-import { Md3eDatePicker } from '../../md3e'
-
-const date = ref('2026-12-01')
-const minDate = '2026-01-01'
-const maxDate = '2027-12-31'
-const disabledDates = ['2026-12-25', '2027-01-01']
-</script>
-
-<template>
-  <view>
-    <Md3eDatePicker v-model="date" :min-date="minDate" :max-date="maxDate" :disabled-dates="disabledDates" />
-    <text>已选日期：{{ date || '未选择' }}</text>
-  </view>
-</template>
-```
-
-### DatePickerDialog（确认与关闭原因）
-
-来源：[`src/pages/date-picker/index.vue`](../../../src/pages/date-picker/index.vue)
-
-```vue
-<script setup lang="ts">
-import type { DatePickerDialogDismissReason } from '../../md3e'
-import { ref } from 'wevu'
-import { Md3eButton, Md3eDatePickerDialog } from '../../md3e'
-
-const confirmedDate = ref('')
-const dialogOpen = ref(false)
-const result = ref('尚未确认日期')
-const minDate = '2026-01-01'
-const maxDate = '2027-12-31'
-const disabledDates = ['2026-12-25', '2027-01-01']
-
-function onConfirm(value: string) {
-  result.value = `已确认 ${value}`
-}
-
-function onDismiss(reason: DatePickerDialogDismissReason) {
-  result.value = reason === 'cancel' ? '已取消' : reason === 'scrim' ? '已点击遮罩关闭' : '已返回'
-}
-</script>
-
-<template>
-  <view>
-    <Md3eButton variant="tonal" @tap="dialogOpen = true">{{ confirmedDate || '选择日期' }}</Md3eButton>
-    <text>{{ result }}</text>
-    <Md3eDatePickerDialog
-      v-model="dialogOpen"
-      v-model:date="confirmedDate"
-      :min-date="minDate"
-      :max-date="maxDate"
-      :disabled-dates="disabledDates"
-      @confirm="onConfirm"
-      @dismiss="onDismiss"
-    />
-  </view>
-</template>
-```
 
 ## 主题
 

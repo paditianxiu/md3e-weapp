@@ -37,6 +37,190 @@ import { Md3eChipSet, Md3eFilterChip, Md3eInputChip, Md3eInputChipGroup, Md3eSug
 </script>
 ```
 
+## 示例（摘自示例页）
+
+以下示例中的 `component-demo*` 类来自 [`src/styles/component-demo.css`](../../../src/styles/component-demo.css)，页面私有样式随示例给出。
+
+### 建议回复（SuggestionChip）
+
+来源：[`src/pages/chips/index.vue`](../../../src/pages/chips/index.vue)
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+import { Md3eChipSet, Md3eSuggestionChip } from '../../md3e'
+
+const reply = ref('还未选择回复')
+</script>
+
+<template>
+  <view class="component-demo__section">
+    <text class="component-demo__heading">SuggestionChip</text>
+    <Md3eChipSet aria-label="建议回复">
+      <Md3eSuggestionChip @tap="reply = '好的，没问题'">好的，没问题</Md3eSuggestionChip>
+      <Md3eSuggestionChip variant="elevated" icon="chat" @tap="reply = '稍后回复你'">稍后回复你</Md3eSuggestionChip>
+      <Md3eSuggestionChip icon="lightbulb" disabled>暂不可用</Md3eSuggestionChip>
+    </Md3eChipSet>
+    <text class="component-demo__note">{{ reply }}</text>
+  </view>
+</template>
+
+<style src="../../styles/component-demo.css"></style>
+```
+
+### 筛选与 Expressive 圆角（FilterChip）
+
+来源：[`src/pages/chips/index.vue`](../../../src/pages/chips/index.vue)（合并「FilterChip」与「Expressive 圆角变化」两节）
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+import { Md3eChipSet, Md3eFilterChip } from '../../md3e'
+
+const vegetarian = ref(false)
+const saved = ref(true)
+</script>
+
+<template>
+  <view class="component-demo__section">
+    <text class="component-demo__heading">FilterChip</text>
+    <Md3eChipSet aria-label="筛选条件">
+      <Md3eFilterChip v-model="vegetarian">素食</Md3eFilterChip>
+      <Md3eFilterChip v-model="saved" leading-icon="bookmark">已收藏</Md3eFilterChip>
+      <Md3eFilterChip trailing-icon="arrow_drop_down">更多条件</Md3eFilterChip>
+      <Md3eFilterChip variant="elevated" leading-icon="home">附近</Md3eFilterChip>
+    </Md3eChipSet>
+    <text class="component-demo__note">素食{{ vegetarian ? '已选择' : '未选择' }}，收藏{{ saved ? '已选择' : '未选择' }}</text>
+  </view>
+
+  <view class="component-demo__section">
+    <text class="component-demo__heading">Expressive 圆角变化</text>
+    <Md3eChipSet aria-label="Expressive 筛选">
+      <Md3eFilterChip expressive>默认</Md3eFilterChip>
+      <Md3eFilterChip expressive default-selected>已选择</Md3eFilterChip>
+      <Md3eFilterChip expressive leading-icon="home" trailing-icon="expand_more">位置</Md3eFilterChip>
+      <Md3eFilterChip expressive variant="elevated" leading-icon="favorite">偏好</Md3eFilterChip>
+    </Md3eChipSet>
+    <text class="component-demo__note">默认 12px 圆角，选中为胶囊形，按压时变为 8px 圆角。</text>
+  </view>
+</template>
+
+<style src="../../styles/component-demo.css"></style>
+```
+
+未绑定 `v-model` 的 `Md3eFilterChip` 使用内部状态。
+
+### 多选并可移除的收件人（InputChipGroup）
+
+来源：[`src/pages/chips/index.vue`](../../../src/pages/chips/index.vue)。用到的 `Md3eButton` 见 Button 族文档。
+
+```vue
+<script setup lang="ts">
+import type { ChipValue } from '../../md3e'
+import { ref } from 'wevu'
+import { Md3eButton, Md3eInputChip, Md3eInputChipGroup } from '../../md3e'
+
+const people = ref([
+  { id: 'ada', name: 'Ada Lovelace', initials: 'AL' },
+  { id: 'grace', name: 'Grace Hopper', initials: 'GH' },
+  { id: 'alan', name: 'Alan Turing', initials: 'AT' },
+])
+const selectedPeople = ref<ChipValue[]>(['ada'])
+const removed = ref('')
+
+function removePeople(values: ChipValue[]) {
+  removed.value = people.value.filter(person => values.includes(person.id)).map(person => person.name).join('、')
+  people.value = people.value.filter(person => !values.includes(person.id))
+  selectedPeople.value = selectedPeople.value.filter(value => !values.includes(value))
+}
+
+function resetPeople() {
+  people.value = [
+    { id: 'ada', name: 'Ada Lovelace', initials: 'AL' },
+    { id: 'grace', name: 'Grace Hopper', initials: 'GH' },
+    { id: 'alan', name: 'Alan Turing', initials: 'AT' },
+  ]
+  selectedPeople.value = ['ada']
+  removed.value = ''
+}
+</script>
+
+<template>
+  <view class="component-demo__section">
+    <text class="component-demo__heading">InputChip 与 InputChipGroup</text>
+    <Md3eInputChipGroup
+      v-model="selectedPeople"
+      selection-mode="multiple"
+      expressive
+      removable
+      aria-label="收件人"
+      @remove="removePeople"
+    >
+      <Md3eInputChip
+        v-for="person in people"
+        :key="person.id"
+        :value="person.id"
+        :label="person.name"
+        :avatar-text="person.initials"
+      />
+    </Md3eInputChipGroup>
+    <text class="component-demo__note">{{ people.length }} 位收件人，已选 {{ selectedPeople.length }} 位</text>
+    <text v-if="removed" class="component-demo__note">已移除 {{ removed }}</text>
+    <Md3eButton variant="text" size="xs" @tap="resetPeople">重置收件人</Md3eButton>
+  </view>
+</template>
+
+<style src="../../styles/component-demo.css"></style>
+```
+
+### 单选、禁止清空与仅移除（InputChipGroup）
+
+来源：[`src/pages/chips/index.vue`](../../../src/pages/chips/index.vue)（合并「单选与禁止清空」与「只移除，不选择」两节）
+
+```vue
+<script setup lang="ts">
+import type { ChipValue } from '../../md3e'
+import { ref } from 'wevu'
+import { Md3eInputChip, Md3eInputChipGroup } from '../../md3e'
+
+const priority = ref<ChipValue[]>(['normal'])
+const removed = ref('')
+</script>
+
+<template>
+  <view class="component-demo__section">
+    <text class="component-demo__heading">单选与禁止清空</text>
+    <Md3eInputChipGroup
+      v-model="priority"
+      selection-mode="single"
+      disallow-empty-selection
+      :disabled-values="['urgent']"
+      aria-label="优先级"
+    >
+      <Md3eInputChip value="low" label="低" />
+      <Md3eInputChip value="normal" label="普通" />
+      <Md3eInputChip value="high" label="高" />
+      <Md3eInputChip value="urgent" label="紧急（不可用）" />
+    </Md3eInputChipGroup>
+    <text class="component-demo__note">当前优先级：{{ priority[0] }}</text>
+  </view>
+
+  <view class="component-demo__section">
+    <text class="component-demo__heading">只移除，不选择</text>
+    <Md3eInputChipGroup removable single-line aria-label="已添加的标签" @remove="removed = String($event[0])">
+      <Md3eInputChip value="design" label="设计" leading-icon="palette" />
+      <Md3eInputChip value="travel" label="旅行" leading-icon="flight" />
+      <Md3eInputChip value="work" label="工作" leading-icon="work" :removable="false" />
+    </Md3eInputChipGroup>
+    <text class="component-demo__note">移除事件只发出请求，列表由父组件更新。最近请求：{{ removed || '无' }}</text>
+  </view>
+</template>
+
+<style src="../../styles/component-demo.css"></style>
+```
+
+示例页还包含「禁用与只读」与「深色主题」两节，用法分别为 `disabled` / `read-only` 属性和容器上的 `md3e-theme--dark`。
+
 ## 组件一览
 
 | 组件                 | 源文件                                                                                                | 说明                                                                                                    |
@@ -323,190 +507,6 @@ import { Md3eChipSet, Md3eFilterChip, Md3eInputChip, Md3eInputChipGroup, Md3eSug
 - **按压反馈**：`Md3eChipButton` 与 `Md3eInputChip` 主体通过 `useChipPress` 维护 `md3e-chip--pressed`（`touchstart` 置位，`touchend` 后保留 105ms，`touchcancel`、变为禁用 / 只读或卸载时清除）；`Md3eInputChip` 移除按钮的按压态由原生 `hover-class` 驱动。
 - **无障碍**：`aria-role` 为 `button`（Assist / Suggestion）、`checkbox`（Filter，带 `aria-checked`）；`Md3eInputChip` 主体按组模式为 `button` / `radio` / `checkbox`，可选中时带 `aria-checked`；`aria-label` 回退为 `label`（`Md3eInputChip` 再回退为 `String(value)`）；`Md3eChipSet` 默认 `group`，可传 `aria-role="radiogroup"`。插槽放入非文本内容时请显式提供 `aria-label`。
 - **平台限制**：全部组件 `virtualHost: true`；不使用 `page-container`。`Md3eChipButton` 根节点是原生 `<button size="mini">`（48px 触控区域）；`Md3eInputChip` 根节点是 `view`，内含最多两个原生按钮（主体、移除）。`single-line` 依赖原生 `scroll-view` 处理横向滚动。小程序通过原生按钮和滚动组件处理触摸操作，表单值由绑定状态管理，不含 Web 实现的键盘导航。
-
-## 示例（摘自示例页）
-
-以下示例中的 `component-demo*` 类来自 [`src/styles/component-demo.css`](../../../src/styles/component-demo.css)，页面私有样式随示例给出。
-
-### 建议回复（SuggestionChip）
-
-来源：[`src/pages/chips/index.vue`](../../../src/pages/chips/index.vue)
-
-```vue
-<script setup lang="ts">
-import { ref } from 'wevu'
-import { Md3eChipSet, Md3eSuggestionChip } from '../../md3e'
-
-const reply = ref('还未选择回复')
-</script>
-
-<template>
-  <view class="component-demo__section">
-    <text class="component-demo__heading">SuggestionChip</text>
-    <Md3eChipSet aria-label="建议回复">
-      <Md3eSuggestionChip @tap="reply = '好的，没问题'">好的，没问题</Md3eSuggestionChip>
-      <Md3eSuggestionChip variant="elevated" icon="chat" @tap="reply = '稍后回复你'">稍后回复你</Md3eSuggestionChip>
-      <Md3eSuggestionChip icon="lightbulb" disabled>暂不可用</Md3eSuggestionChip>
-    </Md3eChipSet>
-    <text class="component-demo__note">{{ reply }}</text>
-  </view>
-</template>
-
-<style src="../../styles/component-demo.css"></style>
-```
-
-### 筛选与 Expressive 圆角（FilterChip）
-
-来源：[`src/pages/chips/index.vue`](../../../src/pages/chips/index.vue)（合并「FilterChip」与「Expressive 圆角变化」两节）
-
-```vue
-<script setup lang="ts">
-import { ref } from 'wevu'
-import { Md3eChipSet, Md3eFilterChip } from '../../md3e'
-
-const vegetarian = ref(false)
-const saved = ref(true)
-</script>
-
-<template>
-  <view class="component-demo__section">
-    <text class="component-demo__heading">FilterChip</text>
-    <Md3eChipSet aria-label="筛选条件">
-      <Md3eFilterChip v-model="vegetarian">素食</Md3eFilterChip>
-      <Md3eFilterChip v-model="saved" leading-icon="bookmark">已收藏</Md3eFilterChip>
-      <Md3eFilterChip trailing-icon="arrow_drop_down">更多条件</Md3eFilterChip>
-      <Md3eFilterChip variant="elevated" leading-icon="home">附近</Md3eFilterChip>
-    </Md3eChipSet>
-    <text class="component-demo__note">素食{{ vegetarian ? '已选择' : '未选择' }}，收藏{{ saved ? '已选择' : '未选择' }}</text>
-  </view>
-
-  <view class="component-demo__section">
-    <text class="component-demo__heading">Expressive 圆角变化</text>
-    <Md3eChipSet aria-label="Expressive 筛选">
-      <Md3eFilterChip expressive>默认</Md3eFilterChip>
-      <Md3eFilterChip expressive default-selected>已选择</Md3eFilterChip>
-      <Md3eFilterChip expressive leading-icon="home" trailing-icon="expand_more">位置</Md3eFilterChip>
-      <Md3eFilterChip expressive variant="elevated" leading-icon="favorite">偏好</Md3eFilterChip>
-    </Md3eChipSet>
-    <text class="component-demo__note">默认 12px 圆角，选中为胶囊形，按压时变为 8px 圆角。</text>
-  </view>
-</template>
-
-<style src="../../styles/component-demo.css"></style>
-```
-
-未绑定 `v-model` 的 `Md3eFilterChip` 使用内部状态。
-
-### 多选并可移除的收件人（InputChipGroup）
-
-来源：[`src/pages/chips/index.vue`](../../../src/pages/chips/index.vue)。用到的 `Md3eButton` 见 Button 族文档。
-
-```vue
-<script setup lang="ts">
-import type { ChipValue } from '../../md3e'
-import { ref } from 'wevu'
-import { Md3eButton, Md3eInputChip, Md3eInputChipGroup } from '../../md3e'
-
-const people = ref([
-  { id: 'ada', name: 'Ada Lovelace', initials: 'AL' },
-  { id: 'grace', name: 'Grace Hopper', initials: 'GH' },
-  { id: 'alan', name: 'Alan Turing', initials: 'AT' },
-])
-const selectedPeople = ref<ChipValue[]>(['ada'])
-const removed = ref('')
-
-function removePeople(values: ChipValue[]) {
-  removed.value = people.value.filter(person => values.includes(person.id)).map(person => person.name).join('、')
-  people.value = people.value.filter(person => !values.includes(person.id))
-  selectedPeople.value = selectedPeople.value.filter(value => !values.includes(value))
-}
-
-function resetPeople() {
-  people.value = [
-    { id: 'ada', name: 'Ada Lovelace', initials: 'AL' },
-    { id: 'grace', name: 'Grace Hopper', initials: 'GH' },
-    { id: 'alan', name: 'Alan Turing', initials: 'AT' },
-  ]
-  selectedPeople.value = ['ada']
-  removed.value = ''
-}
-</script>
-
-<template>
-  <view class="component-demo__section">
-    <text class="component-demo__heading">InputChip 与 InputChipGroup</text>
-    <Md3eInputChipGroup
-      v-model="selectedPeople"
-      selection-mode="multiple"
-      expressive
-      removable
-      aria-label="收件人"
-      @remove="removePeople"
-    >
-      <Md3eInputChip
-        v-for="person in people"
-        :key="person.id"
-        :value="person.id"
-        :label="person.name"
-        :avatar-text="person.initials"
-      />
-    </Md3eInputChipGroup>
-    <text class="component-demo__note">{{ people.length }} 位收件人，已选 {{ selectedPeople.length }} 位</text>
-    <text v-if="removed" class="component-demo__note">已移除 {{ removed }}</text>
-    <Md3eButton variant="text" size="xs" @tap="resetPeople">重置收件人</Md3eButton>
-  </view>
-</template>
-
-<style src="../../styles/component-demo.css"></style>
-```
-
-### 单选、禁止清空与仅移除（InputChipGroup）
-
-来源：[`src/pages/chips/index.vue`](../../../src/pages/chips/index.vue)（合并「单选与禁止清空」与「只移除，不选择」两节）
-
-```vue
-<script setup lang="ts">
-import type { ChipValue } from '../../md3e'
-import { ref } from 'wevu'
-import { Md3eInputChip, Md3eInputChipGroup } from '../../md3e'
-
-const priority = ref<ChipValue[]>(['normal'])
-const removed = ref('')
-</script>
-
-<template>
-  <view class="component-demo__section">
-    <text class="component-demo__heading">单选与禁止清空</text>
-    <Md3eInputChipGroup
-      v-model="priority"
-      selection-mode="single"
-      disallow-empty-selection
-      :disabled-values="['urgent']"
-      aria-label="优先级"
-    >
-      <Md3eInputChip value="low" label="低" />
-      <Md3eInputChip value="normal" label="普通" />
-      <Md3eInputChip value="high" label="高" />
-      <Md3eInputChip value="urgent" label="紧急（不可用）" />
-    </Md3eInputChipGroup>
-    <text class="component-demo__note">当前优先级：{{ priority[0] }}</text>
-  </view>
-
-  <view class="component-demo__section">
-    <text class="component-demo__heading">只移除，不选择</text>
-    <Md3eInputChipGroup removable single-line aria-label="已添加的标签" @remove="removed = String($event[0])">
-      <Md3eInputChip value="design" label="设计" leading-icon="palette" />
-      <Md3eInputChip value="travel" label="旅行" leading-icon="flight" />
-      <Md3eInputChip value="work" label="工作" leading-icon="work" :removable="false" />
-    </Md3eInputChipGroup>
-    <text class="component-demo__note">移除事件只发出请求，列表由父组件更新。最近请求：{{ removed || '无' }}</text>
-  </view>
-</template>
-
-<style src="../../styles/component-demo.css"></style>
-```
-
-示例页还包含「禁用与只读」与「深色主题」两节，用法分别为 `disabled` / `read-only` 属性和容器上的 `md3e-theme--dark`。
 
 ## 主题
 

@@ -41,7 +41,12 @@ const catalog = await Promise.all(expected.map(async (id) => {
     }
     return `](${repository}/blob/main/${target})`
   })
-  body = body.replace(/^> .+$/m, (quote) => `${quote}\n\n![${title}在微信开发者工具中的实际渲染](${asset})\n\n[示例源码](${repository}/blob/main/${demo}) · [原始文档](${repository}/blob/main/${upstreamFile})`)
+  body = body.replace(/^```vue\n[\s\S]*?^```/gm, (example) => {
+    // Examples that rely on private modules still need the source tree.
+    if (example.includes("from '../../md3e/")) return example
+    return example.replaceAll("from '../../md3e'", "from '@md3e/ui'")
+  })
+  body = body.replace(/^> .+$/m, (quote) => `${quote}\n\n![${title}在微信开发者工具中的实际渲染](${asset})\n\n[示例源码](${repository}/blob/main/${demo}) · [原始文档](${repository}/blob/main/${upstreamFile})\n\n[安装与配置 \`@md3e/ui\`](../guide/getting-started.md)`)
   return { id, title, description, asset, names, screenshot, body }
 }))
 

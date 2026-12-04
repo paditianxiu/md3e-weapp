@@ -36,6 +36,135 @@ import {
 
 `SegmentedButtonValue` 为 `string | number`，`SegmentedButtonDirection` 为 `'ltr' | 'rtl'`。
 
+## 示例（摘自示例页）
+
+示例中的 `component-demo__*` 类来自示例页公共样式 [`src/styles/component-demo.css`](../../../src/styles/component-demo.css)；`segmented-demo__*` 为示例页私有类，定义在示例页底部的 `<style>` 中。示例页没有引用私有子组件。
+
+### 单选行
+
+来源：[`src/pages/segmented-button/index.vue`](../../../src/pages/segmented-button/index.vue)
+
+```vue
+<script setup lang="ts">
+import type { SegmentedButtonValue } from '../../md3e'
+import { ref } from 'wevu'
+import { Md3eSegmentedButton, Md3eSingleChoiceSegmentedButtonRow } from '../../md3e'
+
+const range = ref<SegmentedButtonValue>('day')
+const ranges = [
+  { value: 'day', label: '日' },
+  { value: 'week', label: '周' },
+  { value: 'month', label: '月' },
+]
+const singleChanges = ref(0)
+</script>
+
+<template>
+  <Md3eSingleChoiceSegmentedButtonRow v-model="range" aria-label="时间范围" @change="singleChanges++">
+    <Md3eSegmentedButton
+      v-for="option in ranges"
+      :key="option.value"
+      :value="option.value"
+      :label="option.label"
+    />
+  </Md3eSingleChoiceSegmentedButtonRow>
+  <text class="component-demo__note">分组变更 {{ singleChanges }} 次。再次点击已选项仍保持选中。</text>
+</template>
+```
+
+### 多选行与图标
+
+来源：[`src/pages/segmented-button/index.vue`](../../../src/pages/segmented-button/index.vue)
+
+```vue
+<script setup lang="ts">
+import type { IconName, SegmentedButtonValue } from '../../md3e'
+import { ref } from 'wevu'
+import { Md3eMultiChoiceSegmentedButtonRow, Md3eSegmentedButton } from '../../md3e'
+
+const filters = ref<SegmentedButtonValue[]>(['saved'])
+const filterOptions: { value: string, label: string, icon: IconName }[] = [
+  { value: 'favorites', label: '收藏', icon: 'star' },
+  { value: 'trending', label: '热门', icon: 'trending_up' },
+  { value: 'saved', label: '已存', icon: 'bookmark' },
+]
+</script>
+
+<template>
+  <Md3eMultiChoiceSegmentedButtonRow v-model="filters" aria-label="内容筛选">
+    <Md3eSegmentedButton
+      v-for="option in filterOptions"
+      :key="option.value"
+      :value="option.value"
+      :label="option.label"
+      :icon="option.icon"
+    />
+  </Md3eMultiChoiceSegmentedButtonRow>
+  <text class="component-demo__note">{{ filters.length ? filters.join('、') : '未选择，可全部取消' }}</text>
+</template>
+```
+
+### 禁用、只读与非受控默认值
+
+来源：[`src/pages/segmented-button/index.vue`](../../../src/pages/segmented-button/index.vue)（示例页用 `Md3eSwitch` 切换 `disabled` / `readOnly`，此处只保留状态）
+
+```vue
+<script setup lang="ts">
+import type { SegmentedButtonValue } from '../../md3e'
+import { ref } from 'wevu'
+import { Md3eSegmentedButton, Md3eSingleChoiceSegmentedButtonRow } from '../../md3e'
+
+const mode = ref<SegmentedButtonValue>('list')
+const disabled = ref(false)
+const readOnly = ref(false)
+const defaultChoice = ref<SegmentedButtonValue>(0)
+</script>
+
+<template>
+  <Md3eSingleChoiceSegmentedButtonRow v-model="mode" :disabled="disabled" :read-only="readOnly" aria-label="浏览方式">
+    <Md3eSegmentedButton value="list" label="列表" />
+    <Md3eSegmentedButton value="grid" label="网格" />
+    <Md3eSegmentedButton value="map" label="地图" disabled />
+  </Md3eSingleChoiceSegmentedButtonRow>
+  <Md3eSingleChoiceSegmentedButtonRow :default-value="0" aria-label="初始数字选项" @change="defaultChoice = $event">
+    <Md3eSegmentedButton :value="0" label="数字 0" />
+    <Md3eSegmentedButton value="0" label="文本 0" />
+  </Md3eSingleChoiceSegmentedButtonRow>
+</template>
+```
+
+`地图` 一项始终禁用；第二行不传 `v-model`，分组自行保存选择，初始为数字 `0`（与文本 `'0'` 是不同选项）。
+
+### 自定义内容与从右向左
+
+来源：[`src/pages/segmented-button/index.vue`](../../../src/pages/segmented-button/index.vue)
+
+```vue
+<script setup lang="ts">
+import type { SegmentedButtonValue } from '../../md3e'
+import { ref } from 'wevu'
+import { Md3eIcon, Md3eSegmentedButton, Md3eSingleChoiceSegmentedButtonRow } from '../../md3e'
+
+const customChoice = ref<SegmentedButtonValue>('star')
+const rtlChoice = ref<SegmentedButtonValue>('first')
+</script>
+
+<template>
+  <Md3eSingleChoiceSegmentedButtonRow v-model="customChoice" aria-label="自定义选项">
+    <Md3eSegmentedButton value="star" label="星标">
+      <template #icon><Md3eIcon name="star" /></template>
+    </Md3eSegmentedButton>
+    <Md3eSegmentedButton value="bookmark"><text>书签</text></Md3eSegmentedButton>
+  </Md3eSingleChoiceSegmentedButtonRow>
+  <Md3eSingleChoiceSegmentedButtonRow v-model="rtlChoice" direction="rtl" aria-label="从右向左排列">
+    <Md3eSegmentedButton value="first" label="第一项" />
+    <Md3eSegmentedButton value="last" label="第二项" />
+  </Md3eSingleChoiceSegmentedButtonRow>
+</template>
+```
+
+RTL 同时翻转端部圆角、图标位置和标签滑动方向。
+
 ## 组件一览
 
 | 组件                                 | 源文件                                                                                                                                  | 说明                                                                                                                               |
@@ -171,135 +300,6 @@ import {
 - RTL：`direction="rtl"` 同时翻转排列方向、端部圆角、图标位置（勾号缩放原点）和标签滑动方向。
 - 无障碍：单选行 `aria-role="radiogroup"` 并带 `aria-orientation="horizontal"`，多选行 `aria-role="group"`；行按状态输出 `aria-disabled`、`aria-readonly`（单选行另有 `aria-required`）。按钮 `aria-role` 在单选行为 `radio`、多选行为 `checkbox`，`aria-label` 回退到 `label`，并输出 `aria-checked`、`aria-disabled`、`aria-readonly`、`aria-required`。
 - 平台：三个组件均 `virtualHost: true`，不渲染额外宿主节点；`Md3eSegmentedButton` 另有 `multipleSlots: true`，根节点为原生 `<button size="mini">`；点击区域 48px；单位均为 `px`。
-
-## 示例（摘自示例页）
-
-示例中的 `component-demo__*` 类来自示例页公共样式 [`src/styles/component-demo.css`](../../../src/styles/component-demo.css)；`segmented-demo__*` 为示例页私有类，定义在示例页底部的 `<style>` 中。示例页没有引用私有子组件。
-
-### 单选行
-
-来源：[`src/pages/segmented-button/index.vue`](../../../src/pages/segmented-button/index.vue)
-
-```vue
-<script setup lang="ts">
-import type { SegmentedButtonValue } from '../../md3e'
-import { ref } from 'wevu'
-import { Md3eSegmentedButton, Md3eSingleChoiceSegmentedButtonRow } from '../../md3e'
-
-const range = ref<SegmentedButtonValue>('day')
-const ranges = [
-  { value: 'day', label: '日' },
-  { value: 'week', label: '周' },
-  { value: 'month', label: '月' },
-]
-const singleChanges = ref(0)
-</script>
-
-<template>
-  <Md3eSingleChoiceSegmentedButtonRow v-model="range" aria-label="时间范围" @change="singleChanges++">
-    <Md3eSegmentedButton
-      v-for="option in ranges"
-      :key="option.value"
-      :value="option.value"
-      :label="option.label"
-    />
-  </Md3eSingleChoiceSegmentedButtonRow>
-  <text class="component-demo__note">分组变更 {{ singleChanges }} 次。再次点击已选项仍保持选中。</text>
-</template>
-```
-
-### 多选行与图标
-
-来源：[`src/pages/segmented-button/index.vue`](../../../src/pages/segmented-button/index.vue)
-
-```vue
-<script setup lang="ts">
-import type { IconName, SegmentedButtonValue } from '../../md3e'
-import { ref } from 'wevu'
-import { Md3eMultiChoiceSegmentedButtonRow, Md3eSegmentedButton } from '../../md3e'
-
-const filters = ref<SegmentedButtonValue[]>(['saved'])
-const filterOptions: { value: string, label: string, icon: IconName }[] = [
-  { value: 'favorites', label: '收藏', icon: 'star' },
-  { value: 'trending', label: '热门', icon: 'trending_up' },
-  { value: 'saved', label: '已存', icon: 'bookmark' },
-]
-</script>
-
-<template>
-  <Md3eMultiChoiceSegmentedButtonRow v-model="filters" aria-label="内容筛选">
-    <Md3eSegmentedButton
-      v-for="option in filterOptions"
-      :key="option.value"
-      :value="option.value"
-      :label="option.label"
-      :icon="option.icon"
-    />
-  </Md3eMultiChoiceSegmentedButtonRow>
-  <text class="component-demo__note">{{ filters.length ? filters.join('、') : '未选择，可全部取消' }}</text>
-</template>
-```
-
-### 禁用、只读与非受控默认值
-
-来源：[`src/pages/segmented-button/index.vue`](../../../src/pages/segmented-button/index.vue)（示例页用 `Md3eSwitch` 切换 `disabled` / `readOnly`，此处只保留状态）
-
-```vue
-<script setup lang="ts">
-import type { SegmentedButtonValue } from '../../md3e'
-import { ref } from 'wevu'
-import { Md3eSegmentedButton, Md3eSingleChoiceSegmentedButtonRow } from '../../md3e'
-
-const mode = ref<SegmentedButtonValue>('list')
-const disabled = ref(false)
-const readOnly = ref(false)
-const defaultChoice = ref<SegmentedButtonValue>(0)
-</script>
-
-<template>
-  <Md3eSingleChoiceSegmentedButtonRow v-model="mode" :disabled="disabled" :read-only="readOnly" aria-label="浏览方式">
-    <Md3eSegmentedButton value="list" label="列表" />
-    <Md3eSegmentedButton value="grid" label="网格" />
-    <Md3eSegmentedButton value="map" label="地图" disabled />
-  </Md3eSingleChoiceSegmentedButtonRow>
-  <Md3eSingleChoiceSegmentedButtonRow :default-value="0" aria-label="初始数字选项" @change="defaultChoice = $event">
-    <Md3eSegmentedButton :value="0" label="数字 0" />
-    <Md3eSegmentedButton value="0" label="文本 0" />
-  </Md3eSingleChoiceSegmentedButtonRow>
-</template>
-```
-
-`地图` 一项始终禁用；第二行不传 `v-model`，分组自行保存选择，初始为数字 `0`（与文本 `'0'` 是不同选项）。
-
-### 自定义内容与从右向左
-
-来源：[`src/pages/segmented-button/index.vue`](../../../src/pages/segmented-button/index.vue)
-
-```vue
-<script setup lang="ts">
-import type { SegmentedButtonValue } from '../../md3e'
-import { ref } from 'wevu'
-import { Md3eIcon, Md3eSegmentedButton, Md3eSingleChoiceSegmentedButtonRow } from '../../md3e'
-
-const customChoice = ref<SegmentedButtonValue>('star')
-const rtlChoice = ref<SegmentedButtonValue>('first')
-</script>
-
-<template>
-  <Md3eSingleChoiceSegmentedButtonRow v-model="customChoice" aria-label="自定义选项">
-    <Md3eSegmentedButton value="star" label="星标">
-      <template #icon><Md3eIcon name="star" /></template>
-    </Md3eSegmentedButton>
-    <Md3eSegmentedButton value="bookmark"><text>书签</text></Md3eSegmentedButton>
-  </Md3eSingleChoiceSegmentedButtonRow>
-  <Md3eSingleChoiceSegmentedButtonRow v-model="rtlChoice" direction="rtl" aria-label="从右向左排列">
-    <Md3eSegmentedButton value="first" label="第一项" />
-    <Md3eSegmentedButton value="last" label="第二项" />
-  </Md3eSingleChoiceSegmentedButtonRow>
-</template>
-```
-
-RTL 同时翻转端部圆角、图标位置和标签滑动方向。
 
 ## 主题
 

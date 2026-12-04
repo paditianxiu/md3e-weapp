@@ -9,7 +9,7 @@ English | [简体中文](README.md)
   </picture>
 </h1>
 
-Built on [weapp-vite](https://vite.weapp.dev/) and [wevu](https://vite.weapp.dev/wevu/) · 35 component families · 60 components
+Built on [weapp-vite](https://vite.weapp.dev/) and [wevu](https://vite.weapp.dev/wevu/) · 35 component families · 60 components · [npm package `@md3e/ui`](https://www.npmjs.com/package/@md3e/ui)
 
 <p>
   <a href="#quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/button-quick-start-en-dark.svg"><img height="52" src="docs/images/icons/button-quick-start-en-light.svg" alt="Quick Start"></picture></a>
@@ -272,13 +272,50 @@ Every component family ships with a demo page. The screenshots below come from r
 
 ## Quick start
 
-### Requirements
+### Install from npm
 
-- Node.js `^22.23.4 || ^24.22.1 || >=26.12.1`
-- pnpm (the `pnpm-workspace.yaml` uses the pnpm ≥ 12.11.0 `skills` config)
-- [WeChat DevTools](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html), signed in with its service port enabled
+Run either command in a WeChat Mini Program project built with weapp-vite and wevu.
 
-### Install and run
+```bash
+pnpm add @md3e/ui
+# or
+npm install @md3e/ui
+```
+
+Use weapp-vite and wevu versions matching `^7.12.2`, and enable `glass-easel` in your app config. Follow the [package README](npm/README.md) to configure native slot context and WXSS output.
+
+Import the theme in the global styles of `app.vue`.
+
+```vue
+<style>
+@import '@md3e/ui/theme.css';
+</style>
+```
+
+Import the components you need in each page.
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+import { Md3eButton } from '@md3e/ui'
+
+const saved = ref(false)
+</script>
+
+<template>
+  <Md3eButton v-model:selected="saved" variant="tonal" aria-label="Save">
+    {{ saved ? 'Saved' : 'Save' }}
+  </Md3eButton>
+</template>
+```
+
+### Migrate from a source copy
+
+Change component and type imports to `@md3e/ui` and the app's theme import to `@md3e/ui/theme.css`. You can remove the old `src/md3e/` copy once the app no longer references it. If you customized the source or used internal modules, check those changes against the public package API first.
+
+### Run the repository demo
+
+Clone the repository and run these commands at its root. The demo requires Node.js `^22.23.4 || ^24.22.1 || >=26.12.1`, pnpm ≥ 12.11.0, and WeChat DevTools with its service port enabled.
 
 ```bash
 pnpm install          # Install dependencies; the postinstall runs weapp-vite prepare
@@ -292,49 +329,6 @@ pnpm open             # Open WeChat DevTools (imports the root project.config.js
 
 DevTools runs in guest mode (`appid` is `touristappid`), so the demo app previews without extra setup.
 
-### Using the components in your project
-
-See the [package README](npm/README.md) for npm installation and the [release guide](docs/releasing.md) for publishing and OIDC setup. You can also copy the source directly.
-
-1. Your project must be based on `weapp-vite` + `wevu` (Vue single-file components).
-2. Copy the entire [`src/md3e/`](src/md3e/) directory into your `src/`.
-3. Import the theme in your app entry.
-
-```vue
-<!-- app.vue -->
-<script setup lang="ts">
-import autoRoutes from 'weapp-vite/auto-routes'
-
-defineAppJson({
-  pages: autoRoutes.pages,
-  subPackages: autoRoutes.subPackages,
-  window: {
-    navigationBarTitleText: 'md3e',
-    navigationBarBackgroundColor: '#fdf7ff',
-    navigationBarTextStyle: 'black',
-  },
-})
-</script>
-
-<style>
-@import './md3e/theme.css';
-
-page {
-  color: #1d1b20;
-  background: #fdf7ff;
-}
-</style>
-```
-
-All components and types are imported from the `md3e` barrel:
-
-```vue
-<script setup lang="ts">
-import type { IconName } from '../md3e'
-import { Md3eButton, Md3eIcon } from '../md3e'
-</script>
-```
-
 ### Theming
 
 Theme tokens live in [`src/md3e/theme.css`](src/md3e/theme.css). Add `md3e-theme--dark` to any container to switch every component inside it to dark; component-level variables such as `--md3e-button-icon-size` or `--md3e-progress-color` can be overridden on ancestor containers.
@@ -347,7 +341,7 @@ Theme tokens live in [`src/md3e/theme.css`](src/md3e/theme.css). Add `md3e-theme
 
 ## Component usage
 
-The examples below are taken from the demo pages; the full API (props, events, slots, CSS variables, behavior) lives in the [component docs](docs/ai/README.md#component-index).
+The examples below are adapted from the demo pages and use imports from `@md3e/ui`. Find the full API, including props, events, slots, CSS variables and behavior, in the [component docs](docs/ai/README.md#组件索引).
 
 ### Actions
 
@@ -362,7 +356,7 @@ Five variants, five sizes, round / square; passing `v-model:selected` turns it i
 ```vue
 <script setup lang="ts">
 import { ref } from 'wevu'
-import { Md3eButton } from '../md3e'
+import { Md3eButton } from '@md3e/ui'
 
 const saved = ref(false)
 </script>
@@ -629,9 +623,9 @@ Close via scrim, drag down or system back; `@dismiss` receives `scrim`, `swipe`,
 
 ```vue
 <script setup lang="ts">
-import type { RadioValue } from '../md3e'
+import type { RadioValue } from '@md3e/ui'
 import { ref } from 'wevu'
-import { Md3eRadio, Md3eRadioGroup } from '../md3e'
+import { Md3eRadio, Md3eRadioGroup } from '@md3e/ui'
 
 const channel = ref<RadioValue>('email')
 </script>
@@ -933,9 +927,9 @@ Put the list in the default slot; reset the state in `finally` when the request 
 
 ```vue
 <script setup lang="ts">
-import type { NavigationDestination, NavigationKey } from '../md3e'
+import type { NavigationDestination, NavigationKey } from '@md3e/ui'
 import { ref } from 'wevu'
-import { Md3eNavigationBar, Md3eShortNavigationBar } from '../md3e'
+import { Md3eNavigationBar, Md3eShortNavigationBar } from '@md3e/ui'
 
 const destination = ref<NavigationKey>('home')
 const destinations: NavigationDestination[] = [
@@ -963,9 +957,9 @@ All three reuse the navigation bar's `NavigationDestination[]` and single-value 
 
 ```vue
 <script setup lang="ts">
-import type { NavigationDestination, NavigationKey } from '../md3e'
+import type { NavigationDestination, NavigationKey } from '@md3e/ui'
 import { ref } from 'wevu'
-import { Md3eIconButton, Md3eModalWideNavigationRail, Md3eWideNavigationRail } from '../md3e'
+import { Md3eIconButton, Md3eModalWideNavigationRail, Md3eWideNavigationRail } from '@md3e/ui'
 
 const destination = ref<NavigationKey>('home')
 const expanded = ref(false)
@@ -1060,6 +1054,7 @@ The development server and production build both generate website assets from th
 
 | Document | Content |
 | --- | --- |
+| [Package README](npm/README.md) · [Release guide](docs/releasing.md) | npm setup and publishing workflow |
 | [`docs/ai/README.md`](docs/ai/README.md) | Component index: usage, sources and demo pages for 35 families |
 | [`docs/ai/components/`](docs/ai/components/) | Full API, behavior and demo-page code per family |
 | [`docs/ai/CONVENTIONS.md`](docs/ai/CONVENTIONS.md) | Structure, authoring rules, verification, known pitfalls |

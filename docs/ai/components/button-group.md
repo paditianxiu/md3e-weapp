@@ -30,6 +30,89 @@ import { Md3eButtonGroup, Md3eButtonGroupItem } from '../../md3e'
 
 `ButtonGroupValue` 为 `string | number`；`ButtonGroupSelectionChange` 为 `{ value: ButtonGroupValue, selected: boolean, values: ButtonGroupValue[] }`。`size`、`shape` 与按钮外观沿用 [`button`](./button.md) 的 `ButtonSize`、`ButtonShape`、`ButtonVariant`。
 
+## 示例（摘自示例页）
+
+示例中的 `component-demo__*` 类来自示例页公共样式 [`src/styles/component-demo.css`](../../../src/styles/component-demo.css)；示例页没有引用私有子组件或私有样式。
+
+### 标准式操作组
+
+来源：[`src/pages/button-group/index.vue`](../../../src/pages/button-group/index.vue)
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+import { Md3eButtonGroup, Md3eButtonGroupItem } from '../../md3e'
+
+const groupAction = ref('')
+const groupActions = ['复制', '转发', '存档']
+</script>
+
+<template>
+  <Md3eButtonGroup button-variant="tonal" aria-label="快捷操作" @action="groupAction = `已点按 ${$event}`">
+    <Md3eButtonGroupItem v-for="item in groupActions" :key="item" :value="item">
+      {{ item }}
+    </Md3eButtonGroupItem>
+  </Md3eButtonGroup>
+  <text v-if="groupAction" class="component-demo__note">{{ groupAction }}</text>
+</template>
+```
+
+### 连接式单选
+
+来源：[`src/pages/button-group/index.vue`](../../../src/pages/button-group/index.vue)
+
+```vue
+<script setup lang="ts">
+import type { ButtonGroupValue } from '../../md3e'
+import { ref } from 'wevu'
+import { Md3eButtonGroup, Md3eButtonGroupItem } from '../../md3e'
+
+const period = ref<ButtonGroupValue[]>(['week'])
+const periods = [
+  { value: 'day', label: '日' },
+  { value: 'week', label: '周' },
+  { value: 'month', label: '月' },
+]
+</script>
+
+<template>
+  <Md3eButtonGroup v-model="period" variant="connected" selection-mode="single" disallow-empty-selection aria-label="时间范围">
+    <Md3eButtonGroupItem v-for="item in periods" :key="item.value" :value="item.value">
+      {{ item.label }}
+    </Md3eButtonGroupItem>
+  </Md3eButtonGroup>
+</template>
+```
+
+### 连接式多选
+
+来源：[`src/pages/button-group/index.vue`](../../../src/pages/button-group/index.vue)
+
+```vue
+<script setup lang="ts">
+import type { ButtonGroupValue } from '../../md3e'
+import { ref } from 'wevu'
+import { Md3eButtonGroup, Md3eButtonGroupItem, Md3eIcon } from '../../md3e'
+
+const filters = ref<ButtonGroupValue[]>(['photo'])
+</script>
+
+<template>
+  <Md3eButtonGroup v-model="filters" variant="connected" shape="square" button-variant="tonal" selection-mode="multiple" aria-label="文件类型">
+    <Md3eButtonGroupItem value="photo">
+      <template #icon>
+        <Md3eIcon name="image" :fill="filters.includes('photo')" />
+      </template>
+      图片
+    </Md3eButtonGroupItem>
+    <Md3eButtonGroupItem value="video">视频</Md3eButtonGroupItem>
+    <Md3eButtonGroupItem value="audio" disabled>音频</Md3eButtonGroupItem>
+  </Md3eButtonGroup>
+</template>
+```
+
+图标通过 `filters.includes('photo')` 跟随选中状态填充；`音频` 一项单独禁用。
+
 ## 组件一览
 
 | 组件                  | 源文件                                                                                            | 说明                                                                                                                                 |
@@ -134,89 +217,6 @@ import { Md3eButtonGroup, Md3eButtonGroupItem } from '../../md3e'
 - 无障碍：组的 `aria-role` 在 `single` 时为 `radiogroup`，其余为 `group`；`single` 模式下每个按钮为 `aria-role="radio"` 并输出 `aria-checked`，`multiple` 模式下输出 `aria-pressed`。
 - `Item` 放在分组之外时回退为默认值（`size` `s`、`shape` `round`、`selectionMode` `none`、外观 `filled`），表现为只发出 `tap` 的普通按钮。
 - 平台：两个组件均 `virtualHost: true`，不渲染额外宿主节点；触控区域来自 `Md3eButton`（高度至少 48px）；单位均为 `px`。连接式的两端圆角由 `:first-child` / `:last-child` 决定，分组内不要放置 `Md3eButtonGroupItem` 以外的子节点。
-
-## 示例（摘自示例页）
-
-示例中的 `component-demo__*` 类来自示例页公共样式 [`src/styles/component-demo.css`](../../../src/styles/component-demo.css)；示例页没有引用私有子组件或私有样式。
-
-### 标准式操作组
-
-来源：[`src/pages/button-group/index.vue`](../../../src/pages/button-group/index.vue)
-
-```vue
-<script setup lang="ts">
-import { ref } from 'wevu'
-import { Md3eButtonGroup, Md3eButtonGroupItem } from '../../md3e'
-
-const groupAction = ref('')
-const groupActions = ['复制', '转发', '存档']
-</script>
-
-<template>
-  <Md3eButtonGroup button-variant="tonal" aria-label="快捷操作" @action="groupAction = `已点按 ${$event}`">
-    <Md3eButtonGroupItem v-for="item in groupActions" :key="item" :value="item">
-      {{ item }}
-    </Md3eButtonGroupItem>
-  </Md3eButtonGroup>
-  <text v-if="groupAction" class="component-demo__note">{{ groupAction }}</text>
-</template>
-```
-
-### 连接式单选
-
-来源：[`src/pages/button-group/index.vue`](../../../src/pages/button-group/index.vue)
-
-```vue
-<script setup lang="ts">
-import type { ButtonGroupValue } from '../../md3e'
-import { ref } from 'wevu'
-import { Md3eButtonGroup, Md3eButtonGroupItem } from '../../md3e'
-
-const period = ref<ButtonGroupValue[]>(['week'])
-const periods = [
-  { value: 'day', label: '日' },
-  { value: 'week', label: '周' },
-  { value: 'month', label: '月' },
-]
-</script>
-
-<template>
-  <Md3eButtonGroup v-model="period" variant="connected" selection-mode="single" disallow-empty-selection aria-label="时间范围">
-    <Md3eButtonGroupItem v-for="item in periods" :key="item.value" :value="item.value">
-      {{ item.label }}
-    </Md3eButtonGroupItem>
-  </Md3eButtonGroup>
-</template>
-```
-
-### 连接式多选
-
-来源：[`src/pages/button-group/index.vue`](../../../src/pages/button-group/index.vue)
-
-```vue
-<script setup lang="ts">
-import type { ButtonGroupValue } from '../../md3e'
-import { ref } from 'wevu'
-import { Md3eButtonGroup, Md3eButtonGroupItem, Md3eIcon } from '../../md3e'
-
-const filters = ref<ButtonGroupValue[]>(['photo'])
-</script>
-
-<template>
-  <Md3eButtonGroup v-model="filters" variant="connected" shape="square" button-variant="tonal" selection-mode="multiple" aria-label="文件类型">
-    <Md3eButtonGroupItem value="photo">
-      <template #icon>
-        <Md3eIcon name="image" :fill="filters.includes('photo')" />
-      </template>
-      图片
-    </Md3eButtonGroupItem>
-    <Md3eButtonGroupItem value="video">视频</Md3eButtonGroupItem>
-    <Md3eButtonGroupItem value="audio" disabled>音频</Md3eButtonGroupItem>
-  </Md3eButtonGroup>
-</template>
-```
-
-图标通过 `filters.includes('photo')` 跟随选中状态填充；`音频` 一项单独禁用。
 
 ## 主题
 

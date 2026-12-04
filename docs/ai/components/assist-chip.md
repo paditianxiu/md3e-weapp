@@ -28,6 +28,108 @@ import { Md3eAssistChip, Md3eChipSet } from '../../md3e'
 
 `Md3eChipSet` 的 API 见 [`chips.md`](./chips.md)。
 
+## 示例（摘自示例页）
+
+以下示例中的 `component-demo*` 类来自 [`src/styles/component-demo.css`](../../../src/styles/component-demo.css)，页面私有样式随示例给出。
+
+### 描边与阴影变体
+
+来源：[`src/pages/assist-chip/index.vue`](../../../src/pages/assist-chip/index.vue)
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+import { Md3eAssistChip, Md3eChipSet } from '../../md3e'
+
+const action = ref('点击标签执行操作')
+</script>
+
+<template>
+  <view class="component-demo__section">
+    <text class="component-demo__heading">描边与阴影</text>
+    <Md3eChipSet aria-label="快捷操作">
+      <Md3eAssistChip leading-icon="event" @tap="action = '已添加到日历'">添加到日历</Md3eAssistChip>
+      <Md3eAssistChip variant="elevated" leading-icon="bookmark" @tap="action = '已保存'">保存</Md3eAssistChip>
+      <Md3eAssistChip @tap="action = '已分享'">分享</Md3eAssistChip>
+    </Md3eChipSet>
+    <text class="component-demo__note">{{ action }}</text>
+  </view>
+</template>
+
+<style src="../../styles/component-demo.css"></style>
+```
+
+### 图标、标签与禁用
+
+来源：[`src/pages/assist-chip/index.vue`](../../../src/pages/assist-chip/index.vue)（合并「图标和标签」与「禁用」两节）
+
+```vue
+<script setup lang="ts">
+import { Md3eAssistChip, Md3eChipSet } from '../../md3e'
+</script>
+
+<template>
+  <view class="component-demo__section">
+    <text class="component-demo__heading">图标和标签</text>
+    <Md3eChipSet aria-label="常用工具">
+      <Md3eAssistChip label="设置" leading-icon="settings" />
+      <Md3eAssistChip label="查看路线" leading-icon="map" trailing-icon="arrow_forward" />
+      <Md3eAssistChip label="展开详情" trailing-icon="expand_more" />
+    </Md3eChipSet>
+  </view>
+
+  <view class="component-demo__section">
+    <text class="component-demo__heading">禁用</text>
+    <Md3eChipSet aria-label="不可用操作">
+      <Md3eAssistChip disabled leading-icon="event">添加到日历</Md3eAssistChip>
+      <Md3eAssistChip disabled variant="elevated" leading-icon="bookmark">保存</Md3eAssistChip>
+    </Md3eChipSet>
+  </view>
+</template>
+
+<style src="../../styles/component-demo.css"></style>
+```
+
+### 横向滚动与深色主题
+
+来源：[`src/pages/assist-chip/index.vue`](../../../src/pages/assist-chip/index.vue)（合并「横向滚动 ChipSet」与「深色主题」两节）
+
+```vue
+<script setup lang="ts">
+import { Md3eAssistChip, Md3eChipSet } from '../../md3e'
+</script>
+
+<template>
+  <view class="component-demo__section">
+    <text class="component-demo__heading">横向滚动 ChipSet</text>
+    <Md3eChipSet single-line aria-label="横向快捷操作">
+      <Md3eAssistChip leading-icon="event">添加到日历</Md3eAssistChip>
+      <Md3eAssistChip leading-icon="map">查看路线</Md3eAssistChip>
+      <Md3eAssistChip leading-icon="share">分享给朋友</Md3eAssistChip>
+      <Md3eAssistChip leading-icon="bookmark">保存至收藏</Md3eAssistChip>
+    </Md3eChipSet>
+  </view>
+
+  <view class="component-demo__section assist-chip-demo__dark md3e-theme--dark">
+    <text class="component-demo__heading">深色主题</text>
+    <Md3eChipSet aria-label="深色快捷操作">
+      <Md3eAssistChip leading-icon="event">日程</Md3eAssistChip>
+      <Md3eAssistChip variant="elevated" leading-icon="favorite">收藏</Md3eAssistChip>
+      <Md3eAssistChip disabled>不可用</Md3eAssistChip>
+    </Md3eChipSet>
+  </view>
+</template>
+
+<style src="../../styles/component-demo.css"></style>
+
+<style>
+.assist-chip-demo__dark {
+  color: var(--md3e-color-on-surface);
+  background: var(--md3e-color-surface-container-low);
+}
+</style>
+```
+
 ## 组件一览
 
 | 组件             | 源文件                                                                                | 说明                                                                                                         |
@@ -137,108 +239,6 @@ import { Md3eAssistChip, Md3eChipSet } from '../../md3e'
 - 按压反馈：`Md3eChipButton` 通过 `useChipPress` 维护 `md3e-chip--pressed`（`touchstart` 置位，`touchend` 后保留 105ms，`touchcancel`、变为禁用或卸载时清除）。
 - 无障碍：`aria-role="button"`；`aria-label` 回退为 `label`；禁用时带 `aria-disabled="true"`。
 - 平台限制：`virtualHost: true`；不使用 `page-container`。根节点是原生 `<button size="mini">`，触控区域高 48px，可见表面高 32px；标签文字单行显示并省略。排布（自动换行或 `single-line` 横向滚动）由 `Md3eChipSet` 负责。
-
-## 示例（摘自示例页）
-
-以下示例中的 `component-demo*` 类来自 [`src/styles/component-demo.css`](../../../src/styles/component-demo.css)，页面私有样式随示例给出。
-
-### 描边与阴影变体
-
-来源：[`src/pages/assist-chip/index.vue`](../../../src/pages/assist-chip/index.vue)
-
-```vue
-<script setup lang="ts">
-import { ref } from 'wevu'
-import { Md3eAssistChip, Md3eChipSet } from '../../md3e'
-
-const action = ref('点击标签执行操作')
-</script>
-
-<template>
-  <view class="component-demo__section">
-    <text class="component-demo__heading">描边与阴影</text>
-    <Md3eChipSet aria-label="快捷操作">
-      <Md3eAssistChip leading-icon="event" @tap="action = '已添加到日历'">添加到日历</Md3eAssistChip>
-      <Md3eAssistChip variant="elevated" leading-icon="bookmark" @tap="action = '已保存'">保存</Md3eAssistChip>
-      <Md3eAssistChip @tap="action = '已分享'">分享</Md3eAssistChip>
-    </Md3eChipSet>
-    <text class="component-demo__note">{{ action }}</text>
-  </view>
-</template>
-
-<style src="../../styles/component-demo.css"></style>
-```
-
-### 图标、标签与禁用
-
-来源：[`src/pages/assist-chip/index.vue`](../../../src/pages/assist-chip/index.vue)（合并「图标和标签」与「禁用」两节）
-
-```vue
-<script setup lang="ts">
-import { Md3eAssistChip, Md3eChipSet } from '../../md3e'
-</script>
-
-<template>
-  <view class="component-demo__section">
-    <text class="component-demo__heading">图标和标签</text>
-    <Md3eChipSet aria-label="常用工具">
-      <Md3eAssistChip label="设置" leading-icon="settings" />
-      <Md3eAssistChip label="查看路线" leading-icon="map" trailing-icon="arrow_forward" />
-      <Md3eAssistChip label="展开详情" trailing-icon="expand_more" />
-    </Md3eChipSet>
-  </view>
-
-  <view class="component-demo__section">
-    <text class="component-demo__heading">禁用</text>
-    <Md3eChipSet aria-label="不可用操作">
-      <Md3eAssistChip disabled leading-icon="event">添加到日历</Md3eAssistChip>
-      <Md3eAssistChip disabled variant="elevated" leading-icon="bookmark">保存</Md3eAssistChip>
-    </Md3eChipSet>
-  </view>
-</template>
-
-<style src="../../styles/component-demo.css"></style>
-```
-
-### 横向滚动与深色主题
-
-来源：[`src/pages/assist-chip/index.vue`](../../../src/pages/assist-chip/index.vue)（合并「横向滚动 ChipSet」与「深色主题」两节）
-
-```vue
-<script setup lang="ts">
-import { Md3eAssistChip, Md3eChipSet } from '../../md3e'
-</script>
-
-<template>
-  <view class="component-demo__section">
-    <text class="component-demo__heading">横向滚动 ChipSet</text>
-    <Md3eChipSet single-line aria-label="横向快捷操作">
-      <Md3eAssistChip leading-icon="event">添加到日历</Md3eAssistChip>
-      <Md3eAssistChip leading-icon="map">查看路线</Md3eAssistChip>
-      <Md3eAssistChip leading-icon="share">分享给朋友</Md3eAssistChip>
-      <Md3eAssistChip leading-icon="bookmark">保存至收藏</Md3eAssistChip>
-    </Md3eChipSet>
-  </view>
-
-  <view class="component-demo__section assist-chip-demo__dark md3e-theme--dark">
-    <text class="component-demo__heading">深色主题</text>
-    <Md3eChipSet aria-label="深色快捷操作">
-      <Md3eAssistChip leading-icon="event">日程</Md3eAssistChip>
-      <Md3eAssistChip variant="elevated" leading-icon="favorite">收藏</Md3eAssistChip>
-      <Md3eAssistChip disabled>不可用</Md3eAssistChip>
-    </Md3eChipSet>
-  </view>
-</template>
-
-<style src="../../styles/component-demo.css"></style>
-
-<style>
-.assist-chip-demo__dark {
-  color: var(--md3e-color-on-surface);
-  background: var(--md3e-color-surface-container-low);
-}
-</style>
-```
 
 ## 主题
 

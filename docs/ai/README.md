@@ -3,6 +3,8 @@
 本目录是 md3e-weapp 的 AI 文档体系：说明有哪些组件、每个组件怎么用，并按现有示例页给出可直接使用的代码。
 入口就是本文件。组件的每个属性、事件、插槽与 CSS 变量都以源码为准，文档只是源码的结构化说明。
 
+在已有的 weapp-vite + wevu 项目中，可安装 `@md3e/ui`。安装步骤、宿主配置和迁移方式见 [接入指南](../../apps/site/guide/getting-started.md)。
+
 ## 阅读顺序
 
 1. 本文件：了解文档体系、通用约定与组件索引。
@@ -19,11 +21,11 @@
 | [`CONVENTIONS.md`](./CONVENTIONS.md) | 目录结构、组件编写规范、示例页规范、构建与验证、生成文件、已知陷阱          |
 | [`web-runtime.md`](./web-runtime.md) | Web 运行时在本仓库上的已知问题（实测于 2026-12-01）                         |
 | [`_TEMPLATE.md`](./_TEMPLATE.md)     | 组件文档模板与写作规则                                                      |
-| `components/<family>.md`             | 一个组件族一份：用途、导入、组件一览、API、行为与约束、示例、主题、已知限制 |
+| `components/<family>.md`             | 一个组件族一份：用途、导入、示例、组件一览、API、行为与约束、主题、已知限制 |
 
 ## 通用约定速查
 
-- **导入**：全部组件与类型从桶文件 `src/md3e` 导入。示例页位于 `src/pages/<family>/`，因此写 `from '../../md3e'`；按你所在文件的深度调整相对路径。
+- **导入**：npm 用户从 `@md3e/ui` 导入公开组件和类型。本目录摘录的代码使用仓库示例页的相对路径 `../../md3e`，复制到使用 npm 包的项目时将它替换为 `@md3e/ui`，并参考示例说明处理仓库私有模块和演示样式。
 - **运行时**：`ref`、`computed`、`watch`、`onDetached` 等一律从 `wevu` 导入。
 - **`v-model`**：`modelValue` 为 `null` 或省略 → 非受控，`default-value` 仅挂载时读取；用户操作先发 `update:modelValue`，再发语义事件（`change`、`action`、`selection-change` 等）；外部改值不触发语义事件；数字 `0` 与字符串 `'0'` 不同。
 - **禁用与只读**：`disabled` 改变外观并阻止交互；`read-only` 保留正常外观、阻止交互。两者都不触发事件，外部仍可更新值。
@@ -80,8 +82,8 @@
 
 ## 使用组件时的检查清单
 
-- [ ] 已从 `src/md3e` 导入组件与所需类型。
-- [ ] 应用入口已引入 `md3e/theme.css`（见 [`CONVENTIONS.md`](./CONVENTIONS.md) 第 5 节）。
+- [ ] 已从 `@md3e/ui` 导入组件和类型，或在仓库示例中从 `src/md3e` 导入。
+- [ ] 应用入口已引入 `@md3e/ui/theme.css`，或在仓库示例中引入 `./md3e/theme.css`。
 - [ ] 需要用户操作反馈的地方提供了 `aria-label`。
 - [ ] 使用弹层组件时，同一页面只放一个实例。
 - [ ] 写法与示例页一致；不确定时回到 [`src/pages/<family>/index.vue`](../../src/pages/) 对照真实代码。

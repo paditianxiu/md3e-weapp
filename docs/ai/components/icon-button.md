@@ -26,109 +26,6 @@ import { Md3eIconButton } from '../../md3e'
 </script>
 ```
 
-## 组件一览
-
-| 组件             | 源文件                                                                                | 说明                                                                                                                                                                  |
-| ---------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Md3eIconButton` | [`src/md3e/icon-button/IconButton.vue`](../../../src/md3e/icon-button/IconButton.vue) | 公开组件，内部渲染 `Md3eIcon`。类型见 [`types.ts`](../../../src/md3e/icon-button/types.ts)，样式见 [`icon-button.css`](../../../src/md3e/icon-button/icon-button.css) |
-
-## API
-
-### Md3eIconButton
-
-#### Props
-
-| 属性              | 类型                                                                    | 默认值       | 说明                                                                                              |
-| ----------------- | ----------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------- |
-| `icon`            | `IconName`                                                              | —            | 图标名称。未传入时为 `undefined`，不渲染内置图标（可改用默认插槽）                                |
-| `selectedIcon`    | `IconName`                                                              | —            | 选中时替换 `icon`。未传入时为 `undefined`，选中后填充原图标                                       |
-| `variant`         | `IconButtonVariant` = `'standard' \| 'filled' \| 'tonal' \| 'outlined'` | `'standard'` | 外观，见「外观与配色」                                                                            |
-| `size`            | `IconButtonSize` = `'xs' \| 's' \| 'm' \| 'l' \| 'xl'`                  | `'s'`        | 尺寸，见「尺寸」                                                                                  |
-| `width`           | `IconButtonWidth` = `'narrow' \| 'default' \| 'wide'`                   | `'default'`  | 宽度档位：由图标及两侧留白组成                                                                    |
-| `shape`           | `IconButtonShape` = `'round' \| 'square'`                               | `'round'`    | 形状。切换按钮选中后变为另一种形状                                                                |
-| `vibrant`         | `boolean`                                                               | —            | 让 `standard` / `outlined` 使用主题颜色；默认 `false`（继承周围内容颜色），未传入时为 `undefined` |
-| `disabled`        | `boolean`                                                               | —            | 禁止点按与切换，并显示禁用样式。默认 `false`，未传入时为 `undefined`                              |
-| `selected`        | `boolean \| null`                                                       | `null`       | 受控选中值。传入布尔值即成为切换按钮，以父组件传入的值为准                                        |
-| `defaultSelected` | `boolean \| null`                                                       | `null`       | 独立切换按钮的初始状态，显式 `false` 也启用切换。仅在 `selected` 为 `null` / 省略时生效           |
-| `ariaLabel`       | `string`                                                                | —            | 读屏名称，应始终提供。未传入时为 `undefined`，此时没有 `aria-label`                               |
-
-#### Emits
-
-| 事件              | 参数                                    | 触发时机                                                             |
-| ----------------- | --------------------------------------- | -------------------------------------------------------------------- |
-| `update:selected` | `(selected: boolean)`                   | 仅切换按钮：点按后第一个发出                                         |
-| `change`          | `(selected: boolean)`                   | 仅切换按钮：紧随 `update:selected`，接收用户切换后的布尔值           |
-| `tap`             | `(event: WechatMiniprogram.TouchEvent)` | 每次未禁用的点按最后发出（切换与非切换模式都有），参数为微信触摸事件 |
-
-#### Slots
-
-| 插槽      | 作用域参数                            | 说明                                                                                                                   |
-| --------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `default` | `{ selected: boolean, size: number }` | 替换内置图标。`selected` 为当前选中态，`size` 为当前尺寸对应的图标像素值（见「尺寸」），自定义图标可据此同步填充和尺寸 |
-
-#### CSS 变量与尺寸
-
-`--md3e-icon-button-internal-*` 系列定义在组件根节点上，随 `variant` / `size` / `width` / 状态计算，下表列出其含义与默认值：
-
-| 变量                                                              | 作用                                   | 默认值 / 说明                                                                                         |
-| ----------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `--md3e-button-icon-size`                                         | 图标尺寸，插槽中的 `Md3eIcon` 自动继承 | `xs` 为 `20px`，`s` / `m` 为 `24px`，`l` 为 `32px`，`xl` 为 `40px`                                    |
-| `--md3e-icon-button-internal-height`                              | 可见高度                               | `40px`，随 `size` 变化                                                                                |
-| `--md3e-icon-button-internal-space-narrow` / `-default` / `-wide` | 三档宽度的单侧留白                     | 见「尺寸」                                                                                            |
-| `--md3e-icon-button-internal-space`                               | 当前单侧留白                           | 取自对应 `width` 档位                                                                                 |
-| `--md3e-icon-button-internal-width`                               | 可见宽度                               | `图标尺寸 + 留白 × 2`                                                                                 |
-| `--md3e-icon-button-internal-round`                               | 圆形圆角                               | `min(宽度, 高度) / 2`                                                                                 |
-| `--md3e-icon-button-internal-square`                              | 方形圆角                               | `12px`；`m` 为 `16px`；`l` / `xl` 为 `28px`                                                           |
-| `--md3e-icon-button-internal-pressed-radius`                      | 按压圆角                               | `8px`；`m` 为 `12px`；`l` / `xl` 为 `16px`                                                            |
-| `--md3e-icon-button-internal-radius`                              | 当前圆角                               | 默认取 `-round`；方形或选中时取 `-square`；方形且选中时取 `-round`；触摸 / 按压时取 `-pressed-radius` |
-| `--md3e-icon-button-internal-container`                           | 容器色                                 | 透明；`filled` 为 `primary`，`tonal` 为 `secondary-container`                                         |
-| `--md3e-icon-button-internal-content`                             | 内容色（图标与状态层）                 | `currentcolor`；见「外观与配色」                                                                      |
-| `--md3e-icon-button-internal-outline`                             | 内描边                                 | `none`；`outlined` 为 `inset 0 0 0 <宽度> <颜色>`                                                     |
-| `--md3e-icon-button-internal-outline-width`                       | 描边宽度                               | `1px`；`l` 为 `2px`，`xl` 为 `3px`                                                                    |
-| `--md3e-icon-button-internal-outline-color`                       | 描边颜色                               | `currentcolor`；`outlined` + `vibrant` 为 `outline-variant`                                           |
-| `--md3e-icon-button-internal-container-opacity`                   | 容器不透明度                           | `1`；禁用的 `filled` / `tonal` / 选中的 `outlined` 为 `0.1`                                           |
-| `--md3e-icon-button-internal-content-opacity`                     | 图标不透明度                           | `1`；禁用时 `0.38`                                                                                    |
-| `--md3e-icon-button-internal-outline-opacity`                     | 描边不透明度                           | `1`；禁用时 `0.38`                                                                                    |
-| `--md3e-icon-button-internal-state-opacity`                       | 状态层不透明度                         | `0`；触摸 / 按压时 `0.1`                                                                              |
-
-消费的主题 token（定义于 [`src/md3e/theme.css`](../../../src/md3e/theme.css)）：`--md3e-color-primary`、`--md3e-color-on-primary`、`--md3e-color-secondary`、`--md3e-color-on-secondary`、`--md3e-color-secondary-container`、`--md3e-color-on-secondary-container`、`--md3e-color-surface-container`、`--md3e-color-on-surface`、`--md3e-color-on-surface-variant`、`--md3e-color-outline-variant`、`--md3e-color-inverse-surface`、`--md3e-color-inverse-on-surface`。
-
-尺寸（可见表面 = `.md3e-icon-button__surface`）：
-
-| `size`      | 图标尺寸（插槽 `size`） | 可见高度 | 单侧留白 narrow / default / wide | 可见宽度 narrow / default / wide | 方形圆角 / 按压圆角 | 描边宽度 |
-| ----------- | ----------------------- | -------- | -------------------------------- | -------------------------------- | ------------------- | -------- |
-| `xs`        | 20px                    | 32px     | 4px / 6px / 10px                 | 28px / 32px / 40px               | 12px / 8px          | 1px      |
-| `s`（默认） | 24px                    | 40px     | 4px / 8px / 14px                 | 32px / 40px / 52px               | 12px / 8px          | 1px      |
-| `m`         | 24px                    | 56px     | 12px / 16px / 24px               | 48px / 56px / 72px               | 16px / 12px         | 1px      |
-| `l`         | 32px                    | 96px     | 16px / 32px / 48px               | 64px / 96px / 128px              | 28px / 16px         | 2px      |
-| `xl`        | 40px                    | 136px    | 32px / 48px / 72px               | 104px / 136px / 184px            | 28px / 16px         | 3px      |
-
-原生 `<button>` 的 `min-width` / `min-height` 均为 `48px`，可见表面居中其中：较小尺寸仍保留至少 48px 的触控区域。
-
-外观与配色（颜色均指 `--md3e-color-*` token）：
-
-| `variant`  | 常规 / 未选中                                                                                                                    | 选中（切换按钮）                                 |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| `standard` | 透明容器；图标继承周围文字颜色，`vibrant` 时为 `on-surface-variant`                                                              | 图标为 `primary`                                 |
-| `filled`   | 容器 `primary`、图标 `on-primary`；作为切换按钮未选中时为 `surface-container` / `on-surface-variant`                             | `primary` / `on-primary`                         |
-| `tonal`    | 容器 `secondary-container`、图标 `on-secondary-container`                                                                        | `secondary` / `on-secondary`                     |
-| `outlined` | 透明容器、`currentcolor` 内描边（`vibrant` 时为 `outline-variant`）、图标继承周围文字颜色（`vibrant` 时为 `on-surface-variant`） | `inverse-surface` / `inverse-on-surface`，无描边 |
-
-禁用状态：图标与描边不透明度 `0.38`（内容色回退为 `currentcolor`）；`filled`、`tonal` 与选中的 `outlined` 容器为 `on-surface`、不透明度 `0.1`；`vibrant`、`filled`、`tonal` 与选中的 `outlined` 的图标色为 `on-surface`。
-
-尺寸和形状参考 `m3exp-web`，小程序使用 CSS 过渡呈现变化（圆角 200ms `cubic-bezier(0.2, 0, 0, 1)`，颜色 150ms，状态层 105ms）。
-
-## 行为与约束
-
-- 切换模式：`selected` 为布尔值（受控），或 `defaultSelected` 为布尔值（独立）时进入。受控状态以父组件传入的 `selected` 为准，组件只发出 `update:selected`；独立模式用 `defaultSelected === true` 初始化内部状态，之后自行保存。
-- 事件顺序：切换时先发出 `update:selected`，再发出 `change` 和 `tap`；非切换按钮只有 `tap`。`disabled` 时不发出任何事件。
-- `tap` 以 `@tap.stop` 绑定，不向父节点冒泡。
-- 选中图标：`selected-icon` 仅在选中时替换 `icon`；未设置时选中后填充原图标。
-- 形状：圆形按钮选中后变为方形，方形按钮选中后变为圆形，按压时使用更小的圆角。
-- 按压反馈：原生 `hover-class="md3e-icon-button--touching"`（`hover-start-time` 0、`hover-stay-time` 80）；`touchstart` 立即置按压态，`touchend` 后保留 105ms，`touchcancel` 与 `disabled` 变为 `true` 时清除。
-- 无障碍：按钮统一设置 `aria-role="button"` 并通过 `aria-label` 提供读屏名称（没有内容回退，必须显式传入）；切换模式输出 `aria-pressed`；禁用时输出 `aria-disabled="true"`。图标与状态层 `aria-hidden`。
-- 平台：`virtualHost: true`，组件不渲染额外宿主节点；根节点为原生 `<button size="mini">`；触控区域两个方向均至少 48px，可见表面可以更小；单位均为 `px`。
-
 ## 示例（摘自示例页）
 
 示例中的 `component-demo__*` 类来自示例页公共样式 [`src/styles/component-demo.css`](../../../src/styles/component-demo.css)；`icon-button-demo__*` 为示例页私有类，定义在示例页底部的 `<style>` 中。示例页没有引用私有子组件。
@@ -261,6 +158,109 @@ import { Md3eIcon, Md3eIconButton } from '../../md3e'
 ```
 
 插槽接收 `selected` 和 `size`，使自定义图标跟随状态和尺寸。
+
+## 组件一览
+
+| 组件             | 源文件                                                                                | 说明                                                                                                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Md3eIconButton` | [`src/md3e/icon-button/IconButton.vue`](../../../src/md3e/icon-button/IconButton.vue) | 公开组件，内部渲染 `Md3eIcon`。类型见 [`types.ts`](../../../src/md3e/icon-button/types.ts)，样式见 [`icon-button.css`](../../../src/md3e/icon-button/icon-button.css) |
+
+## API
+
+### Md3eIconButton
+
+#### Props
+
+| 属性              | 类型                                                                    | 默认值       | 说明                                                                                              |
+| ----------------- | ----------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------- |
+| `icon`            | `IconName`                                                              | —            | 图标名称。未传入时为 `undefined`，不渲染内置图标（可改用默认插槽）                                |
+| `selectedIcon`    | `IconName`                                                              | —            | 选中时替换 `icon`。未传入时为 `undefined`，选中后填充原图标                                       |
+| `variant`         | `IconButtonVariant` = `'standard' \| 'filled' \| 'tonal' \| 'outlined'` | `'standard'` | 外观，见「外观与配色」                                                                            |
+| `size`            | `IconButtonSize` = `'xs' \| 's' \| 'm' \| 'l' \| 'xl'`                  | `'s'`        | 尺寸，见「尺寸」                                                                                  |
+| `width`           | `IconButtonWidth` = `'narrow' \| 'default' \| 'wide'`                   | `'default'`  | 宽度档位：由图标及两侧留白组成                                                                    |
+| `shape`           | `IconButtonShape` = `'round' \| 'square'`                               | `'round'`    | 形状。切换按钮选中后变为另一种形状                                                                |
+| `vibrant`         | `boolean`                                                               | —            | 让 `standard` / `outlined` 使用主题颜色；默认 `false`（继承周围内容颜色），未传入时为 `undefined` |
+| `disabled`        | `boolean`                                                               | —            | 禁止点按与切换，并显示禁用样式。默认 `false`，未传入时为 `undefined`                              |
+| `selected`        | `boolean \| null`                                                       | `null`       | 受控选中值。传入布尔值即成为切换按钮，以父组件传入的值为准                                        |
+| `defaultSelected` | `boolean \| null`                                                       | `null`       | 独立切换按钮的初始状态，显式 `false` 也启用切换。仅在 `selected` 为 `null` / 省略时生效           |
+| `ariaLabel`       | `string`                                                                | —            | 读屏名称，应始终提供。未传入时为 `undefined`，此时没有 `aria-label`                               |
+
+#### Emits
+
+| 事件              | 参数                                    | 触发时机                                                             |
+| ----------------- | --------------------------------------- | -------------------------------------------------------------------- |
+| `update:selected` | `(selected: boolean)`                   | 仅切换按钮：点按后第一个发出                                         |
+| `change`          | `(selected: boolean)`                   | 仅切换按钮：紧随 `update:selected`，接收用户切换后的布尔值           |
+| `tap`             | `(event: WechatMiniprogram.TouchEvent)` | 每次未禁用的点按最后发出（切换与非切换模式都有），参数为微信触摸事件 |
+
+#### Slots
+
+| 插槽      | 作用域参数                            | 说明                                                                                                                   |
+| --------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `default` | `{ selected: boolean, size: number }` | 替换内置图标。`selected` 为当前选中态，`size` 为当前尺寸对应的图标像素值（见「尺寸」），自定义图标可据此同步填充和尺寸 |
+
+#### CSS 变量与尺寸
+
+`--md3e-icon-button-internal-*` 系列定义在组件根节点上，随 `variant` / `size` / `width` / 状态计算，下表列出其含义与默认值：
+
+| 变量                                                              | 作用                                   | 默认值 / 说明                                                                                         |
+| ----------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `--md3e-button-icon-size`                                         | 图标尺寸，插槽中的 `Md3eIcon` 自动继承 | `xs` 为 `20px`，`s` / `m` 为 `24px`，`l` 为 `32px`，`xl` 为 `40px`                                    |
+| `--md3e-icon-button-internal-height`                              | 可见高度                               | `40px`，随 `size` 变化                                                                                |
+| `--md3e-icon-button-internal-space-narrow` / `-default` / `-wide` | 三档宽度的单侧留白                     | 见「尺寸」                                                                                            |
+| `--md3e-icon-button-internal-space`                               | 当前单侧留白                           | 取自对应 `width` 档位                                                                                 |
+| `--md3e-icon-button-internal-width`                               | 可见宽度                               | `图标尺寸 + 留白 × 2`                                                                                 |
+| `--md3e-icon-button-internal-round`                               | 圆形圆角                               | `min(宽度, 高度) / 2`                                                                                 |
+| `--md3e-icon-button-internal-square`                              | 方形圆角                               | `12px`；`m` 为 `16px`；`l` / `xl` 为 `28px`                                                           |
+| `--md3e-icon-button-internal-pressed-radius`                      | 按压圆角                               | `8px`；`m` 为 `12px`；`l` / `xl` 为 `16px`                                                            |
+| `--md3e-icon-button-internal-radius`                              | 当前圆角                               | 默认取 `-round`；方形或选中时取 `-square`；方形且选中时取 `-round`；触摸 / 按压时取 `-pressed-radius` |
+| `--md3e-icon-button-internal-container`                           | 容器色                                 | 透明；`filled` 为 `primary`，`tonal` 为 `secondary-container`                                         |
+| `--md3e-icon-button-internal-content`                             | 内容色（图标与状态层）                 | `currentcolor`；见「外观与配色」                                                                      |
+| `--md3e-icon-button-internal-outline`                             | 内描边                                 | `none`；`outlined` 为 `inset 0 0 0 <宽度> <颜色>`                                                     |
+| `--md3e-icon-button-internal-outline-width`                       | 描边宽度                               | `1px`；`l` 为 `2px`，`xl` 为 `3px`                                                                    |
+| `--md3e-icon-button-internal-outline-color`                       | 描边颜色                               | `currentcolor`；`outlined` + `vibrant` 为 `outline-variant`                                           |
+| `--md3e-icon-button-internal-container-opacity`                   | 容器不透明度                           | `1`；禁用的 `filled` / `tonal` / 选中的 `outlined` 为 `0.1`                                           |
+| `--md3e-icon-button-internal-content-opacity`                     | 图标不透明度                           | `1`；禁用时 `0.38`                                                                                    |
+| `--md3e-icon-button-internal-outline-opacity`                     | 描边不透明度                           | `1`；禁用时 `0.38`                                                                                    |
+| `--md3e-icon-button-internal-state-opacity`                       | 状态层不透明度                         | `0`；触摸 / 按压时 `0.1`                                                                              |
+
+消费的主题 token（定义于 [`src/md3e/theme.css`](../../../src/md3e/theme.css)）：`--md3e-color-primary`、`--md3e-color-on-primary`、`--md3e-color-secondary`、`--md3e-color-on-secondary`、`--md3e-color-secondary-container`、`--md3e-color-on-secondary-container`、`--md3e-color-surface-container`、`--md3e-color-on-surface`、`--md3e-color-on-surface-variant`、`--md3e-color-outline-variant`、`--md3e-color-inverse-surface`、`--md3e-color-inverse-on-surface`。
+
+尺寸（可见表面 = `.md3e-icon-button__surface`）：
+
+| `size`      | 图标尺寸（插槽 `size`） | 可见高度 | 单侧留白 narrow / default / wide | 可见宽度 narrow / default / wide | 方形圆角 / 按压圆角 | 描边宽度 |
+| ----------- | ----------------------- | -------- | -------------------------------- | -------------------------------- | ------------------- | -------- |
+| `xs`        | 20px                    | 32px     | 4px / 6px / 10px                 | 28px / 32px / 40px               | 12px / 8px          | 1px      |
+| `s`（默认） | 24px                    | 40px     | 4px / 8px / 14px                 | 32px / 40px / 52px               | 12px / 8px          | 1px      |
+| `m`         | 24px                    | 56px     | 12px / 16px / 24px               | 48px / 56px / 72px               | 16px / 12px         | 1px      |
+| `l`         | 32px                    | 96px     | 16px / 32px / 48px               | 64px / 96px / 128px              | 28px / 16px         | 2px      |
+| `xl`        | 40px                    | 136px    | 32px / 48px / 72px               | 104px / 136px / 184px            | 28px / 16px         | 3px      |
+
+原生 `<button>` 的 `min-width` / `min-height` 均为 `48px`，可见表面居中其中：较小尺寸仍保留至少 48px 的触控区域。
+
+外观与配色（颜色均指 `--md3e-color-*` token）：
+
+| `variant`  | 常规 / 未选中                                                                                                                    | 选中（切换按钮）                                 |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `standard` | 透明容器；图标继承周围文字颜色，`vibrant` 时为 `on-surface-variant`                                                              | 图标为 `primary`                                 |
+| `filled`   | 容器 `primary`、图标 `on-primary`；作为切换按钮未选中时为 `surface-container` / `on-surface-variant`                             | `primary` / `on-primary`                         |
+| `tonal`    | 容器 `secondary-container`、图标 `on-secondary-container`                                                                        | `secondary` / `on-secondary`                     |
+| `outlined` | 透明容器、`currentcolor` 内描边（`vibrant` 时为 `outline-variant`）、图标继承周围文字颜色（`vibrant` 时为 `on-surface-variant`） | `inverse-surface` / `inverse-on-surface`，无描边 |
+
+禁用状态：图标与描边不透明度 `0.38`（内容色回退为 `currentcolor`）；`filled`、`tonal` 与选中的 `outlined` 容器为 `on-surface`、不透明度 `0.1`；`vibrant`、`filled`、`tonal` 与选中的 `outlined` 的图标色为 `on-surface`。
+
+尺寸和形状参考 `m3exp-web`，小程序使用 CSS 过渡呈现变化（圆角 200ms `cubic-bezier(0.2, 0, 0, 1)`，颜色 150ms，状态层 105ms）。
+
+## 行为与约束
+
+- 切换模式：`selected` 为布尔值（受控），或 `defaultSelected` 为布尔值（独立）时进入。受控状态以父组件传入的 `selected` 为准，组件只发出 `update:selected`；独立模式用 `defaultSelected === true` 初始化内部状态，之后自行保存。
+- 事件顺序：切换时先发出 `update:selected`，再发出 `change` 和 `tap`；非切换按钮只有 `tap`。`disabled` 时不发出任何事件。
+- `tap` 以 `@tap.stop` 绑定，不向父节点冒泡。
+- 选中图标：`selected-icon` 仅在选中时替换 `icon`；未设置时选中后填充原图标。
+- 形状：圆形按钮选中后变为方形，方形按钮选中后变为圆形，按压时使用更小的圆角。
+- 按压反馈：原生 `hover-class="md3e-icon-button--touching"`（`hover-start-time` 0、`hover-stay-time` 80）；`touchstart` 立即置按压态，`touchend` 后保留 105ms，`touchcancel` 与 `disabled` 变为 `true` 时清除。
+- 无障碍：按钮统一设置 `aria-role="button"` 并通过 `aria-label` 提供读屏名称（没有内容回退，必须显式传入）；切换模式输出 `aria-pressed`；禁用时输出 `aria-disabled="true"`。图标与状态层 `aria-hidden`。
+- 平台：`virtualHost: true`，组件不渲染额外宿主节点；根节点为原生 `<button size="mini">`；触控区域两个方向均至少 48px，可见表面可以更小；单位均为 `px`。
 
 ## 主题
 

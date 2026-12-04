@@ -46,6 +46,25 @@ import { <组件> } from '../../md3e'
 </script>
 ```
 
+## 示例（摘自示例页）
+
+### <示例标题>
+
+来源：[`src/pages/<family>/index.vue`](../../../src/pages/<family>/index.vue)
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+// ...
+</script>
+
+<template>
+  <!-- ... -->
+</template>
+```
+
+<2–4 个示例，覆盖该组件族的主要用法；每个示例可独立复制使用。>
+
 ## 组件一览
 
 | 组件        | 源文件                        | 说明                     |
@@ -89,25 +108,6 @@ import { <组件> } from '../../md3e'
 - 事件触发顺序；禁用、只读时是否触发。
 - 无障碍：`aria-label`、`aria-role` 的默认值与建议。
 - 平台限制：`page-container`、每页一个实例、`virtualHost`、触控区域。
-
-## 示例（摘自示例页）
-
-### <示例标题>
-
-来源：[`src/pages/<family>/index.vue`](../../../src/pages/<family>/index.vue)
-
-```vue
-<script setup lang="ts">
-import { ref } from 'wevu'
-// ...
-</script>
-
-<template>
-  <!-- ... -->
-</template>
-```
-
-<2–4 个示例，覆盖该组件族的主要用法；每个示例可独立复制使用。>
 
 ## 主题
 

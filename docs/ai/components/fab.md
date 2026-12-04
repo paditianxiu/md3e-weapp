@@ -31,150 +31,6 @@ import { Md3eExtendedFab, Md3eFab } from '../../md3e'
 </script>
 ```
 
-## 组件一览
-
-| 组件              | 源文件                                                                                    | 说明                                                                                                                                                                                                  |
-| ----------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Md3eFab`         | [`src/md3e/fab/Fab.vue`](../../../src/md3e/fab/Fab.vue)                                   | 公开组件，图标 FAB                                                                                                                                                                                    |
-| `Md3eExtendedFab` | [`src/md3e/extended-fab/ExtendedFab.vue`](../../../src/md3e/extended-fab/ExtendedFab.vue) | 公开组件，带文字的扩展 FAB                                                                                                                                                                            |
-| `Md3eFabButton`   | [`src/md3e/fab/FabButton.vue`](../../../src/md3e/fab/FabButton.vue)                       | 内部实现组件，不对外导出。`Md3eFab`、`Md3eExtendedFab` 与 [`Md3eFabMenu`](./fab-menu.md) 共用；样式在 [`fab.css`](../../../src/md3e/fab/fab.css)，类型在 [`types.ts`](../../../src/md3e/fab/types.ts) |
-
-## API
-
-### Md3eFab
-
-#### Props
-
-| 属性        | 类型                                                                                                                           | 默认值                | 说明                                                                                                                 |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `icon`      | `IconName`                                                                                                                     | `'add'`               | Material Symbols 图标名称                                                                                            |
-| `size`      | `FabSize`（`'small' \| 'baseline' \| 'medium' \| 'large'`）                                                                    | `'baseline'`          | 尺寸。`baseline` 56px、`medium` 80px、`large` 96px；`small` 40px 是为兼容保留的尺寸，源码注释建议优先使用 `baseline` |
-| `color`     | `FabColor`（`'primary-container' \| 'secondary-container' \| 'tertiary-container' \| 'primary' \| 'secondary' \| 'tertiary'`） | `'primary-container'` | 配色，同时决定容器色与内容色                                                                                         |
-| `ariaLabel` | `string`                                                                                                                       | —                     | 按钮的 `aria-label`。未传入时为 `undefined`。`Md3eFab` 没有可见文字，应始终提供                                      |
-
-#### Emits
-
-| 事件  | 参数                                    | 触发时机                                                                                       |
-| ----- | --------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `tap` | `(event: WechatMiniprogram.TouchEvent)` | 用户点击按钮。来自原生 `button` 的 `tap`（已阻止冒泡）。组件没有 `disabled` 属性，事件始终触发 |
-
-#### Slots
-
-模板中没有 `<slot>`，组件不接受插槽内容；图标只能通过 `icon` 指定。
-
-#### CSS 变量与尺寸
-
-`Md3eFab` 的样式全部来自 [`fab.css`](../../../src/md3e/fab/fab.css)，尺寸规则如下：
-
-| `size`             | 可见表面（宽 = 高） | 圆角 | 图标尺寸 |
-| ------------------ | ------------------- | ---- | -------- |
-| `small`            | 40px                | 12px | 24px     |
-| `baseline`（默认） | 56px                | 16px | 24px     |
-| `medium`           | 80px                | 20px | 28px     |
-| `large`            | 96px                | 28px | 36px     |
-
-原生 `<button>` 被重置为 `display: inline-flex; flex: none; min-width: 48px; min-height: 48px`，因此 40px 的兼容尺寸仍有不小于 48px 的触控区域。阴影固定为 `0 1px 3px rgb(0 0 0 / 30%), 0 4px 8px 3px rgb(0 0 0 / 15%)`，对应参考版三级高度；按压时叠加内容色状态层（透明度 0.1，过渡 105ms `ease-out`）。
-
-组件通过一组内部变量驱动样式：
-
-| 变量                                | 作用                                               | 默认值 / 说明                                                                         |
-| ----------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `--md3e-fab-internal-size`          | 可见表面边长                                       | `baseline` 56px；`small` 40px；`medium` 80px；`large` 96px                            |
-| `--md3e-fab-internal-radius`        | 表面圆角                                           | `baseline` 16px；`small` 12px；`medium` 20px；`large` 28px                            |
-| `--md3e-fab-internal-container`     | 表面背景色                                         | `var(--md3e-color-primary-container)`；由 `color` 切换为对应的 `--md3e-color-*` token |
-| `--md3e-fab-internal-content`       | 图标与文字颜色，同时是状态层颜色（`currentcolor`） | `var(--md3e-color-on-primary-container)`；由 `color` 切换为对应的 token               |
-| `--md3e-fab-internal-state-opacity` | 状态层透明度                                       | 0；按压（`md3e-fab--pressed`）或触摸（`md3e-fab--touching`）时 0.1                    |
-
-可覆盖的是这些内部变量引用的主题 token：`--md3e-color-primary`、`--md3e-color-on-primary`、`--md3e-color-primary-container`、`--md3e-color-on-primary-container`，以及 `secondary`、`tertiary` 的同名四组，共 12 个，可在祖先容器上覆盖。
-
-### Md3eExtendedFab
-
-#### Props
-
-| 属性         | 类型                                                  | 默认值                | 说明                                                                                                |
-| ------------ | ----------------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------- |
-| `label`      | `string`                                              | 必填                  | 操作文案。收起后仍作为按钮的读屏名称                                                                |
-| `icon`       | `IconName`                                            | —                     | 可选前缀图标。未传入时为 `undefined`，显示纯文字按钮；纯文字按钮始终保持展开                        |
-| `size`       | `ExtendedFabSize`（`'small' \| 'medium' \| 'large'`） | `'small'`             | 高度。`small` 56px、`medium` 80px、`large` 96px；`small` 在内部映射为 `Md3eFabButton` 的 `baseline` |
-| `color`      | `FabColor`                                            | `'primary-container'` | 同 `Md3eFab`                                                                                        |
-| `isExpanded` | `boolean`                                             | `true`                | 默认 `true`。设为 `false` 时收起文字，只保留图标                                                    |
-| `ariaLabel`  | `string`                                              | —                     | 覆盖 `label` 的读屏名称。未传入时为 `undefined`，读屏名称回退为 `label`                             |
-
-#### Emits
-
-| 事件  | 参数                                    | 触发时机                                                                                       |
-| ----- | --------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `tap` | `(event: WechatMiniprogram.TouchEvent)` | 用户点击按钮。来自原生 `button` 的 `tap`（已阻止冒泡）。组件没有 `disabled` 属性，事件始终触发 |
-
-#### Slots
-
-模板中没有 `<slot>`，组件不接受插槽内容；文字只能通过 `label` 指定。
-
-#### CSS 变量与尺寸
-
-扩展形态（`Md3eFabButton` 的 `extended`）的文字排版随 `size` 变化，数据来自 [`fab.css`](../../../src/md3e/fab/fab.css)：
-
-| `size`          | 高度 / 圆角 | 起始 / 结束内边距 | 图标与文字间距 | 文字（字号 / 行高 / 字重 / 字距） |
-| --------------- | ----------- | ----------------- | -------------- | --------------------------------- |
-| `small`（默认） | 56px / 16px | 16px / 16px       | 8px            | 16px / 24px / 500 / 0.2px         |
-| `medium`        | 80px / 20px | 26px / 26px       | 12px           | 22px / 28px / 400 / 0             |
-| `large`         | 96px / 28px | 28px / 28px       | 16px           | 24px / 32px / 400 / 0             |
-
-对应的内部变量：
-
-| 变量                                                                    | 作用                                      | 默认值 / 说明                                          |
-| ----------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------ |
-| `--md3e-fab-internal-leading` / `--md3e-fab-internal-trailing`          | 起始 / 结束内边距                         | 16px；`medium` 26px；`large` 28px                      |
-| `--md3e-fab-internal-gap`                                               | 图标与文字间距（通过 `text-indent` 实现） | 8px；`medium` 12px；`large` 16px                       |
-| `--md3e-fab-internal-font-size` / `--md3e-fab-internal-line-height`     | 文字字号 / 行高                           | 16px / 24px；`medium` 22px / 28px；`large` 24px / 32px |
-| `--md3e-fab-internal-weight` / `--md3e-fab-internal-tracking`           | 文字字重 / 字距                           | 500 / 0.2px；`medium` 与 `large` 为 400 / 0            |
-| `--md3e-fab-internal-label-track` / `--md3e-fab-internal-label-opacity` | 文字列的网格轨道 / 文字透明度             | 展开 `1fr` / 1；收起 `0fr` / 0                         |
-
-文字使用 `font-family: Roboto, system-ui, sans-serif`，`white-space: nowrap`，溢出隐藏。
-
-### Md3eFabButton
-
-内部实现组件，不对外导出。以下属性仅供理解 `Md3eFab`、`Md3eExtendedFab` 与 `Md3eFabMenu` 的共用行为，业务代码不要直接使用。
-
-#### Props
-
-| 属性            | 类型              | 默认值                | 说明                                                                                                                                          |
-| --------------- | ----------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `size`          | `FabSize`         | `'baseline'`          | 同 `Md3eFab`                                                                                                                                  |
-| `color`         | `FabColor`        | `'primary-container'` | 同 `Md3eFab`                                                                                                                                  |
-| `icon`          | `IconName`        | —                     | 未传入时为 `undefined`                                                                                                                        |
-| `label`         | `string`          | —                     | 文字。未传入时为 `undefined`                                                                                                                  |
-| `ariaLabel`     | `string`          | —                     | 未传入时为 `undefined`。按钮的 `aria-label` 为 `ariaLabel \|\| label`                                                                         |
-| `extended`      | `boolean`         | 默认 `false`          | 提供即为 `true`，进入带文字的扩展形态                                                                                                         |
-| `expanded`      | `boolean`         | `true`                | 默认 `true`，文字是否展开                                                                                                                     |
-| `menuOpen`      | `boolean \| null` | `null`                | `null` 表示普通按钮；非 `null` 时进入菜单模式：渲染关闭图标，输出 `aria-haspopup="menu"` 与 `aria-expanded`，展开时尺寸固定为 56px、圆角 28px |
-| `menuCloseIcon` | `IconName`        | `'close'`             | 菜单模式下展开后显示的图标                                                                                                                    |
-
-#### Emits
-
-| 事件  | 参数                                    | 触发时机                                                                            |
-| ----- | --------------------------------------- | ----------------------------------------------------------------------------------- |
-| `tap` | `(event: WechatMiniprogram.TouchEvent)` | 原生 `button` 的 `tap`（已阻止冒泡）。`Md3eFab` 与 `Md3eExtendedFab` 原样转发该事件 |
-
-#### Slots
-
-模板中没有 `<slot>`，不接受插槽内容。
-
-#### CSS 变量与尺寸
-
-样式即上文 `Md3eFab` 与 `Md3eExtendedFab` 两节的表格，均定义在 [`fab.css`](../../../src/md3e/fab/fab.css)。所有 `--md3e-fab-internal-*` 变量都由组件根元素按 `size`、`color` 与状态自行声明，属于内部实现，不能通过祖先容器覆盖；要调整配色请使用 `color` 属性，或覆盖祖先容器上的主题 token。
-
-## 行为与约束
-
-- **组成**：`Md3eFab` 与 `Md3eExtendedFab` 都是 `Md3eFabButton` 的薄封装，自身没有状态。`Md3eFab` 直接转发属性；`Md3eExtendedFab` 固定传入 `extended`，并把 `size="small"` 映射为 `baseline`。
-- **展开 / 收起**：`Md3eFabButton` 只在「扩展形态、`expanded` 为 `false` 且提供了 `icon`」时收起文字。因此纯文字的 `Md3eExtendedFab` 会忽略 `is-expanded="false"`。收起时文字视图设为 `aria-hidden`，但按钮的 `aria-label` 仍取自 `label`，读屏名称不丢失。
-- **过渡**：展开收起使用 250ms 的 `grid-template-columns` 过渡（`cubic-bezier(0.2, 0, 0, 1)`）与 150ms 的文字淡入淡出（`ease-out`），连续切换会从当前过渡状态继续。
-- **按压反馈**：`touchstart` 立即进入按压态，`touchend` 后 105ms 释放，`touchcancel` 立即释放；同时叠加原生 `hover-class`（`hover-start-time` 0、`hover-stay-time` 80）。组件卸载时清理计时器。
-- **事件**：只有 `tap`。两个公开组件都没有 `disabled`、`loading` 之类的属性，事件不会被组件拦截。
-- **无障碍**：根节点是原生 `button`，固定 `aria-role="button"`；`aria-label` 为 `ariaLabel || label`；图标与状态层设为 `aria-hidden="true"`。`aria-haspopup` / `aria-expanded` 只在菜单模式（`menuOpen !== null`）下输出，由 `Md3eFabMenu` 使用。
-- **定位**：组件按 `inline-flex` 参与文档流，不做悬浮定位。布局和悬浮位置由页面控制，例如在定位容器内用 `position: absolute; inset-inline-end: 16px; bottom: 16px` 放置。把 `scroll-view` 的 `@scroll` 或页面滚动位置映射到 `is-expanded` 即可实现滚动收起（见下方示例）。
-- **平台限制**：三个组件都声明 `options: { virtualHost: true }`，不渲染额外宿主节点。根节点是原生 `<button size="mini">`，通过 `.md3e-fab.md3e-fab` 提升选择器优先级以覆盖 style v2 的默认按钮样式。未使用 `page-container`。
-
 ## 示例（摘自示例页）
 
 示例中的 `component-demo__*` 类来自示例页公共样式 [`src/styles/component-demo.css`](../../../src/styles/component-demo.css)，`fab-demo__*` 为页面私有样式。
@@ -372,6 +228,150 @@ function onScroll(event: WechatMiniprogram.CustomEvent<{ scrollTop: number }>) {
 }
 </style>
 ```
+
+## 组件一览
+
+| 组件              | 源文件                                                                                    | 说明                                                                                                                                                                                                  |
+| ----------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Md3eFab`         | [`src/md3e/fab/Fab.vue`](../../../src/md3e/fab/Fab.vue)                                   | 公开组件，图标 FAB                                                                                                                                                                                    |
+| `Md3eExtendedFab` | [`src/md3e/extended-fab/ExtendedFab.vue`](../../../src/md3e/extended-fab/ExtendedFab.vue) | 公开组件，带文字的扩展 FAB                                                                                                                                                                            |
+| `Md3eFabButton`   | [`src/md3e/fab/FabButton.vue`](../../../src/md3e/fab/FabButton.vue)                       | 内部实现组件，不对外导出。`Md3eFab`、`Md3eExtendedFab` 与 [`Md3eFabMenu`](./fab-menu.md) 共用；样式在 [`fab.css`](../../../src/md3e/fab/fab.css)，类型在 [`types.ts`](../../../src/md3e/fab/types.ts) |
+
+## API
+
+### Md3eFab
+
+#### Props
+
+| 属性        | 类型                                                                                                                           | 默认值                | 说明                                                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `icon`      | `IconName`                                                                                                                     | `'add'`               | Material Symbols 图标名称                                                                                            |
+| `size`      | `FabSize`（`'small' \| 'baseline' \| 'medium' \| 'large'`）                                                                    | `'baseline'`          | 尺寸。`baseline` 56px、`medium` 80px、`large` 96px；`small` 40px 是为兼容保留的尺寸，源码注释建议优先使用 `baseline` |
+| `color`     | `FabColor`（`'primary-container' \| 'secondary-container' \| 'tertiary-container' \| 'primary' \| 'secondary' \| 'tertiary'`） | `'primary-container'` | 配色，同时决定容器色与内容色                                                                                         |
+| `ariaLabel` | `string`                                                                                                                       | —                     | 按钮的 `aria-label`。未传入时为 `undefined`。`Md3eFab` 没有可见文字，应始终提供                                      |
+
+#### Emits
+
+| 事件  | 参数                                    | 触发时机                                                                                       |
+| ----- | --------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `tap` | `(event: WechatMiniprogram.TouchEvent)` | 用户点击按钮。来自原生 `button` 的 `tap`（已阻止冒泡）。组件没有 `disabled` 属性，事件始终触发 |
+
+#### Slots
+
+模板中没有 `<slot>`，组件不接受插槽内容；图标只能通过 `icon` 指定。
+
+#### CSS 变量与尺寸
+
+`Md3eFab` 的样式全部来自 [`fab.css`](../../../src/md3e/fab/fab.css)，尺寸规则如下：
+
+| `size`             | 可见表面（宽 = 高） | 圆角 | 图标尺寸 |
+| ------------------ | ------------------- | ---- | -------- |
+| `small`            | 40px                | 12px | 24px     |
+| `baseline`（默认） | 56px                | 16px | 24px     |
+| `medium`           | 80px                | 20px | 28px     |
+| `large`            | 96px                | 28px | 36px     |
+
+原生 `<button>` 被重置为 `display: inline-flex; flex: none; min-width: 48px; min-height: 48px`，因此 40px 的兼容尺寸仍有不小于 48px 的触控区域。阴影固定为 `0 1px 3px rgb(0 0 0 / 30%), 0 4px 8px 3px rgb(0 0 0 / 15%)`，对应参考版三级高度；按压时叠加内容色状态层（透明度 0.1，过渡 105ms `ease-out`）。
+
+组件通过一组内部变量驱动样式：
+
+| 变量                                | 作用                                               | 默认值 / 说明                                                                         |
+| ----------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `--md3e-fab-internal-size`          | 可见表面边长                                       | `baseline` 56px；`small` 40px；`medium` 80px；`large` 96px                            |
+| `--md3e-fab-internal-radius`        | 表面圆角                                           | `baseline` 16px；`small` 12px；`medium` 20px；`large` 28px                            |
+| `--md3e-fab-internal-container`     | 表面背景色                                         | `var(--md3e-color-primary-container)`；由 `color` 切换为对应的 `--md3e-color-*` token |
+| `--md3e-fab-internal-content`       | 图标与文字颜色，同时是状态层颜色（`currentcolor`） | `var(--md3e-color-on-primary-container)`；由 `color` 切换为对应的 token               |
+| `--md3e-fab-internal-state-opacity` | 状态层透明度                                       | 0；按压（`md3e-fab--pressed`）或触摸（`md3e-fab--touching`）时 0.1                    |
+
+可覆盖的是这些内部变量引用的主题 token：`--md3e-color-primary`、`--md3e-color-on-primary`、`--md3e-color-primary-container`、`--md3e-color-on-primary-container`，以及 `secondary`、`tertiary` 的同名四组，共 12 个，可在祖先容器上覆盖。
+
+### Md3eExtendedFab
+
+#### Props
+
+| 属性         | 类型                                                  | 默认值                | 说明                                                                                                |
+| ------------ | ----------------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------- |
+| `label`      | `string`                                              | 必填                  | 操作文案。收起后仍作为按钮的读屏名称                                                                |
+| `icon`       | `IconName`                                            | —                     | 可选前缀图标。未传入时为 `undefined`，显示纯文字按钮；纯文字按钮始终保持展开                        |
+| `size`       | `ExtendedFabSize`（`'small' \| 'medium' \| 'large'`） | `'small'`             | 高度。`small` 56px、`medium` 80px、`large` 96px；`small` 在内部映射为 `Md3eFabButton` 的 `baseline` |
+| `color`      | `FabColor`                                            | `'primary-container'` | 同 `Md3eFab`                                                                                        |
+| `isExpanded` | `boolean`                                             | `true`                | 默认 `true`。设为 `false` 时收起文字，只保留图标                                                    |
+| `ariaLabel`  | `string`                                              | —                     | 覆盖 `label` 的读屏名称。未传入时为 `undefined`，读屏名称回退为 `label`                             |
+
+#### Emits
+
+| 事件  | 参数                                    | 触发时机                                                                                       |
+| ----- | --------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `tap` | `(event: WechatMiniprogram.TouchEvent)` | 用户点击按钮。来自原生 `button` 的 `tap`（已阻止冒泡）。组件没有 `disabled` 属性，事件始终触发 |
+
+#### Slots
+
+模板中没有 `<slot>`，组件不接受插槽内容；文字只能通过 `label` 指定。
+
+#### CSS 变量与尺寸
+
+扩展形态（`Md3eFabButton` 的 `extended`）的文字排版随 `size` 变化，数据来自 [`fab.css`](../../../src/md3e/fab/fab.css)：
+
+| `size`          | 高度 / 圆角 | 起始 / 结束内边距 | 图标与文字间距 | 文字（字号 / 行高 / 字重 / 字距） |
+| --------------- | ----------- | ----------------- | -------------- | --------------------------------- |
+| `small`（默认） | 56px / 16px | 16px / 16px       | 8px            | 16px / 24px / 500 / 0.2px         |
+| `medium`        | 80px / 20px | 26px / 26px       | 12px           | 22px / 28px / 400 / 0             |
+| `large`         | 96px / 28px | 28px / 28px       | 16px           | 24px / 32px / 400 / 0             |
+
+对应的内部变量：
+
+| 变量                                                                    | 作用                                      | 默认值 / 说明                                          |
+| ----------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------ |
+| `--md3e-fab-internal-leading` / `--md3e-fab-internal-trailing`          | 起始 / 结束内边距                         | 16px；`medium` 26px；`large` 28px                      |
+| `--md3e-fab-internal-gap`                                               | 图标与文字间距（通过 `text-indent` 实现） | 8px；`medium` 12px；`large` 16px                       |
+| `--md3e-fab-internal-font-size` / `--md3e-fab-internal-line-height`     | 文字字号 / 行高                           | 16px / 24px；`medium` 22px / 28px；`large` 24px / 32px |
+| `--md3e-fab-internal-weight` / `--md3e-fab-internal-tracking`           | 文字字重 / 字距                           | 500 / 0.2px；`medium` 与 `large` 为 400 / 0            |
+| `--md3e-fab-internal-label-track` / `--md3e-fab-internal-label-opacity` | 文字列的网格轨道 / 文字透明度             | 展开 `1fr` / 1；收起 `0fr` / 0                         |
+
+文字使用 `font-family: Roboto, system-ui, sans-serif`，`white-space: nowrap`，溢出隐藏。
+
+### Md3eFabButton
+
+内部实现组件，不对外导出。以下属性仅供理解 `Md3eFab`、`Md3eExtendedFab` 与 `Md3eFabMenu` 的共用行为，业务代码不要直接使用。
+
+#### Props
+
+| 属性            | 类型              | 默认值                | 说明                                                                                                                                          |
+| --------------- | ----------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `size`          | `FabSize`         | `'baseline'`          | 同 `Md3eFab`                                                                                                                                  |
+| `color`         | `FabColor`        | `'primary-container'` | 同 `Md3eFab`                                                                                                                                  |
+| `icon`          | `IconName`        | —                     | 未传入时为 `undefined`                                                                                                                        |
+| `label`         | `string`          | —                     | 文字。未传入时为 `undefined`                                                                                                                  |
+| `ariaLabel`     | `string`          | —                     | 未传入时为 `undefined`。按钮的 `aria-label` 为 `ariaLabel \|\| label`                                                                         |
+| `extended`      | `boolean`         | 默认 `false`          | 提供即为 `true`，进入带文字的扩展形态                                                                                                         |
+| `expanded`      | `boolean`         | `true`                | 默认 `true`，文字是否展开                                                                                                                     |
+| `menuOpen`      | `boolean \| null` | `null`                | `null` 表示普通按钮；非 `null` 时进入菜单模式：渲染关闭图标，输出 `aria-haspopup="menu"` 与 `aria-expanded`，展开时尺寸固定为 56px、圆角 28px |
+| `menuCloseIcon` | `IconName`        | `'close'`             | 菜单模式下展开后显示的图标                                                                                                                    |
+
+#### Emits
+
+| 事件  | 参数                                    | 触发时机                                                                            |
+| ----- | --------------------------------------- | ----------------------------------------------------------------------------------- |
+| `tap` | `(event: WechatMiniprogram.TouchEvent)` | 原生 `button` 的 `tap`（已阻止冒泡）。`Md3eFab` 与 `Md3eExtendedFab` 原样转发该事件 |
+
+#### Slots
+
+模板中没有 `<slot>`，不接受插槽内容。
+
+#### CSS 变量与尺寸
+
+样式即上文 `Md3eFab` 与 `Md3eExtendedFab` 两节的表格，均定义在 [`fab.css`](../../../src/md3e/fab/fab.css)。所有 `--md3e-fab-internal-*` 变量都由组件根元素按 `size`、`color` 与状态自行声明，属于内部实现，不能通过祖先容器覆盖；要调整配色请使用 `color` 属性，或覆盖祖先容器上的主题 token。
+
+## 行为与约束
+
+- **组成**：`Md3eFab` 与 `Md3eExtendedFab` 都是 `Md3eFabButton` 的薄封装，自身没有状态。`Md3eFab` 直接转发属性；`Md3eExtendedFab` 固定传入 `extended`，并把 `size="small"` 映射为 `baseline`。
+- **展开 / 收起**：`Md3eFabButton` 只在「扩展形态、`expanded` 为 `false` 且提供了 `icon`」时收起文字。因此纯文字的 `Md3eExtendedFab` 会忽略 `is-expanded="false"`。收起时文字视图设为 `aria-hidden`，但按钮的 `aria-label` 仍取自 `label`，读屏名称不丢失。
+- **过渡**：展开收起使用 250ms 的 `grid-template-columns` 过渡（`cubic-bezier(0.2, 0, 0, 1)`）与 150ms 的文字淡入淡出（`ease-out`），连续切换会从当前过渡状态继续。
+- **按压反馈**：`touchstart` 立即进入按压态，`touchend` 后 105ms 释放，`touchcancel` 立即释放；同时叠加原生 `hover-class`（`hover-start-time` 0、`hover-stay-time` 80）。组件卸载时清理计时器。
+- **事件**：只有 `tap`。两个公开组件都没有 `disabled`、`loading` 之类的属性，事件不会被组件拦截。
+- **无障碍**：根节点是原生 `button`，固定 `aria-role="button"`；`aria-label` 为 `ariaLabel || label`；图标与状态层设为 `aria-hidden="true"`。`aria-haspopup` / `aria-expanded` 只在菜单模式（`menuOpen !== null`）下输出，由 `Md3eFabMenu` 使用。
+- **定位**：组件按 `inline-flex` 参与文档流，不做悬浮定位。布局和悬浮位置由页面控制，例如在定位容器内用 `position: absolute; inset-inline-end: 16px; bottom: 16px` 放置。把 `scroll-view` 的 `@scroll` 或页面滚动位置映射到 `is-expanded` 即可实现滚动收起（见「随内容滚动收起」示例）。
+- **平台限制**：三个组件都声明 `options: { virtualHost: true }`，不渲染额外宿主节点。根节点是原生 `<button size="mini">`，通过 `.md3e-fab.md3e-fab` 提升选择器优先级以覆盖 style v2 的默认按钮样式。未使用 `page-container`。
 
 ## 主题
 

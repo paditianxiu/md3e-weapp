@@ -28,96 +28,6 @@ import { Md3eCircularProgress, Md3eLinearProgress } from '../../md3e'
 </script>
 ```
 
-## 组件一览
-
-| 组件                   | 源文件                                                                                                                                | 说明               |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| `Md3eLinearProgress`   | [`src/md3e/linear-progress/LinearProgress.vue`](../../../src/md3e/linear-progress/LinearProgress.vue)         | 公开组件，线性进度 |
-| `Md3eCircularProgress` | [`src/md3e/circular-progress/CircularProgress.vue`](../../../src/md3e/circular-progress/CircularProgress.vue) | 公开组件，环形进度 |
-
-共享模块（非组件，不对外导出）：[`types.ts`](../../../src/md3e/progress/types.ts)（`ProgressShape`、`ProgressThickness`、`ProgressDirection`）、[`progress.ts`](../../../src/md3e/progress/progress.ts)（缓动、线性分段与波浪几何）、[`circular.ts`](../../../src/md3e/progress/circular.ts)（环形的扇区与端点图层）、[`use-progress-animation.ts`](../../../src/md3e/progress/use-progress-animation.ts)（定时器与弹簧动画）、[`progress.css`](../../../src/md3e/progress/progress.css)、[`progress-font.css`](../../../src/md3e/progress/progress-font.css) 与 [`frames.ts`](../../../src/md3e/progress/frames.ts)（由脚本生成的矢量字体与采样数据）。
-
-## API
-
-### Md3eLinearProgress
-
-#### Props
-
-| 属性            | 类型                | 默认值      | 说明                                                                                             |
-| --------------- | ------------------- | ----------- | ------------------------------------------------------------------------------------------------ |
-| `value`         | `number \| null`    | `null`      | 0–1 的确定进度；省略或 `null` 为不确定（循环）模式，`0` 为零进度                                 |
-| `shape`         | `ProgressShape`     | `'flat'`    | `'flat'` 直线，`'wavy'` 波浪                                                                     |
-| `thickness`     | `ProgressThickness` | `'default'` | `'default'` 线条 4px，`'thick'` 线条 8px                                                         |
-| `width`         | `number`            | `—`         | 宽度（px）；未传入时为 `undefined`，使用 240；非正数或非有限值同样回退为当前宽度。最大为容器宽度 |
-| `direction`     | `ProgressDirection` | `'ltr'`     | 进度增长方向；`'rtl'` 时绘图区整体旋转 180°                                                      |
-| `amplitude`     | `number \| null`    | `null`      | 波浪振幅比例 0–1；`null` 为自动（见「行为与约束」）                                              |
-| `waveSpeed`     | `number \| null`    | `null`      | 波浪移动速度（px/s）；`null` 为默认速度，`0`、负数或非有限值静止                                 |
-| `reducedMotion` | `boolean`           | `—`         | 停止循环、波浪与进度过渡，保留实际数值；未传入时为 `undefined`（按 `false` 处理）                |
-| `ariaLabel`     | `string`            | `'加载中'`  | 读屏名称                                                                                         |
-
-`ProgressShape = 'flat' | 'wavy'`，`ProgressThickness = 'default' | 'thick'`，`ProgressDirection = 'ltr' | 'rtl'`。
-
-#### Emits
-
-无。
-
-#### Slots
-
-无。
-
-#### CSS 变量与尺寸
-
-| 变量                                                | 作用                       | 默认值 / 说明                                                                          |
-| --------------------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------- |
-| `--md3e-progress-color`                             | 进度指示器颜色             | `var(--md3e-color-primary)`                                                            |
-| `--md3e-progress-track-color`                       | 轨道颜色                   | `var(--md3e-color-secondary-container)`                                                |
-| `--md3e-progress-stop-color`                        | 末端停止圆点颜色（仅线性） | `currentcolor`，即跟随 `--md3e-progress-color`                                         |
-| `--md3e-linear-progress-width`                      | 组件宽度（仅线性）         | `240px`；`width` 属性为正有限数时由组件以内联样式覆盖                                  |
-| `--md3e-circular-progress-size`                     | 组件尺寸（仅环形）         | 由组件根据 `size` 属性或默认尺寸以内联样式设置                                         |
-| `--md3e-progress-height` / `--md3e-progress-stroke` | 组件高度 / 线条粗细        | 由组件以内联样式设置：线性 4 / 8px（直线）或 10 / 14px（波浪容器）；环形按尺寸等比缩放 |
-
-尺寸（[`progress.css`](../../../src/md3e/progress/progress.css) 与组件源码）：直线线性高度 4 / 8px，波浪线性容器高度 10 / 14px；指示器头部与轨道之间保留 `4 + 线条粗细` px 的间隙；末端停止圆点直径 `min(线条粗细, 4)` px，指示器到达时被逐渐遮住。线性波浪波长为确定进度 40px、循环模式 20px。波浪由离线生成的矢量字体 `'Md3e Progress'`（`progress-font.css` 内嵌 base64 woff2）配合原生 `view` 裁剪绘制，字形按振幅以 0.05 为间隔预生成（21 级）。
-
-### Md3eCircularProgress
-
-#### Props
-
-| 属性            | 类型                | 默认值      | 说明                                                                                                        |
-| --------------- | ------------------- | ----------- | ----------------------------------------------------------------------------------------------------------- |
-| `value`         | `number \| null`    | `null`      | 0–1 的确定进度；省略或 `null` 为不确定（循环）模式，`0` 为零进度                                            |
-| `shape`         | `ProgressShape`     | `'flat'`    | `'flat'` 圆弧，`'wavy'` 波浪                                                                                |
-| `thickness`     | `ProgressThickness` | `'default'` | `'default'` 线条 4px，`'thick'` 线条 8px                                                                    |
-| `size`          | `number`            | `—`         | 正方形尺寸（px），绘图等比缩放；未传入时为 `undefined`，普通 40、波浪 48、加粗 52；非正数或非有限值同样回退 |
-| `amplitude`     | `number \| null`    | `null`      | 同 `Md3eLinearProgress`                                                                                     |
-| `waveSpeed`     | `number \| null`    | `null`      | 同 `Md3eLinearProgress`，默认速度见「行为与约束」                                                           |
-| `reducedMotion` | `boolean`           | `—`         | 同 `Md3eLinearProgress`；未传入时为 `undefined`（按 `false` 处理）                                          |
-| `ariaLabel`     | `string`            | `'加载中'`  | 读屏名称                                                                                                    |
-
-#### Emits
-
-无。
-
-#### Slots
-
-无。
-
-#### CSS 变量与尺寸
-
-与 `Md3eLinearProgress` 共用 `--md3e-progress-color`、`--md3e-progress-track-color`；`--md3e-circular-progress-size` 与 `--md3e-progress-stroke` 由组件以内联样式设置，其中描边按 `size / 默认尺寸` 缩放。环形不使用 `--md3e-progress-stop-color` 与 `--md3e-linear-progress-width`。
-
-尺寸：默认直径普通 40px、波浪 48px、加粗 52px，线条 4 / 8px；直线形状以 `border` 圆环与两个 180° 扇区裁剪绘制，波浪形状使用 `'Md3e Progress'` 字体中的环形字形（波长 15px）。
-
-## 行为与约束
-
-- **确定 / 循环模式**：`typeof value === 'number'` 即为确定模式，`null` 或省略为循环模式；`0` 是实际的零进度。确定进度限制在 0–1，`NaN` 视为 0。父级更新 `value` 不触发任何事件（组件没有事件）。
-- **动画**：确定进度从当前显示值以弹簧曲线平滑过渡到目标值（`omega = sqrt(50)`，偏差小于 0.001 时停止）；循环模式线性以 1750ms 为周期、环形以 6000ms 为周期（每周旋转 1080°）。动画只使用 `setTimeout`（约每 33ms 一帧）与 `Date.now()`，不依赖 RAF、SVG、Canvas 或 DOM API。页面隐藏、组件卸载时停止，页面显示后从暂停位置继续；`reducedMotion` 为 `true` 时不启动动画，显示值直接等于目标值，循环模式下线性显示 750ms 处的静止帧、环形显示起始帧。
-- **波浪振幅**：`amplitude` 为数字时限制在 0–1 并直接采用；为 `null` 时自动——循环模式使用完整振幅，确定进度在 10% < 进度 < 95% 时为 1，进度 ≤10% 或 ≥95% 时收平为 0。振幅变化以 500ms 过渡，并量化为 21 级字形索引。
-- **波浪速度**：`waveSpeed` 为正有限数时按 px/s 换算为每秒移动的波长数（上限 20）；`0`、负数、`Infinity`、`NaN` 静止。未传入时线性为每秒一个波长，环形为每秒 1/9 个波长（`speed()` 中环形波长 15px 除以 9）。
-- **线性宽度**：`width` 为正有限数时写入 `--md3e-linear-progress-width`，否则沿用 CSS 默认 240px。组件在就绪、页面显示、页面 resize 以及 `width` 变化后用 `useBoundingClientRect` 重新测量实际宽度，并以测量值计算分段；父容器宽度变化后可通过原生页面 resize 或更新 `width` 触发重新测量。`direction="rtl"` 通过旋转绘图区实现，读屏与布局方向不变。
-- **绘制规则**：线性保留轨道间隙与末端停止圆点（仅确定模式）；环形从顶部顺时针增加，轨道紧随指示器之后并留出间隙；循环模式的直线线性由两段错开的指示器组成。
-- **无障碍**：根节点 `aria-role="progressbar"`，`aria-label` 默认「加载中」；确定模式提供 `aria-valuemin="0"`、`aria-valuemax="100"` 与 `aria-valuenow`（目标百分比，取整，立即反映目标值），循环模式省略数值属性。绘图层 `aria-hidden`。建议按任务设置 `aria-label`。
-- **平台限制**：两个组件均启用 `virtualHost`，不使用 `page-container`；矢量字体以 base64 内嵌在 `progress-font.css` 中（约 80KB），由 `progress.css` 通过 `@import` 引入，两个组件的样式都会包含它。减少动态效果由调用方根据用户设置通过 `reduced-motion` 传入，组件不读取系统偏好。
-
 ## 示例（摘自示例页）
 
 示例页使用 `src/styles/component-demo.css` 中的 `component-demo__*` 展示类名，下列片段已省略这些包装，可独立复制使用。
@@ -215,6 +125,96 @@ import { Md3eCircularProgress, Md3eLinearProgress } from '../../md3e'
 }
 </style>
 ```
+
+## 组件一览
+
+| 组件                   | 源文件                                                                                                                                | 说明               |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| `Md3eLinearProgress`   | [`src/md3e/linear-progress/LinearProgress.vue`](../../../src/md3e/linear-progress/LinearProgress.vue)         | 公开组件，线性进度 |
+| `Md3eCircularProgress` | [`src/md3e/circular-progress/CircularProgress.vue`](../../../src/md3e/circular-progress/CircularProgress.vue) | 公开组件，环形进度 |
+
+共享模块（非组件，不对外导出）：[`types.ts`](../../../src/md3e/progress/types.ts)（`ProgressShape`、`ProgressThickness`、`ProgressDirection`）、[`progress.ts`](../../../src/md3e/progress/progress.ts)（缓动、线性分段与波浪几何）、[`circular.ts`](../../../src/md3e/progress/circular.ts)（环形的扇区与端点图层）、[`use-progress-animation.ts`](../../../src/md3e/progress/use-progress-animation.ts)（定时器与弹簧动画）、[`progress.css`](../../../src/md3e/progress/progress.css)、[`progress-font.css`](../../../src/md3e/progress/progress-font.css) 与 [`frames.ts`](../../../src/md3e/progress/frames.ts)（由脚本生成的矢量字体与采样数据）。
+
+## API
+
+### Md3eLinearProgress
+
+#### Props
+
+| 属性            | 类型                | 默认值      | 说明                                                                                             |
+| --------------- | ------------------- | ----------- | ------------------------------------------------------------------------------------------------ |
+| `value`         | `number \| null`    | `null`      | 0–1 的确定进度；省略或 `null` 为不确定（循环）模式，`0` 为零进度                                 |
+| `shape`         | `ProgressShape`     | `'flat'`    | `'flat'` 直线，`'wavy'` 波浪                                                                     |
+| `thickness`     | `ProgressThickness` | `'default'` | `'default'` 线条 4px，`'thick'` 线条 8px                                                         |
+| `width`         | `number`            | `—`         | 宽度（px）；未传入时为 `undefined`，使用 240；非正数或非有限值同样回退为当前宽度。最大为容器宽度 |
+| `direction`     | `ProgressDirection` | `'ltr'`     | 进度增长方向；`'rtl'` 时绘图区整体旋转 180°                                                      |
+| `amplitude`     | `number \| null`    | `null`      | 波浪振幅比例 0–1；`null` 为自动（见「行为与约束」）                                              |
+| `waveSpeed`     | `number \| null`    | `null`      | 波浪移动速度（px/s）；`null` 为默认速度，`0`、负数或非有限值静止                                 |
+| `reducedMotion` | `boolean`           | `—`         | 停止循环、波浪与进度过渡，保留实际数值；未传入时为 `undefined`（按 `false` 处理）                |
+| `ariaLabel`     | `string`            | `'加载中'`  | 读屏名称                                                                                         |
+
+`ProgressShape = 'flat' | 'wavy'`，`ProgressThickness = 'default' | 'thick'`，`ProgressDirection = 'ltr' | 'rtl'`。
+
+#### Emits
+
+无。
+
+#### Slots
+
+无。
+
+#### CSS 变量与尺寸
+
+| 变量                                                | 作用                       | 默认值 / 说明                                                                          |
+| --------------------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------- |
+| `--md3e-progress-color`                             | 进度指示器颜色             | `var(--md3e-color-primary)`                                                            |
+| `--md3e-progress-track-color`                       | 轨道颜色                   | `var(--md3e-color-secondary-container)`                                                |
+| `--md3e-progress-stop-color`                        | 末端停止圆点颜色（仅线性） | `currentcolor`，即跟随 `--md3e-progress-color`                                         |
+| `--md3e-linear-progress-width`                      | 组件宽度（仅线性）         | `240px`；`width` 属性为正有限数时由组件以内联样式覆盖                                  |
+| `--md3e-circular-progress-size`                     | 组件尺寸（仅环形）         | 由组件根据 `size` 属性或默认尺寸以内联样式设置                                         |
+| `--md3e-progress-height` / `--md3e-progress-stroke` | 组件高度 / 线条粗细        | 由组件以内联样式设置：线性 4 / 8px（直线）或 10 / 14px（波浪容器）；环形按尺寸等比缩放 |
+
+尺寸（[`progress.css`](../../../src/md3e/progress/progress.css) 与组件源码）：直线线性高度 4 / 8px，波浪线性容器高度 10 / 14px；指示器头部与轨道之间保留 `4 + 线条粗细` px 的间隙；末端停止圆点直径 `min(线条粗细, 4)` px，指示器到达时被逐渐遮住。线性波浪波长为确定进度 40px、循环模式 20px。波浪由离线生成的矢量字体 `'Md3e Progress'`（`progress-font.css` 内嵌 base64 woff2）配合原生 `view` 裁剪绘制，字形按振幅以 0.05 为间隔预生成（21 级）。
+
+### Md3eCircularProgress
+
+#### Props
+
+| 属性            | 类型                | 默认值      | 说明                                                                                                        |
+| --------------- | ------------------- | ----------- | ----------------------------------------------------------------------------------------------------------- |
+| `value`         | `number \| null`    | `null`      | 0–1 的确定进度；省略或 `null` 为不确定（循环）模式，`0` 为零进度                                            |
+| `shape`         | `ProgressShape`     | `'flat'`    | `'flat'` 圆弧，`'wavy'` 波浪                                                                                |
+| `thickness`     | `ProgressThickness` | `'default'` | `'default'` 线条 4px，`'thick'` 线条 8px                                                                    |
+| `size`          | `number`            | `—`         | 正方形尺寸（px），绘图等比缩放；未传入时为 `undefined`，普通 40、波浪 48、加粗 52；非正数或非有限值同样回退 |
+| `amplitude`     | `number \| null`    | `null`      | 同 `Md3eLinearProgress`                                                                                     |
+| `waveSpeed`     | `number \| null`    | `null`      | 同 `Md3eLinearProgress`，默认速度见「行为与约束」                                                           |
+| `reducedMotion` | `boolean`           | `—`         | 同 `Md3eLinearProgress`；未传入时为 `undefined`（按 `false` 处理）                                          |
+| `ariaLabel`     | `string`            | `'加载中'`  | 读屏名称                                                                                                    |
+
+#### Emits
+
+无。
+
+#### Slots
+
+无。
+
+#### CSS 变量与尺寸
+
+与 `Md3eLinearProgress` 共用 `--md3e-progress-color`、`--md3e-progress-track-color`；`--md3e-circular-progress-size` 与 `--md3e-progress-stroke` 由组件以内联样式设置，其中描边按 `size / 默认尺寸` 缩放。环形不使用 `--md3e-progress-stop-color` 与 `--md3e-linear-progress-width`。
+
+尺寸：默认直径普通 40px、波浪 48px、加粗 52px，线条 4 / 8px；直线形状以 `border` 圆环与两个 180° 扇区裁剪绘制，波浪形状使用 `'Md3e Progress'` 字体中的环形字形（波长 15px）。
+
+## 行为与约束
+
+- **确定 / 循环模式**：`typeof value === 'number'` 即为确定模式，`null` 或省略为循环模式；`0` 是实际的零进度。确定进度限制在 0–1，`NaN` 视为 0。父级更新 `value` 不触发任何事件（组件没有事件）。
+- **动画**：确定进度从当前显示值以弹簧曲线平滑过渡到目标值（`omega = sqrt(50)`，偏差小于 0.001 时停止）；循环模式线性以 1750ms 为周期、环形以 6000ms 为周期（每周旋转 1080°）。动画只使用 `setTimeout`（约每 33ms 一帧）与 `Date.now()`，不依赖 RAF、SVG、Canvas 或 DOM API。页面隐藏、组件卸载时停止，页面显示后从暂停位置继续；`reducedMotion` 为 `true` 时不启动动画，显示值直接等于目标值，循环模式下线性显示 750ms 处的静止帧、环形显示起始帧。
+- **波浪振幅**：`amplitude` 为数字时限制在 0–1 并直接采用；为 `null` 时自动——循环模式使用完整振幅，确定进度在 10% < 进度 < 95% 时为 1，进度 ≤10% 或 ≥95% 时收平为 0。振幅变化以 500ms 过渡，并量化为 21 级字形索引。
+- **波浪速度**：`waveSpeed` 为正有限数时按 px/s 换算为每秒移动的波长数（上限 20）；`0`、负数、`Infinity`、`NaN` 静止。未传入时线性为每秒一个波长，环形为每秒 1/9 个波长（`speed()` 中环形波长 15px 除以 9）。
+- **线性宽度**：`width` 为正有限数时写入 `--md3e-linear-progress-width`，否则沿用 CSS 默认 240px。组件在就绪、页面显示、页面 resize 以及 `width` 变化后用 `useBoundingClientRect` 重新测量实际宽度，并以测量值计算分段；父容器宽度变化后可通过原生页面 resize 或更新 `width` 触发重新测量。`direction="rtl"` 通过旋转绘图区实现，读屏与布局方向不变。
+- **绘制规则**：线性保留轨道间隙与末端停止圆点（仅确定模式）；环形从顶部顺时针增加，轨道紧随指示器之后并留出间隙；循环模式的直线线性由两段错开的指示器组成。
+- **无障碍**：根节点 `aria-role="progressbar"`，`aria-label` 默认「加载中」；确定模式提供 `aria-valuemin="0"`、`aria-valuemax="100"` 与 `aria-valuenow`（目标百分比，取整，立即反映目标值），循环模式省略数值属性。绘图层 `aria-hidden`。建议按任务设置 `aria-label`。
+- **平台限制**：两个组件均启用 `virtualHost`，不使用 `page-container`；矢量字体以 base64 内嵌在 `progress-font.css` 中（约 80KB），由 `progress.css` 通过 `@import` 引入，两个组件的样式都会包含它。减少动态效果由调用方根据用户设置通过 `reduced-motion` 传入，组件不读取系统偏好。
 
 ## 主题
 

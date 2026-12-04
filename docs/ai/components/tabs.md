@@ -36,6 +36,122 @@ import { Md3eTab, Md3eTabPanel, Md3eTabs } from '../../md3e'
 - `TabsVariant = 'primary' | 'secondary'`
 - `TabIconPosition = 'top' | 'leading'`
 
+## 示例（摘自示例页）
+
+### 主标签：受控选中、图标与徽标
+
+来源：[`src/pages/tabs/index.vue`](../../../src/pages/tabs/index.vue)（「主标签」一节）
+
+```vue
+<script setup lang="ts">
+import type { TabValue } from '../../md3e'
+import { ref } from 'wevu'
+import { Md3eButton, Md3eTab, Md3eTabPanel, Md3eTabs } from '../../md3e'
+
+const travel = ref<TabValue>('flights')
+const tripNotes = ref(0)
+</script>
+
+<template>
+  <Md3eTabs v-model="travel" aria-label="旅行">
+    <template #tabs>
+      <Md3eTab value="flights" label="航班" icon="flight" />
+      <Md3eTab value="trips" label="行程" icon="luggage" :badge="3" />
+      <Md3eTab value="explore" label="探索" icon="explore" />
+    </template>
+    <Md3eTabPanel value="flights"><view class="tabs-demo__panel">暂时没有即将出发的航班。</view></Md3eTabPanel>
+    <Md3eTabPanel value="trips">
+      <view class="tabs-demo__panel">
+        <text>已规划三段行程，已添加 {{ tripNotes }} 条备注。</text>
+        <Md3eButton variant="text" @tap="tripNotes++">添加备注</Md3eButton>
+      </view>
+    </Md3eTabPanel>
+    <Md3eTabPanel value="explore"><view class="tabs-demo__panel">发现适合下一次旅行的目的地。</view></Md3eTabPanel>
+  </Md3eTabs>
+  <Md3eButton variant="text" @tap="travel = 'trips'">切换到行程</Md3eButton>
+</template>
+
+<style>
+.tabs-demo__panel {
+  padding: 12px 8px;
+  font-size: 14px;
+  line-height: 22px;
+}
+</style>
+```
+
+`tabs-demo__panel` 是示例页的私有样式类。在「行程」面板内点击「添加备注」后切到其他标签再切回，计数保留。
+
+### 次标签：非受控与单个标签禁用
+
+来源：[`src/pages/tabs/index.vue`](../../../src/pages/tabs/index.vue)（「次标签」一节）
+
+```vue
+<script setup lang="ts">
+import { Md3eTab, Md3eTabPanel, Md3eTabs } from '../../md3e'
+</script>
+
+<template>
+  <Md3eTabs variant="secondary" aria-label="行程详情">
+    <template #tabs>
+      <Md3eTab value="overview">总览</Md3eTab>
+      <Md3eTab value="schedule" label="日程" />
+      <Md3eTab value="tickets" label="门票" disabled />
+    </template>
+    <Md3eTabPanel value="overview"><view class="tabs-demo__panel">在山间度过五天。</view></Md3eTabPanel>
+    <Md3eTabPanel value="schedule"><view class="tabs-demo__panel">第一天抵达后入住营地。</view></Md3eTabPanel>
+    <Md3eTabPanel value="tickets"><view class="tabs-demo__panel">门票尚未开售。</view></Md3eTabPanel>
+  </Md3eTabs>
+</template>
+```
+
+未绑定 `v-model` 时默认选中第一个未禁用的标签「总览」；第一个标签用默认插槽提供文字。
+
+### 横向滚动、图标前置与深色主题
+
+来源：[`src/pages/tabs/index.vue`](../../../src/pages/tabs/index.vue)（「横向滚动」一节）
+
+```vue
+<script setup lang="ts">
+import { Md3eTab, Md3eTabPanel, Md3eTabs } from '../../md3e'
+
+const library = [
+  { value: 'all', label: '全部', icon: 'apps', description: '查看媒体库中的所有文件。' },
+  { value: 'photos', label: '照片', icon: 'photo', description: '查看已保存的照片。' },
+  { value: 'videos', label: '视频', icon: 'movie', description: '查看已保存的视频。' },
+  { value: 'music', label: '音乐', icon: 'music_note', description: '查看下载的音乐。' },
+  { value: 'books', label: '书籍', icon: 'menu_book', description: '查看加入书架的书籍。' },
+  { value: 'files', label: '文档', icon: 'description', description: '查看已下载的文档。' },
+] as const
+</script>
+
+<template>
+  <view class="md3e-theme--dark tabs-demo__dark">
+    <Md3eTabs scrollable default-value="photos" icon-position="leading" aria-label="媒体库">
+      <template #tabs>
+        <Md3eTab v-for="item in library" :key="item.value" :value="item.value" :label="item.label" :icon="item.icon" />
+      </template>
+      <Md3eTabPanel v-for="item in library" :key="item.value" :value="item.value">
+        <view class="tabs-demo__panel">{{ item.description }}</view>
+      </Md3eTabPanel>
+    </Md3eTabs>
+  </view>
+</template>
+
+<style>
+.tabs-demo__panel {
+  padding: 12px 8px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.tabs-demo__dark {
+  color: var(--md3e-color-on-surface);
+  background: var(--md3e-color-surface-container-low);
+}
+</style>
+```
+
 ## 组件一览
 
 | 组件           | 源文件                                                              | 说明                                                                          |
@@ -156,122 +272,6 @@ import { Md3eTab, Md3eTabPanel, Md3eTabs } from '../../md3e'
 - 徽标位置：有图标且（图标在文字上方，或没有文字）时徽标挂在图标上，否则挂在文字上。
 - 无障碍：标签栏 `aria-role="tablist"`，`aria-label` 取 `Md3eTabs` 的 `ariaLabel`；标签 `aria-role="tab"`，`aria-label` 取 `ariaLabel`，否则取 `label`（默认插槽不参与读屏名称），并输出 `aria-selected` 与（禁用时）`aria-disabled`；面板 `aria-role="tabpanel"`，`aria-label` 取 `ariaLabel`。
 - 平台限制：三个组件均启用 `virtualHost`，`Md3eTabs` 另启用 `multipleSlots`；不使用 `page-container`。标签触控区域最小高度 48px（图标在上时 72px）。按压反馈通过 105ms 的内部按压状态与 `hover-class` 共同实现，页面隐藏（`onHide`）时清除。
-
-## 示例（摘自示例页）
-
-### 主标签：受控选中、图标与徽标
-
-来源：[`src/pages/tabs/index.vue`](../../../src/pages/tabs/index.vue)（「主标签」一节）
-
-```vue
-<script setup lang="ts">
-import type { TabValue } from '../../md3e'
-import { ref } from 'wevu'
-import { Md3eButton, Md3eTab, Md3eTabPanel, Md3eTabs } from '../../md3e'
-
-const travel = ref<TabValue>('flights')
-const tripNotes = ref(0)
-</script>
-
-<template>
-  <Md3eTabs v-model="travel" aria-label="旅行">
-    <template #tabs>
-      <Md3eTab value="flights" label="航班" icon="flight" />
-      <Md3eTab value="trips" label="行程" icon="luggage" :badge="3" />
-      <Md3eTab value="explore" label="探索" icon="explore" />
-    </template>
-    <Md3eTabPanel value="flights"><view class="tabs-demo__panel">暂时没有即将出发的航班。</view></Md3eTabPanel>
-    <Md3eTabPanel value="trips">
-      <view class="tabs-demo__panel">
-        <text>已规划三段行程，已添加 {{ tripNotes }} 条备注。</text>
-        <Md3eButton variant="text" @tap="tripNotes++">添加备注</Md3eButton>
-      </view>
-    </Md3eTabPanel>
-    <Md3eTabPanel value="explore"><view class="tabs-demo__panel">发现适合下一次旅行的目的地。</view></Md3eTabPanel>
-  </Md3eTabs>
-  <Md3eButton variant="text" @tap="travel = 'trips'">切换到行程</Md3eButton>
-</template>
-
-<style>
-.tabs-demo__panel {
-  padding: 12px 8px;
-  font-size: 14px;
-  line-height: 22px;
-}
-</style>
-```
-
-`tabs-demo__panel` 是示例页的私有样式类。在「行程」面板内点击「添加备注」后切到其他标签再切回，计数保留。
-
-### 次标签：非受控与单个标签禁用
-
-来源：[`src/pages/tabs/index.vue`](../../../src/pages/tabs/index.vue)（「次标签」一节）
-
-```vue
-<script setup lang="ts">
-import { Md3eTab, Md3eTabPanel, Md3eTabs } from '../../md3e'
-</script>
-
-<template>
-  <Md3eTabs variant="secondary" aria-label="行程详情">
-    <template #tabs>
-      <Md3eTab value="overview">总览</Md3eTab>
-      <Md3eTab value="schedule" label="日程" />
-      <Md3eTab value="tickets" label="门票" disabled />
-    </template>
-    <Md3eTabPanel value="overview"><view class="tabs-demo__panel">在山间度过五天。</view></Md3eTabPanel>
-    <Md3eTabPanel value="schedule"><view class="tabs-demo__panel">第一天抵达后入住营地。</view></Md3eTabPanel>
-    <Md3eTabPanel value="tickets"><view class="tabs-demo__panel">门票尚未开售。</view></Md3eTabPanel>
-  </Md3eTabs>
-</template>
-```
-
-未绑定 `v-model` 时默认选中第一个未禁用的标签「总览」；第一个标签用默认插槽提供文字。
-
-### 横向滚动、图标前置与深色主题
-
-来源：[`src/pages/tabs/index.vue`](../../../src/pages/tabs/index.vue)（「横向滚动」一节）
-
-```vue
-<script setup lang="ts">
-import { Md3eTab, Md3eTabPanel, Md3eTabs } from '../../md3e'
-
-const library = [
-  { value: 'all', label: '全部', icon: 'apps', description: '查看媒体库中的所有文件。' },
-  { value: 'photos', label: '照片', icon: 'photo', description: '查看已保存的照片。' },
-  { value: 'videos', label: '视频', icon: 'movie', description: '查看已保存的视频。' },
-  { value: 'music', label: '音乐', icon: 'music_note', description: '查看下载的音乐。' },
-  { value: 'books', label: '书籍', icon: 'menu_book', description: '查看加入书架的书籍。' },
-  { value: 'files', label: '文档', icon: 'description', description: '查看已下载的文档。' },
-] as const
-</script>
-
-<template>
-  <view class="md3e-theme--dark tabs-demo__dark">
-    <Md3eTabs scrollable default-value="photos" icon-position="leading" aria-label="媒体库">
-      <template #tabs>
-        <Md3eTab v-for="item in library" :key="item.value" :value="item.value" :label="item.label" :icon="item.icon" />
-      </template>
-      <Md3eTabPanel v-for="item in library" :key="item.value" :value="item.value">
-        <view class="tabs-demo__panel">{{ item.description }}</view>
-      </Md3eTabPanel>
-    </Md3eTabs>
-  </view>
-</template>
-
-<style>
-.tabs-demo__panel {
-  padding: 12px 8px;
-  font-size: 14px;
-  line-height: 22px;
-}
-
-.tabs-demo__dark {
-  color: var(--md3e-color-on-surface);
-  background: var(--md3e-color-surface-container-low);
-}
-</style>
-```
 
 ## 主题
 

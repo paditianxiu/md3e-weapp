@@ -33,6 +33,72 @@ import { Md3eTimeInput, Md3eTimePicker, Md3eTimePickerDialog } from '../../md3e'
 </script>
 ```
 
+## 示例（摘自示例页）
+
+示例页使用 `src/styles/component-demo.css` 中的 `component-demo__*` 展示类名，下列片段已省略这些包装，可独立复制使用。
+
+### 时钟拨盘与 24 小时制切换
+
+来源：[`src/pages/time-picker/index.vue`](../../../src/pages/time-picker/index.vue)
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+import { Md3eSwitch, Md3eTimePicker } from '../../md3e'
+
+const time = ref('14:35')
+const is24Hour = ref(true)
+</script>
+
+<template>
+  <view>
+    <Md3eSwitch v-model="is24Hour" label="24 小时制" />
+    <text>当前时间 {{ time }}</text>
+    <Md3eTimePicker v-model="time" :is24-hour="is24Hour" />
+  </view>
+</template>
+```
+
+### 文本输入（与拨盘共用同一绑定值）
+
+来源：[`src/pages/time-picker/index.vue`](../../../src/pages/time-picker/index.vue)
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+import { Md3eTimeInput } from '../../md3e'
+
+const time = ref('14:35')
+const is24Hour = ref(true)
+</script>
+
+<template>
+  <Md3eTimeInput v-model="time" :is24-hour="is24Hour" />
+</template>
+```
+
+### TimePickerDialog（确认提醒时间）
+
+来源：[`src/pages/time-picker/index.vue`](../../../src/pages/time-picker/index.vue)
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+import { Md3eButton, Md3eTimePickerDialog } from '../../md3e'
+
+const confirmedTime = ref('08:30')
+const is24Hour = ref(true)
+const open = ref(false)
+</script>
+
+<template>
+  <view>
+    <Md3eButton variant="tonal" @tap="open = true">修改提醒时间 {{ confirmedTime }}</Md3eButton>
+    <Md3eTimePickerDialog v-model="open" v-model:time="confirmedTime" :is24-hour="is24Hour" />
+  </view>
+</template>
+```
+
 ## 组件一览
 
 | 组件                   | 源文件                                                                                                                    | 说明                                                   |
@@ -206,72 +272,6 @@ Props 是 `DialogStateProps` 与对话框自有属性的交叉类型，完整列
 - **对话框事件顺序**：确认时依次触发 `update:modelValue(false)`、`update:time(time)`、`confirm(time)`，离开动画结束后触发 `closed`；其他关闭依次触发 `update:modelValue(false)`、`dismiss(reason)`，随后 `closed`。`dismissOnScrim` 为 `false` 时点击遮罩不关闭，取消按钮与系统返回仍然关闭。
 - **无障碍**：小时 / 分钟选择器为 `button`，标签「选择小时，当前 X」「选择分钟，当前 X」并带 `aria-pressed`；拨盘为 `radiogroup`（标签「小时拨盘」/「分钟拨盘」），每个刻度为 `radio` 并带 `aria-checked` / `aria-disabled`；输入框 `aria-label` 为「小时」「分钟」。对话框为 `aria-role="dialog"`，读屏名称取 `ariaLabel`，其次标题文字。模式切换按钮标签为「切换到手动输入」/「切换到时钟拨盘」。
 - **平台限制**：`Md3eTimePickerDialog` 使用微信原生弹层宿主 `<page-container>`，每页同时只能存在一个展开实例；收起并完成离开动画后才会卸载内容（`v-if`）。所有组件均启用 `virtualHost`。拨盘通过 `useBoundingClientRect` 测量自身位置计算角度。触控区域：数字框高 80px，手柄 44px，刻度占拨盘 13% × 12%。
-
-## 示例（摘自示例页）
-
-示例页使用 `src/styles/component-demo.css` 中的 `component-demo__*` 展示类名，下列片段已省略这些包装，可独立复制使用。
-
-### 时钟拨盘与 24 小时制切换
-
-来源：[`src/pages/time-picker/index.vue`](../../../src/pages/time-picker/index.vue)
-
-```vue
-<script setup lang="ts">
-import { ref } from 'wevu'
-import { Md3eSwitch, Md3eTimePicker } from '../../md3e'
-
-const time = ref('14:35')
-const is24Hour = ref(true)
-</script>
-
-<template>
-  <view>
-    <Md3eSwitch v-model="is24Hour" label="24 小时制" />
-    <text>当前时间 {{ time }}</text>
-    <Md3eTimePicker v-model="time" :is24-hour="is24Hour" />
-  </view>
-</template>
-```
-
-### 文本输入（与拨盘共用同一绑定值）
-
-来源：[`src/pages/time-picker/index.vue`](../../../src/pages/time-picker/index.vue)
-
-```vue
-<script setup lang="ts">
-import { ref } from 'wevu'
-import { Md3eTimeInput } from '../../md3e'
-
-const time = ref('14:35')
-const is24Hour = ref(true)
-</script>
-
-<template>
-  <Md3eTimeInput v-model="time" :is24-hour="is24Hour" />
-</template>
-```
-
-### TimePickerDialog（确认提醒时间）
-
-来源：[`src/pages/time-picker/index.vue`](../../../src/pages/time-picker/index.vue)
-
-```vue
-<script setup lang="ts">
-import { ref } from 'wevu'
-import { Md3eButton, Md3eTimePickerDialog } from '../../md3e'
-
-const confirmedTime = ref('08:30')
-const is24Hour = ref(true)
-const open = ref(false)
-</script>
-
-<template>
-  <view>
-    <Md3eButton variant="tonal" @tap="open = true">修改提醒时间 {{ confirmedTime }}</Md3eButton>
-    <Md3eTimePickerDialog v-model="open" v-model:time="confirmedTime" :is24-hour="is24Hour" />
-  </view>
-</template>
-```
 
 ## 主题
 

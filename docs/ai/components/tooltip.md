@@ -37,6 +37,100 @@ import { Md3ePlainTooltip, Md3eRichTooltip, Md3eTooltipTrigger } from '../../md3
 - `TooltipDismissReason = 'trigger' | 'outside' | 'action' | 'timeout' | 'disabled' | 'hide' | 'unavailable'`
 - `TooltipSide = 'above' | 'below' | 'left' | 'right'`：定位后实际使用的方位，仅在包内使用，未从桶文件导出。
 
+## 示例（摘自示例页）
+
+以下 `.component-demo__*` 类来自示例页公共样式 [`src/styles/component-demo.css`](../../../src/styles/component-demo.css)。
+
+### PlainTooltip：长按显示与箭头
+
+来源：[`src/pages/tooltip/index.vue`](../../../src/pages/tooltip/index.vue)（「PlainTooltip」一节）
+
+```vue
+<script setup lang="ts">
+import { Md3eIconButton, Md3ePlainTooltip, Md3eTooltipTrigger } from '../../md3e'
+</script>
+
+<template>
+  <view class="component-demo__row">
+    <Md3eTooltipTrigger>
+      <template #trigger><Md3eIconButton icon="favorite" aria-label="收藏" /></template>
+      <Md3ePlainTooltip>加入收藏</Md3ePlainTooltip>
+    </Md3eTooltipTrigger>
+    <Md3eTooltipTrigger position="end">
+      <template #trigger><Md3eIconButton icon="download" aria-label="下载" /></template>
+      <Md3ePlainTooltip text="保存到本地" caret />
+    </Md3eTooltipTrigger>
+  </view>
+</template>
+```
+
+长按图标显示提示，定位完成后 1500ms 自动关闭。第一个提示用默认插槽提供文字，第二个用 `text` 并显示箭头。
+
+### RichTooltip：点击触发、持久显示与操作按钮
+
+来源：[`src/pages/tooltip/index.vue`](../../../src/pages/tooltip/index.vue)（「RichTooltip」一节）
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+import { Md3eButton, Md3eRichTooltip, Md3eTooltipTrigger } from '../../md3e'
+
+const permissionOpen = ref(false)
+const requested = ref(false)
+</script>
+
+<template>
+  <Md3eTooltipTrigger v-model="permissionOpen" trigger="tap" position="below" persistent>
+    <template #trigger><Md3eButton variant="tonal">权限说明</Md3eButton></template>
+    <Md3eRichTooltip subhead="管理权限" action-label="申请访问" caret @action="requested = true">
+      访问共享文件前，请先向管理员申请权限。
+    </Md3eRichTooltip>
+  </Md3eTooltipTrigger>
+  <text class="component-demo__note">{{ requested ? '已发出访问申请。' : '点击按钮打开提示，再点空白处或操作按钮关闭。' }}</text>
+</template>
+```
+
+`persistent` 使提示不自动关闭，并启用点击空白处关闭；点击操作按钮发出 `action` 并关闭提示。
+
+### 深色主题与边缘定位
+
+来源：[`src/pages/tooltip/index.vue`](../../../src/pages/tooltip/index.vue)（「深色主题与边缘定位」一节）
+
+```vue
+<script setup lang="ts">
+import { Md3eIconButton, Md3ePlainTooltip, Md3eRichTooltip, Md3eTooltipTrigger } from '../../md3e'
+</script>
+
+<template>
+  <view class="md3e-theme--dark tooltip-demo__dark">
+    <view class="tooltip-demo__edges">
+      <Md3eTooltipTrigger position="left" trigger="tap">
+        <template #trigger><Md3eIconButton icon="info" aria-label="左侧信息" /></template>
+        <Md3ePlainTooltip text="空间不足时翻到另一侧" caret />
+      </Md3eTooltipTrigger>
+      <Md3eTooltipTrigger position="right" trigger="tap">
+        <template #trigger><Md3eIconButton icon="info" aria-label="右侧信息" /></template>
+        <Md3eRichTooltip subhead="边缘对齐" text="提示靠近锚点并保持在屏幕内。" caret />
+      </Md3eTooltipTrigger>
+    </view>
+  </view>
+</template>
+
+<style>
+.tooltip-demo__dark {
+  color: var(--md3e-color-on-surface);
+  background: var(--md3e-color-surface-container-low);
+}
+
+.tooltip-demo__edges {
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+```
+
+两个触发器分别贴近屏幕左右边缘，提示空间不足时自动翻到另一侧并保持在屏幕内。`tooltip-demo__dark` / `tooltip-demo__edges` 是示例页的私有样式类。
+
 ## 组件一览
 
 | 组件                 | 源文件                                                                                | 说明                                                                                           |
@@ -178,100 +272,6 @@ import { Md3ePlainTooltip, Md3eRichTooltip, Md3eTooltipTrigger } from '../../md3
 - `caret` 依赖触发器提供的定位方位：提示组件脱离 `Md3eTooltipTrigger` 使用时不渲染箭头，操作按钮也不会关闭任何东西。
 - 无障碍：提示组件自身的角色与名称见上文；触发器不为锚点添加 `aria-*` 属性，读屏名称由触发控件提供（例如 `Md3eIconButton` 的 `aria-label`）。
 - 平台限制：三个组件均启用 `virtualHost`，`Md3eTooltipTrigger` 另启用 `multipleSlots`；不使用 `page-container`，同页可有多个触发器。提示面板以绝对定位挂在锚点包裹层内，位于 `overflow: hidden` 的祖先中时可能被裁切。
-
-## 示例（摘自示例页）
-
-以下 `.component-demo__*` 类来自示例页公共样式 [`src/styles/component-demo.css`](../../../src/styles/component-demo.css)。
-
-### PlainTooltip：长按显示与箭头
-
-来源：[`src/pages/tooltip/index.vue`](../../../src/pages/tooltip/index.vue)（「PlainTooltip」一节）
-
-```vue
-<script setup lang="ts">
-import { Md3eIconButton, Md3ePlainTooltip, Md3eTooltipTrigger } from '../../md3e'
-</script>
-
-<template>
-  <view class="component-demo__row">
-    <Md3eTooltipTrigger>
-      <template #trigger><Md3eIconButton icon="favorite" aria-label="收藏" /></template>
-      <Md3ePlainTooltip>加入收藏</Md3ePlainTooltip>
-    </Md3eTooltipTrigger>
-    <Md3eTooltipTrigger position="end">
-      <template #trigger><Md3eIconButton icon="download" aria-label="下载" /></template>
-      <Md3ePlainTooltip text="保存到本地" caret />
-    </Md3eTooltipTrigger>
-  </view>
-</template>
-```
-
-长按图标显示提示，定位完成后 1500ms 自动关闭。第一个提示用默认插槽提供文字，第二个用 `text` 并显示箭头。
-
-### RichTooltip：点击触发、持久显示与操作按钮
-
-来源：[`src/pages/tooltip/index.vue`](../../../src/pages/tooltip/index.vue)（「RichTooltip」一节）
-
-```vue
-<script setup lang="ts">
-import { ref } from 'wevu'
-import { Md3eButton, Md3eRichTooltip, Md3eTooltipTrigger } from '../../md3e'
-
-const permissionOpen = ref(false)
-const requested = ref(false)
-</script>
-
-<template>
-  <Md3eTooltipTrigger v-model="permissionOpen" trigger="tap" position="below" persistent>
-    <template #trigger><Md3eButton variant="tonal">权限说明</Md3eButton></template>
-    <Md3eRichTooltip subhead="管理权限" action-label="申请访问" caret @action="requested = true">
-      访问共享文件前，请先向管理员申请权限。
-    </Md3eRichTooltip>
-  </Md3eTooltipTrigger>
-  <text class="component-demo__note">{{ requested ? '已发出访问申请。' : '点击按钮打开提示，再点空白处或操作按钮关闭。' }}</text>
-</template>
-```
-
-`persistent` 使提示不自动关闭，并启用点击空白处关闭；点击操作按钮发出 `action` 并关闭提示。
-
-### 深色主题与边缘定位
-
-来源：[`src/pages/tooltip/index.vue`](../../../src/pages/tooltip/index.vue)（「深色主题与边缘定位」一节）
-
-```vue
-<script setup lang="ts">
-import { Md3eIconButton, Md3ePlainTooltip, Md3eRichTooltip, Md3eTooltipTrigger } from '../../md3e'
-</script>
-
-<template>
-  <view class="md3e-theme--dark tooltip-demo__dark">
-    <view class="tooltip-demo__edges">
-      <Md3eTooltipTrigger position="left" trigger="tap">
-        <template #trigger><Md3eIconButton icon="info" aria-label="左侧信息" /></template>
-        <Md3ePlainTooltip text="空间不足时翻到另一侧" caret />
-      </Md3eTooltipTrigger>
-      <Md3eTooltipTrigger position="right" trigger="tap">
-        <template #trigger><Md3eIconButton icon="info" aria-label="右侧信息" /></template>
-        <Md3eRichTooltip subhead="边缘对齐" text="提示靠近锚点并保持在屏幕内。" caret />
-      </Md3eTooltipTrigger>
-    </view>
-  </view>
-</template>
-
-<style>
-.tooltip-demo__dark {
-  color: var(--md3e-color-on-surface);
-  background: var(--md3e-color-surface-container-low);
-}
-
-.tooltip-demo__edges {
-  display: flex;
-  justify-content: space-between;
-}
-</style>
-```
-
-两个触发器分别贴近屏幕左右边缘，提示空间不足时自动翻到另一侧并保持在屏幕内。`tooltip-demo__dark` / `tooltip-demo__edges` 是示例页的私有样式类。
 
 ## 主题
 

@@ -9,6 +9,7 @@
     "docs:sync": "node scripts/sync-docs.mjs"
   },
   "devDependencies": {
+    "vite": "8.4.1",
     "vitepress": "2.0.0-alpha.21"
   },
   "dependencies": {

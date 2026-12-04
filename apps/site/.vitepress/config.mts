@@ -4,6 +4,36 @@ import components from './site/components.json' with { type: 'json' }
 
 const componentById = new Map(components.map(component => [component.id, component]))
 
+function* splitSearchSections(html: string) {
+  const sections = html.split(/<h(\d*).*?>(.*?<a.*? href="#.*?".*?>.*?<\/a>)<\/h\1>/gi)
+  sections.shift()
+
+  const parentTitles: string[] = []
+
+  for (let index = 0; index < sections.length; index += 3) {
+    const level = Number.parseInt(sections[index]) - 1
+    const heading = sections[index + 1]
+    const match = /(.*)<a.*? href="#(.*?)".*?>.*?<\/a>/i.exec(heading)
+    const title = (match?.[1] ?? '').replace(/<[^>]*>/g, '').trim()
+    const anchor = match?.[2] ?? ''
+    const content = sections[index + 2]
+
+    if (!title || !content) continue
+
+    const titles = parentTitles.slice(0, level)
+    titles[level] = title
+
+    yield {
+      anchor,
+      titles: titles.filter(Boolean),
+      text: content.replace(/<pre\b[^>]*>[\s\S]*?<\/pre>/gi, '').replace(/<[^>]*>/g, ''),
+    }
+
+    if (level === 0) parentTitles.splice(0, parentTitles.length, title)
+    else parentTitles[level] = title
+  }
+}
+
 export default defineConfig({
   lang: 'zh-CN',
   srcExclude: ['README.md'],
@@ -44,6 +74,7 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        miniSearch: { _splitIntoSections: splitSearchSections },
         translations: {
           button: { buttonText: '搜索文档', buttonAriaLabel: '搜索文档' },
           modal: {
